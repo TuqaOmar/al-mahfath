@@ -16,9 +16,12 @@
     "preview": "vite preview",
     "cap:sync": "vite build && cap sync",
     "cap:android": "vite build && cap sync android && cap open android",
-    "cap:ios": "vite build && cap sync ios && cap open ios"
+    "cap:ios": "vite build && cap sync ios && cap open ios",
+    "test:e2e": "playwright test",
+    "test:a11y": "playwright test --grep \"Accessibility\""
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
     "@playwright/test": "^1.63.0",
     "jsdom": "^30.0.1",
     "pptxgenjs": "^4.0.1",
