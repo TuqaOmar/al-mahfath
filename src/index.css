@@ -13,6 +13,13 @@
   --primary-border: #a7f3d0;
   --primary-glow: rgba(5, 150, 105, 0.25);
   --primary-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  /* Solid green behind white text: 5.5:1 contrast (WCAG AA needs 4.5). (QA 2026-11-29 F3) */
+  --primary-strong: #047857;
+  --primary-strong-hover: #065f46;
+  /* Keyboard focus ring, 3:1+ against the page background. (QA 2026-11-29 F4) */
+  --focus-ring: #047857;
+  /* Link-blue text on the page background. (QA 2026-11-29 F8) */
+  --link-blue: #1d4ed8;
   
   --secondary: #d97706; /* Amber 600 */
   --secondary-hover: #b45309;
@@ -68,6 +75,10 @@
   --primary-border: rgba(16, 185, 129, 0.3);
   --primary-glow: rgba(16, 185, 129, 0.35);
   --primary-gradient: linear-gradient(135deg, #34d399 0%, #059669 100%);
+  --primary-strong: #047857;
+  --primary-strong-hover: #065f46;
+  --focus-ring: #34d399;
+  --link-blue: #60a5fa;
   
   --secondary: #f59e0b;
   --secondary-hover: #fbbf24;
@@ -148,7 +159,7 @@ body {
 .lp-heading { margin: 0 0 12px; text-align: center; font-size: clamp(26px, 3.5vw, 36px); font-weight: 800; color: var(--text-primary); }
 .lp-subheading { margin: 0 auto; max-width: 560px; text-align: center; font-size: 16px; color: var(--text-secondary); }
 .lp-dedication { margin: 0 0 16px; font-family: var(--font-quran); font-size: 18px; color: var(--secondary-hover); }
-.lp-nav-link { font-size: 14px; font-weight: 600; color: var(--text-secondary); }
+.lp-nav-link { font-size: 14px; font-weight: 600; color: var(--text-secondary); display: inline-flex; align-items: center; min-height: 44px; } /* QA MFT-013 */
 .lp-nav-link:hover, .lp-nav-link:focus-visible { color: var(--primary); }
 
 .lp-hero-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 56px; align-items: center; }
@@ -158,8 +169,8 @@ body {
 .lp-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 14px; font: inherit; font-size: 16px; font-weight: 800; cursor: pointer; transition: transform 0.15s ease, background-color 0.2s ease; }
 .lp-btn:hover { transform: translateY(-1px); }
 .lp-btn:focus-visible { outline: 3px solid var(--primary-border); outline-offset: 2px; }
-.lp-btn--primary { background: var(--primary); color: #fff; border: none; }
-.lp-btn--primary:hover { background: var(--primary-hover); }
+.lp-btn--primary { background: var(--primary-strong); color: #fff; border: none; }
+.lp-btn--primary:hover { background: var(--primary-strong-hover); }
 .lp-btn--ghost { background: transparent; color: var(--text-primary); border: 1px solid var(--glass-border); }
 .lp-btn--light { background: #fff; color: #064e3b; border: none; }
 
@@ -169,11 +180,11 @@ body {
 
 .lp-steps { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
 .lp-step { display: flex; flex-direction: column; gap: 6px; padding: 20px; border-radius: var(--radius-md); background: var(--bg-color); border: 1px solid var(--glass-border); }
-.lp-step__number { width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 6px; background: var(--primary); color: #fff; font-weight: 800; font-size: 15px; }
+.lp-step__number { width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 6px; background: var(--primary-strong); color: #fff; font-weight: 800; font-size: 15px; }
 
 .lp-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 28px 0 20px; }
 .lp-tab { min-height: 44px; padding: 0 18px; border-radius: var(--radius-full); border: 1px solid var(--glass-border); background: var(--bg-surface); color: var(--text-secondary); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
-.lp-tab[aria-selected="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+.lp-tab[aria-selected="true"] { background: var(--primary-strong); border-color: var(--primary-strong); color: #fff; }
 .lp-tab:focus-visible { outline: 3px solid var(--primary-border); outline-offset: 2px; }
 .lp-screen { margin: 0 auto; max-width: 1000px; display: flex; flex-direction: column; gap: 14px; }
 .lp-screen img { width: 100%; height: auto; display: block; border-radius: var(--radius-lg); border: 1px solid var(--glass-border); box-shadow: var(--shadow-lg); background: var(--bg-surface); }
@@ -534,12 +545,12 @@ a {
 }
 
 .btn-primary {
-  background: var(--primary);
+  background: var(--primary-strong);
   color: white;
 }
 
 .btn-primary:hover {
-  background: var(--primary-hover);
+  background: var(--primary-strong-hover);
 }
 
 .btn-outline {
@@ -788,4 +799,34 @@ button:not([style]):not([class]):hover:not(:disabled) {
 button:not([style]):not([class]):disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+
+/* ---- Accessibility (QA 2026-11-29) ---- */
+
+/* F4: one visible keyboard-focus ring everywhere. !important wins over the many inline
+   `outline: 'none'` styles; :focus-visible keeps mouse clicks ring-free. */
+*:focus-visible {
+  outline: 3px solid var(--focus-ring) !important;
+  outline-offset: 2px !important;
+}
+
+/* F9: skip link, hidden until the first Tab. */
+.skip-link {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 8px;
+  z-index: 10000;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--primary-strong);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-200%);
+  transition: transform 0.15s ease;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
 }

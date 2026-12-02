@@ -189,7 +189,7 @@ export const TeacherGroupsView = ({ onViewStudentsInGroup }) => {
                 style={{
                   padding: '12px',
                   borderRadius: '12px',
-                  background: 'var(--primary)',
+                  background: 'var(--primary-strong)',
                   color: '#FFFFFF',
                   border: 'none',
                   fontSize: '13.5px',

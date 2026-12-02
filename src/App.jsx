@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import LandingPage from './pages/LandingPage';
 import Dashboard from './pages/Dashboard';
 import OnboardingWizard from './pages/OnboardingWizard';
+import NotFound from './pages/NotFound';
 import ProtectedRoute from './components/ProtectedRoute';
 import AppUpdatePrompt from './components/AppUpdatePrompt';
 
@@ -33,6 +34,9 @@ function App() {
             </ProtectedRoute>
           } 
         />
+
+        {/* Anything else: a real not-found page instead of a blank screen. */}
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </Router>
   );

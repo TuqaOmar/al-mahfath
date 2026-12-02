@@ -6,6 +6,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { useDialogDismiss } from '../hooks/useDialogDismiss';
 import { storage } from '../lib/firebase';
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
+import { defaultAvatar } from '../lib/avatar';
 export const UserProfileModal = ({ isOpen, onClose }) => {
   const { user, updateUserData } = useAuth();
   const { lang, isRTL } = useLanguage();
@@ -20,6 +21,8 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
   const [successMsg, setSuccessMsg] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
   const fileInputRef = React.useRef(null);
+  const dialogRef = React.useRef(null);
+  const nameInputRef = React.useRef(null);
 
   useEffect(() => {
     if (user && isOpen) {
@@ -32,6 +35,31 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
     }
   }, [user?.uid, isOpen]);
   useDialogDismiss(isOpen, onClose);
+
+  // Real dialog behaviour: focus moves in on open, Tab stays inside, and focus goes back
+  // to whatever opened it on close. (QA 2026-11-29 F2)
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const opener = document.activeElement;
+    const focusTimer = setTimeout(() => (nameInputRef.current || dialogRef.current)?.focus(), 0);
+    const trapTab = (e) => {
+      if (e.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = [...dialogRef.current.querySelectorAll(
+        'button:not([disabled]), input:not([disabled]):not([type="file"]), select, textarea, a[href], [tabindex]:not([tabindex="-1"])'
+      )].filter(el => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('keydown', trapTab);
+    return () => {
+      clearTimeout(focusTimer);
+      document.removeEventListener('keydown', trapTab);
+      if (opener && typeof opener.focus === 'function' && document.contains(opener)) opener.focus();
+    };
+  }, [isOpen]);
 
   if (!isOpen) return null;
 
@@ -149,6 +177,11 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
         }}
       >
         <motion.div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="profile-dialog-title"
+          tabIndex={-1}
           initial={{ opacity: 0, scale: 0.95, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
@@ -170,16 +203,17 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
           <button
             type="button"
             onClick={onClose}
+            aria-label={isRTL ? 'إغلاق' : 'Close'}
             style={{
               position: 'absolute',
-              top: '20px',
+              top: '16px',
               left: isRTL ? '20px' : 'auto',
               right: isRTL ? 'auto' : '20px',
               background: 'var(--bg-color)',
               border: '1px solid var(--glass-border)',
               borderRadius: '50%',
-              width: '36px',
-              height: '36px',
+              width: '44px',
+              height: '44px',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -187,7 +221,7 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
               color: 'var(--text-secondary)'
             }}
           >
-            <X size={18} />
+            <X size={18} aria-hidden="true" />
           </button>
 
           {/* Header */}
@@ -205,7 +239,7 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
             }}>
               <User size={26} />
             </div>
-            <h2 style={{ fontSize: '22px', fontWeight: 'bold', margin: '0 0 4px 0', color: 'var(--text-primary)' }}>
+            <h2 id="profile-dialog-title" style={{ fontSize: '22px', fontWeight: 'bold', margin: '0 0 4px 0', color: 'var(--text-primary)' }}>
               {isRTL ? 'الملف الشخصي وتعديل الاسم' : 'User Profile & Display Name'}
             </h2>
             <p style={{ fontSize: '13px', color: 'var(--text-secondary)', margin: 0 }}>
@@ -264,7 +298,7 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
             <div style={{ position: 'relative' }}>
               <img
                 data-testid="profile-photo-preview"
-                src={previewURL || photoURL || 'https://api.dicebear.com/7.x/avataaars/svg?seed=Ahmad'}
+                src={previewURL || photoURL || defaultAvatar(name || user?.name)}
                 alt="Avatar"
                 style={{
                   width: '80px',
@@ -288,7 +322,7 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
                   width: '30px',
                   height: '30px',
                   borderRadius: '50%',
-                  backgroundColor: 'var(--primary)',
+                  backgroundColor: 'var(--primary-strong)',
                   color: 'white',
                   border: '2px solid var(--bg-surface)',
                   display: 'flex',
@@ -327,7 +361,7 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
           <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
             {/* Display Name Input */}
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '8px' }}>
+              <label htmlFor="profile-name-input" style={{ display: 'block', fontSize: '13px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '8px' }}>
                 {isRTL ? 'اسم العرض في المنصة (الاسم الشخصي):' : 'Display Name in Platform:'}
               </label>
               <div style={{ position: 'relative' }}>
@@ -342,6 +376,8 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
                   <User size={18} />
                 </div>
                 <input
+                  id="profile-name-input"
+                  ref={nameInputRef}
                   type="text"
                   required
                   value={name}
@@ -369,7 +405,7 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
 
             {/* Email (Read Only) */}
             <div>
-              <label style={{ display: 'block', fontSize: '13px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '8px' }}>
+              <label htmlFor="profile-email-input" style={{ display: 'block', fontSize: '13px', fontWeight: 'bold', color: 'var(--text-primary)', marginBottom: '8px' }}>
                 {isRTL ? 'البريد الإلكتروني الموثق:' : 'Verified Email Address:'}
               </label>
               <div style={{ position: 'relative' }}>
@@ -384,6 +420,7 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
                   <Mail size={18} />
                 </div>
                 <input
+                  id="profile-email-input"
                   type="email"
                   disabled
                   value={user?.email || ''}
@@ -437,7 +474,7 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
                   flex: 1,
                   padding: '14px',
                   borderRadius: '12px',
-                  backgroundColor: 'var(--primary)',
+                  backgroundColor: 'var(--primary-strong)',
                   color: 'white',
                   border: 'none',
                   fontSize: '15px',

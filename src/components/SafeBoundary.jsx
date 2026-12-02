@@ -21,6 +21,8 @@ export class SafeBoundary extends React.Component {
 
   render() {
     if (this.state.hasError) {
+      // Class component: read the language LanguageContext writes to <html lang>. (QA MFT-005)
+      const en = typeof document !== 'undefined' && document.documentElement.lang === 'en';
       return (
         <div style={{
           minHeight: '100vh',
@@ -31,7 +33,7 @@ export class SafeBoundary extends React.Component {
           color: 'var(--text-primary, #0f172a)',
           padding: '24px',
           fontFamily: 'var(--font-body, system-ui, sans-serif)',
-          direction: 'rtl',
+          direction: en ? 'ltr' : 'rtl',
           textAlign: 'center'
         }}>
           <div style={{
@@ -45,10 +47,12 @@ export class SafeBoundary extends React.Component {
           }}>
             <div style={{ fontSize: '48px', marginBottom: '16px' }}>🌿</div>
             <h2 style={{ fontSize: '20px', fontWeight: 700, margin: '0 0 10px 0', color: 'var(--text-primary)' }}>
-              حدث تنبيه في عرض الصفحة
+              {en ? 'Something went wrong showing this page' : 'حدث تنبيه في عرض الصفحة'}
             </h2>
             <p style={{ fontSize: '14px', color: 'var(--text-secondary, #64748b)', margin: '0 0 20px 0', lineHeight: 1.6 }}>
-              لا تقلق، بياناتك ومحفوظك في أمان تام بإذن الله. يمكنك استئناف التصفح والتسميع فوراً بالضغط على الزر أدناه:
+              {en
+                ? 'Don’t worry, your data and memorization are safe. You can carry on right away with the button below:'
+                : 'لا تقلق، بياناتك ومحفوظك في أمان تام بإذن الله. يمكنك استئناف التصفح والتسميع فوراً بالضغط على الزر أدناه:'}
             </p>
 
             {this.state.error?.message && (
@@ -60,7 +64,7 @@ export class SafeBoundary extends React.Component {
                 border: '1px solid rgba(239, 68, 68, 0.2)',
                 fontSize: '12px',
                 color: '#dc2626',
-                textAlign: 'right',
+                textAlign: 'left',
                 direction: 'ltr',
                 fontFamily: 'monospace'
               }}>
@@ -70,6 +74,7 @@ export class SafeBoundary extends React.Component {
 
             <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
               <button
+                type="button"
                 onClick={this.handleReset}
                 style={{
                   display: 'inline-flex',
@@ -86,9 +91,10 @@ export class SafeBoundary extends React.Component {
                   boxShadow: '0 4px 12px var(--primary-glow)'
                 }}
               >
-                <RefreshCw size={16} /> متابعة واستئناف التصفح ✨
+                <RefreshCw size={16} /> {en ? 'Continue browsing ✨' : 'متابعة واستئناف التصفح ✨'}
               </button>
               <button
+                type="button"
                 onClick={() => {
                   this.setState({ hasError: false, error: null });
                   window.location.href = '/dashboard';
@@ -107,7 +113,7 @@ export class SafeBoundary extends React.Component {
                   cursor: 'pointer'
                 }}
               >
-                <Home size={16} /> لوحة التحكم الرئيسية
+                <Home size={16} /> {en ? 'Main dashboard' : 'لوحة التحكم الرئيسية'}
               </button>
             </div>
           </div>

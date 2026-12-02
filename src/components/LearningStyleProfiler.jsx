@@ -173,7 +173,7 @@ export const LearningStyleProfiler = () => {
         alignItems: 'center',
         gap: '16px'
       }}>
-        <div style={{ width: '52px', height: '52px', borderRadius: '50%', background: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <div style={{ width: '52px', height: '52px', borderRadius: '50%', background: 'var(--primary-strong)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
           <DominantIcon size={26} />
         </div>
         <div>

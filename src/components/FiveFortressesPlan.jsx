@@ -424,7 +424,7 @@ export const FiveFortressesPlan = ({ setActiveTab, onSelectPageForRecitation }) 
                 padding: '12px 16px',
                 borderRadius: '12px',
                 border: 'none',
-                background: isActive ? 'var(--primary)' : 'transparent',
+                background: isActive ? 'var(--primary-strong)' : 'transparent',
                 color: isActive ? 'white' : 'var(--text-secondary)',
                 fontWeight: 'bold',
                 fontSize: '13px',
@@ -658,7 +658,7 @@ export const FiveFortressesPlan = ({ setActiveTab, onSelectPageForRecitation }) 
                           style={{
                             padding: '10px 16px',
                             borderRadius: '12px',
-                            background: 'var(--primary)',
+                            background: 'var(--primary-strong)',
                             color: 'white',
                             border: 'none',
                             fontWeight: 'bold',
@@ -1154,7 +1154,7 @@ export const FiveFortressesPlan = ({ setActiveTab, onSelectPageForRecitation }) 
                 style={{
                   padding: '12px 24px',
                   borderRadius: '12px',
-                  background: 'var(--primary)',
+                  background: 'var(--primary-strong)',
                   color: 'white',
                   border: 'none',
                   fontWeight: 'bold',

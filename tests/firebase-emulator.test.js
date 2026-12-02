@@ -125,6 +125,13 @@ test('rules permit profile edits and isolate another student progress', async ()
   assert.equal((await firestore('multi-1', 'users/student-2/portfolio/test')).status, 200);
 });
 
+test('rules keep group invite codes away from students and other teachers', async () => {
+  assert.equal((await firestore('student-1', 'groups/group-1')).status, 403);
+  assert.equal((await firestore('teacher-2', 'groups/group-1')).status, 403);
+  assert.equal((await firestore('teacher-1', 'groups/group-1')).status, 200);
+  assert.equal((await firestore('admin-1', 'groups/group-1')).status, 200);
+});
+
 test('admin overview uses Firestore activity windows and returns zero for empty activity', async () => {
   process.env.MA7FATH_TEST_NOW = '2026-10-03T12:00:00.000Z';
   try {
@@ -664,6 +671,8 @@ test('student card fields: null returned for absent denormalized cache fields, c
     assert.equal(excellent.lastRecitationDate, daysAgo(0));
     assert.equal((await statusFor(daysAgo(1), 1)).status, 'active');
     assert.equal((await statusFor(daysAgo(5), 9)).status, 'needs_attention');
+    assert.equal((await statusFor(daysAgo(6), 9)).status, 'needs_attention');
+    assert.equal((await statusFor(daysAgo(7), 9)).status, 'inactive'); // same boundary as the admin roster (QA MFT-011)
     assert.equal((await statusFor(daysAgo(10), 9)).status, 'inactive');
     const never = await statusFor(null, 0);
     assert.equal(never.status, 'inactive');

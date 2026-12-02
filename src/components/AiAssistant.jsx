@@ -324,7 +324,10 @@ export const AiAssistant = ({ isFloating = false, onClose = null }) => {
             onClick={handleClearChat}
             data-testid="clear-chat"
             title={ar ? "مسح المحادثة بالكامل" : "Clear the whole chat"}
+            aria-label={ar ? "مسح المحادثة بالكامل" : "Clear the whole chat"}
             style={{
+              minWidth: '44px',
+              minHeight: '44px',
               padding: '7px',
               borderRadius: '10px',
               border: '1px solid var(--glass-border)',
@@ -409,7 +412,7 @@ export const AiAssistant = ({ isFloating = false, onClose = null }) => {
                 maxWidth: '85%',
                 padding: '16px 20px',
                 borderRadius: isAi ? '0px 20px 20px 20px' : '20px 0px 20px 20px',
-                background: isAi ? 'var(--bg-color)' : 'var(--primary)',
+                background: isAi ? 'var(--bg-color)' : 'var(--primary-strong)',
                 color: isAi ? 'var(--text-primary)' : 'white',
                 border: isAi ? '1px solid var(--glass-border)' : 'none',
                 lineHeight: 1.8,
@@ -425,7 +428,7 @@ export const AiAssistant = ({ isFloating = false, onClose = null }) => {
 
         {isTyping && (
           <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
-            <div style={{ width: '38px', height: '38px', borderRadius: '12px', background: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '38px', height: '38px', borderRadius: '12px', background: 'var(--primary-strong)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Bot size={20} />
             </div>
             <div style={{ padding: '12px 20px', borderRadius: '0 16px 16px 16px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)', display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -512,7 +515,7 @@ export const AiAssistant = ({ isFloating = false, onClose = null }) => {
             height: '46px',
             padding: isMobile ? '0' : '0 20px',
             borderRadius: '14px',
-            background: 'var(--primary)',
+            background: 'var(--primary-strong)',
             color: 'white',
             border: 'none',
             fontWeight: 'bold',
@@ -708,7 +711,7 @@ export const AiAssistant = ({ isFloating = false, onClose = null }) => {
                 style={{
                   padding: '10px 20px',
                   borderRadius: '10px',
-                  background: 'var(--primary)',
+                  background: 'var(--primary-strong)',
                   color: 'white',
                   border: 'none',
                   fontSize: '13.5px',

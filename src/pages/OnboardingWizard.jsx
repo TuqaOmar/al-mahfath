@@ -595,7 +595,7 @@ const OnboardingWizard = () => {
                             style={{
                               padding: '8px 16px',
                               borderRadius: '8px',
-                              background: 'var(--primary)',
+                              background: 'var(--primary-strong)',
                               color: '#FFFFFF',
                               border: 'none',
                               fontSize: '12px',
@@ -731,7 +731,7 @@ const OnboardingWizard = () => {
                                   width: '36px',
                                   height: '36px',
                                   borderRadius: '10px',
-                                  background: isSelected ? 'var(--primary)' : 'var(--bg-surface)',
+                                  background: isSelected ? 'var(--primary-strong)' : 'var(--bg-surface)',
                                   color: isSelected ? 'white' : 'var(--text-secondary)',
                                   display: 'flex',
                                   alignItems: 'center',
@@ -752,7 +752,7 @@ const OnboardingWizard = () => {
                       /* Quiz Completed - Diagnosis Card */
                       <div style={{ padding: '24px', borderRadius: '18px', background: 'var(--bg-color)', border: '1.5px solid var(--primary)', textAlign: isRTL ? 'right' : 'left', marginBottom: '28px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '14px' }}>
-                          <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                          <div style={{ width: '42px', height: '42px', borderRadius: '50%', background: 'var(--primary-strong)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                             <CheckCircle2 size={24} />
                           </div>
                           <div>

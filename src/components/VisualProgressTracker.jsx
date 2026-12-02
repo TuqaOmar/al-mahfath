@@ -15,7 +15,7 @@ export const VisualProgressTracker = ({ analytics }) => {
     {dailyPractice.every(day => day.attempts === 0) ? <div data-testid="analytics-empty-chart" style={{ padding: 28, textAlign: 'center', color: 'var(--text-secondary)' }}>{ar ? 'لا توجد محاولات تدريب في هذه المدة.' : 'No practice attempts in this period.'}</div> :
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 8, minHeight: 190, alignItems: 'end' }}>
         {dailyPractice.map(day => <div key={day.date} style={{ textAlign: 'center' }}>
-          <div title={ar ? `${day.attempts} محاولة` : `${day.attempts} attempts`} style={{ height: `${Math.max(8, day.attempts / maximum * 130)}px`, background: 'var(--primary)', borderRadius: '8px 8px 2px 2px', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', paddingTop: 5, color: 'white', fontWeight: 700 }}>{day.attempts}</div>
+          <div title={ar ? `${day.attempts} محاولة` : `${day.attempts} attempts`} style={{ height: `${Math.max(8, day.attempts / maximum * 130)}px`, background: 'var(--primary-strong)', borderRadius: '8px 8px 2px 2px', display: 'flex', alignItems: 'flex-start', justifyContent: 'center', paddingTop: 5, color: 'white', fontWeight: 700 }}>{day.attempts}</div>
           <small style={{ color: 'var(--text-secondary)', fontSize: 10 }}>{day.date.slice(5)}</small>
         </div>)}
       </div>}

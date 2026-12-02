@@ -5,6 +5,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { PWAInstallButton } from './PWAInstallButton';
 import { useUiConfiguration } from '../lib/uiConfiguration';
 import { getNavigation, isNavItemActive } from '../lib/navigation';
+import { defaultAvatar } from '../lib/avatar';
 
 /** Desktop / tablet sidebar. Mobile uses BottomNavBar + MoreToolsModal instead. */
 export const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, onOpenProfile }) => {
@@ -165,7 +166,7 @@ export const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, onOp
       >
         <img
           data-testid="sidebar-profile-photo"
-          src={user?.photoURL || 'https://api.dicebear.com/7.x/avataaars/svg?seed=Ahmad'}
+          src={user?.photoURL || defaultAvatar(user?.name)}
           alt=""
           style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #10B981', flexShrink: 0 }}
         />

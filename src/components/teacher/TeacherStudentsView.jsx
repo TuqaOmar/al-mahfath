@@ -196,7 +196,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
             style={{
               padding: '9px 16px',
               borderRadius: '12px',
-              background: 'var(--primary)',
+              background: 'var(--primary-strong)',
               color: '#FFFFFF',
               border: 'none',
               fontSize: '13.5px',
@@ -214,8 +214,8 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
           </button>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>الترتيب:</span>
-            <select
+            <label htmlFor="students-sort-select" style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>الترتيب:</label>
+            <select id="students-sort-select"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
               style={{
@@ -255,7 +255,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
             width: '40px',
             height: '40px',
             borderRadius: '12px',
-            background: 'var(--primary)',
+            background: 'var(--primary-strong)',
             color: '#FFFFFF',
             display: 'flex',
             alignItems: 'center',
@@ -356,7 +356,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
                 style={{
                   padding: '8px 16px',
                   borderRadius: '20px',
-                  background: isActive ? 'var(--primary)' : 'var(--bg-color)',
+                  background: isActive ? 'var(--primary-strong)' : 'var(--bg-color)',
                   color: isActive ? '#FFFFFF' : 'var(--text-secondary)',
                   border: `1px solid ${isActive ? 'var(--primary)' : 'var(--glass-border)'}`,
                   fontSize: '13px',
@@ -712,7 +712,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
                     flex: 2,
                     padding: '10px',
                     borderRadius: '12px',
-                    background: 'var(--primary)',
+                    background: 'var(--primary-strong)',
                     border: 'none',
                     color: '#FFFFFF',
                     fontWeight: 800,

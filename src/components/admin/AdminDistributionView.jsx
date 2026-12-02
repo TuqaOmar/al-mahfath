@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useLanguage } from '../../context/LanguageContext';
 import { fetchWithAuth } from '../../lib/api';
+import { defaultAvatar } from '../../lib/avatar';
 
 export const AdminDistributionView = () => {
   const { lang, isRTL } = useLanguage();
@@ -250,7 +251,7 @@ export const AdminDistributionView = () => {
               <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)' }}>تأسيس مجموعة للحفظ وتعيين معلمة لها</span>
             </div>
           </div>
-          <button onClick={() => setShowCreateGroup(!showCreateGroup)} style={{ padding: '8px 14px', borderRadius: '10px', background: 'var(--primary)', color: '#fff', border: 'none', fontWeight: 700, fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <button onClick={() => setShowCreateGroup(!showCreateGroup)} style={{ padding: '8px 14px', borderRadius: '10px', background: 'var(--primary-strong)', color: '#fff', border: 'none', fontWeight: 700, fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
             {showCreateGroup ? <Check size={16} /> : <Users size={16} />}
             <span>{showCreateGroup ? 'إلغاء' : 'إنشاء حلقة'}</span>
           </button>
@@ -279,7 +280,7 @@ export const AdminDistributionView = () => {
                 <input type="text" value={newGroupData.description} onChange={e => setNewGroupData({...newGroupData, description: e.target.value})} style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid var(--glass-border)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }} placeholder="وصف قصير للحلقة" />
               </div>
             </div>
-            <button type="submit" disabled={isSubmitting} style={{ padding: '10px', borderRadius: '10px', background: 'var(--primary)', color: '#fff', border: 'none', fontWeight: 700, cursor: isSubmitting ? 'wait' : 'pointer' }}>
+            <button type="submit" disabled={isSubmitting} style={{ padding: '10px', borderRadius: '10px', background: 'var(--primary-strong)', color: '#fff', border: 'none', fontWeight: 700, cursor: isSubmitting ? 'wait' : 'pointer' }}>
               {isSubmitting ? 'جاري الإنشاء...' : 'حفظ وإنشاء الحلقة'}
             </button>
           </form>
@@ -389,7 +390,7 @@ export const AdminDistributionView = () => {
                       style={{
                         padding: '8px 14px',
                         borderRadius: '10px',
-                        background: 'var(--primary)',
+                        background: 'var(--primary-strong)',
                         color: '#FFFFFF',
                         border: 'none',
                         fontSize: '13px',
@@ -472,7 +473,7 @@ export const AdminDistributionView = () => {
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                 <img
-                  src={st.photoURL || `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(st.name)}`}
+                  src={st.photoURL || defaultAvatar(st.name)}
                   alt={st.name}
                   style={{ width: '38px', height: '38px', borderRadius: '50%' }}
                 />
@@ -640,7 +641,7 @@ export const AdminDistributionView = () => {
                     flex: 2,
                     padding: '10px',
                     borderRadius: '12px',
-                    background: 'var(--primary)',
+                    background: 'var(--primary-strong)',
                     color: '#FFFFFF',
                     border: 'none',
                     fontWeight: 800,

@@ -321,7 +321,7 @@ export const AuthModal = ({ isOpen, onClose, initialMode = 'login' }) => {
                   marginTop: '6px',
                   padding: '14px',
                   borderRadius: '12px',
-                  background: 'var(--primary)',
+                  background: 'var(--primary-strong)',
                   color: 'white',
                   border: 'none',
                   fontWeight: 'bold',

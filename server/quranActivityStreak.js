@@ -30,11 +30,12 @@ export function daysSinceQuranActivity(profile = {}, now = new Date()) {
 }
 
 // Roster status used by the teacher filters (derived, never stored):
-// inactive = nothing in 7+ days, needs_attention = last activity 3-7 days ago,
+// inactive = nothing in 7+ days, needs_attention = last activity 3-6 days ago,
 // excellent = active in the last 2 days with a streak of 3+, otherwise active.
+// Day 7 counts as inactive, matching the admin roster in routes/groups.js (days < 7 = active). (QA MFT-011)
 export function studentActivityStatus(profile = {}, now = new Date()) {
   const days = daysSinceQuranActivity(profile, now);
-  if (days === null || days > 7) return 'inactive';
+  if (days === null || days >= 7) return 'inactive';
   if (days >= 3) return 'needs_attention';
   return Number(profile.streak) >= 3 ? 'excellent' : 'active';
 }

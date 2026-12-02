@@ -418,7 +418,7 @@ export const TeacherStudentProfileModal = ({ studentId, isOpen, onClose }) => {
                         </span>
                         {sess.reviewStatus === 'pending' && isAssignedTeacher && (
                           <div style={{ display: 'flex', gap: '6px' }}>
-                            <button data-testid={`approve-session-${sess.id}`} onClick={() => reviewSession(sess.id, 'approved')} style={{ padding: '6px 12px', borderRadius: '8px', fontSize: '12px', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap', border: 'none', background: 'var(--primary)', color: '#FFFFFF' }}>قبول مراجعة التدريب</button>
+                            <button data-testid={`approve-session-${sess.id}`} onClick={() => reviewSession(sess.id, 'approved')} style={{ padding: '6px 12px', borderRadius: '8px', fontSize: '12px', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap', border: 'none', background: 'var(--primary-strong)', color: '#FFFFFF' }}>قبول مراجعة التدريب</button>
                             <button data-testid={`reject-session-${sess.id}`} onClick={() => reviewSession(sess.id, 'rejected')} style={{ padding: '6px 12px', borderRadius: '8px', fontSize: '12px', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap', border: '1px solid rgba(239, 68, 68, 0.4)', background: 'transparent', color: '#EF4444' }}>رفض الجلسة</button>
                           </div>
                         )}
@@ -505,7 +505,7 @@ export const TeacherStudentProfileModal = ({ studentId, isOpen, onClose }) => {
                     style={{
                       padding: '10px 16px',
                       borderRadius: '10px',
-                      background: 'var(--primary)',
+                      background: 'var(--primary-strong)',
                       color: '#FFFFFF',
                       border: 'none',
                       fontSize: '13px',

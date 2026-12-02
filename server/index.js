@@ -378,6 +378,11 @@ app.post('/api/ai/recitation-check', optionalAuth, rateLimit({ name: 'recitation
   if (autoSave && !req.user?.uid) {
     return res.status(401).json({ success: false, message: 'Authentication is required to save a recitation session' });
   }
+  // Audio goes to Whisper/Gemini on the project's keys: signed-in users only.
+  // Typed/browser-transcribed text stays open to guests (local comparison, no AI cost). (QA MFT-007)
+  if (audioBase64 && !req.user?.uid) {
+    return res.status(401).json({ success: false, message: 'سجّل الدخول لتصحيح التلاوة بالصوت / Sign in to check a voice recitation' });
+  }
 
   try {
     let result = null;

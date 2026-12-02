@@ -67,7 +67,7 @@ export const AchievementsView = ({ user, badges, fortressesToday = {} }) => {
         <div style={{ position: 'relative' }}>
           <div style={{
             width: '56px', height: '56px', borderRadius: '50%',
-            background: item.unlocked ? 'var(--primary)' : 'var(--bg-surface)',
+            background: item.unlocked ? 'var(--primary-strong)' : 'var(--bg-surface)',
             color: item.unlocked ? 'white' : 'var(--text-secondary)',
             border: item.unlocked ? 'none' : '1.5px dashed var(--glass-border)',
             boxShadow: item.unlocked ? '0 6px 16px rgba(16, 185, 129, 0.3)' : 'none',

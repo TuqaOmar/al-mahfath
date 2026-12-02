@@ -192,7 +192,7 @@ export const TajweedLab = () => {
                   height: '52px', borderRadius: '14px', cursor: 'pointer',
                   fontFamily: 'var(--font-quran)', fontSize: l.isFeature ? '15px' : '24px',
                   border: `1.5px solid ${active ? 'var(--primary)' : 'var(--glass-border)'}`,
-                  background: active ? 'var(--primary)' : 'var(--bg-color)',
+                  background: active ? 'var(--primary-strong)' : 'var(--bg-color)',
                   color: active ? '#fff' : isEmphatic(l.char) ? '#dc2626' : 'var(--text-primary)'
                 }}
               >

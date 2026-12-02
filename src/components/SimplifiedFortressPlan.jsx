@@ -437,7 +437,7 @@ export const SimplifiedFortressPlan = ({ onNavigateToQuran, onAskAi, onPlanSaved
             style={{
               padding: '10px 18px',
               borderRadius: '12px',
-              background: completion.khatmah ? 'var(--primary)' : 'var(--bg-color)',
+              background: completion.khatmah ? 'var(--primary-strong)' : 'var(--bg-color)',
               color: completion.khatmah ? 'white' : 'var(--text-secondary)',
               border: completion.khatmah ? 'none' : '1px solid var(--glass-border)',
               fontWeight: 'bold',
@@ -508,7 +508,7 @@ export const SimplifiedFortressPlan = ({ onNavigateToQuran, onAskAi, onPlanSaved
             style={{
               padding: '10px 18px',
               borderRadius: '12px',
-              background: completion.preparation ? 'var(--primary)' : 'var(--bg-color)',
+              background: completion.preparation ? 'var(--primary-strong)' : 'var(--bg-color)',
               color: completion.preparation ? 'white' : 'var(--text-secondary)',
               border: completion.preparation ? 'none' : '1px solid var(--glass-border)',
               fontWeight: 'bold',
@@ -601,7 +601,7 @@ export const SimplifiedFortressPlan = ({ onNavigateToQuran, onAskAi, onPlanSaved
               style={{
                 padding: '10px 18px',
                 borderRadius: '12px',
-                background: completion.newMemorization ? 'var(--primary)' : 'var(--bg-color)',
+                background: completion.newMemorization ? 'var(--primary-strong)' : 'var(--bg-color)',
                 color: completion.newMemorization ? 'white' : 'var(--text-secondary)',
                 border: completion.newMemorization ? 'none' : '1px solid var(--glass-border)',
                 fontWeight: 'bold',
@@ -671,7 +671,7 @@ export const SimplifiedFortressPlan = ({ onNavigateToQuran, onAskAi, onPlanSaved
             style={{
               padding: '10px 18px',
               borderRadius: '12px',
-              background: completion.nearRevision ? 'var(--primary)' : 'var(--bg-color)',
+              background: completion.nearRevision ? 'var(--primary-strong)' : 'var(--bg-color)',
               color: completion.nearRevision ? 'white' : 'var(--text-secondary)',
               border: completion.nearRevision ? 'none' : '1px solid var(--glass-border)',
               fontWeight: 'bold',
@@ -743,7 +743,7 @@ export const SimplifiedFortressPlan = ({ onNavigateToQuran, onAskAi, onPlanSaved
             style={{
               padding: '10px 18px',
               borderRadius: '12px',
-              background: completion.farRevision ? 'var(--primary)' : 'var(--bg-color)',
+              background: completion.farRevision ? 'var(--primary-strong)' : 'var(--bg-color)',
               color: completion.farRevision ? 'white' : 'var(--text-secondary)',
               border: completion.farRevision ? 'none' : '1px solid var(--glass-border)',
               fontWeight: 'bold',
@@ -788,7 +788,7 @@ export const SimplifiedFortressPlan = ({ onNavigateToQuran, onAskAi, onPlanSaved
             style={{
               padding: '8px 16px',
               borderRadius: '10px',
-              background: 'var(--primary)',
+              background: 'var(--primary-strong)',
               color: 'white',
               border: 'none',
               fontWeight: 'bold',

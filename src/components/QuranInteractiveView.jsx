@@ -63,6 +63,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
   const [selectedReciter, setSelectedReciter] = useState('ar.alafasy');
   const [pageNumber, setPageNumber] = useState(initialPageNumber); // Default to Page 2 (Start of Al-Baqarah)
   const [pageInputVal, setPageInputVal] = useState(initialPageNumber.toString());
+  const [pageInputError, setPageInputError] = useState('');
   const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth <= 768);
   const pageCacheRef = useRef({});
 
@@ -71,6 +72,23 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
     window.addEventListener('resize', checkMobile);
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
+
+  // Page box accepts Arabic-Indic (٠-٩) and Persian (۰-۹) digits, and explains out-of-range
+  // values instead of ignoring them. (QA 2026-11-29 F5, F6)
+  const submitPageInput = () => {
+    const digits = String(pageInputVal)
+      .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+      .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0))
+      .trim();
+    const val = /^\d+$/.test(digits) ? parseInt(digits, 10) : NaN;
+    if (val >= 1 && val <= 604) {
+      setPageInputError('');
+      handlePageChange(val);
+    } else {
+      if (digits !== '') setPageInputError(isRTL ? 'رقم الصفحة من 1 إلى 604' : 'Page number must be 1-604');
+      setPageInputVal(pageNumber.toString());
+    }
+  };
 
   const handlePageChange = useCallback((newPage) => {
     const p = Math.max(1, Math.min(604, parseInt(newPage) || 1));
@@ -319,13 +337,13 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
         if (data.code === 200 && data.data) {
           setActiveTafsir(data.data.text);
         } else {
-          setActiveTafsir('لم نتمكن من العثور على التفسير الميسّر لهذه الآية حالياً.');
+          setActiveTafsir(isRTL ? 'لم نتمكن من العثور على التفسير الميسّر لهذه الآية حالياً.' : 'The simplified tafsir for this ayah could not be found right now.');
         }
         setTafsirLoading(false);
       })
       .catch(err => {
         console.error('Error fetching Tafsir:', err);
-        setActiveTafsir('عذراً، تعذر الاتصال بخادم التفسير حالياً.');
+        setActiveTafsir(isRTL ? 'عذراً، تعذر الاتصال بخادم التفسير حالياً.' : 'Sorry, the tafsir service could not be reached right now.');
         setTafsirLoading(false);
       });
   }, [activeAyahNum]);
@@ -540,8 +558,8 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
             border: '1px solid var(--glass-border)',
             background: 'var(--bg-color)'
           }}>
-            <span style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: 600 }}>السورة:</span>
-            <select
+            <label htmlFor="quran-surah-select" style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: 600 }}>السورة:</label>
+            <select id="quran-surah-select"
               value={currentSurahIdx}
               onChange={(e) => {
                 const sIdx = parseInt(e.target.value);
@@ -578,8 +596,8 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
             border: '1px solid var(--glass-border)',
             background: 'var(--bg-color)'
           }}>
-            <span style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: 600 }}>الجزء:</span>
-            <select
+            <label htmlFor="quran-juz-select" style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: 600 }}>الجزء:</label>
+            <select id="quran-juz-select"
               value={currentJuz}
               onChange={(e) => {
                 const jNum = parseInt(e.target.value);
@@ -654,10 +672,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              const val = parseInt(pageInputVal);
-              if (!isNaN(val)) {
-                handlePageChange(val);
-              }
+              submitPageInput();
             }}
             style={{
               display: 'flex',
@@ -669,20 +684,23 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
               border: '1px solid var(--primary)'
             }}
           >
-            <span style={{ fontSize: '12px', fontWeight: 800, color: 'var(--primary)' }}>ص:</span>
+            <label htmlFor="mushaf-page-input" style={{ fontSize: '12px', fontWeight: 800, color: 'var(--primary)' }}>ص:</label>
             <input
-              type="number"
-              min={1}
-              max={604}
+              id="mushaf-page-input"
+              type="text"
+              inputMode="numeric"
+              role="spinbutton"
+              aria-valuemin={1}
+              aria-valuemax={604}
+              aria-valuenow={pageNumber}
+              aria-label={isRTL ? 'رقم الصفحة' : 'Page number'}
+              aria-invalid={pageInputError ? 'true' : undefined}
+              aria-describedby={pageInputError ? 'mushaf-page-error' : undefined}
+              maxLength={4}
               value={pageInputVal}
-              onChange={(e) => setPageInputVal(e.target.value)}
+              onChange={(e) => { setPageInputVal(e.target.value); if (pageInputError) setPageInputError(''); }}
               onBlur={() => {
-                const val = parseInt(pageInputVal);
-                if (!isNaN(val)) {
-                  handlePageChange(val);
-                } else {
-                  setPageInputVal(pageNumber.toString());
-                }
+                if (String(pageInputVal).trim() !== String(pageNumber)) submitPageInput();
               }}
               style={{
                 width: '46px',
@@ -693,15 +711,14 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
                 color: 'var(--text-primary)',
                 fontWeight: 'bold',
                 fontSize: '13px',
-                textAlign: 'center',
-                outline: 'none'
+                textAlign: 'center'
               }}
             />
             <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>/ 604</span>
             <button
               type="submit"
               style={{
-                background: 'var(--primary)',
+                background: 'var(--primary-strong)',
                 color: 'white',
                 border: 'none',
                 borderRadius: '6px',
@@ -713,6 +730,11 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
             >
               انتقال
             </button>
+            {pageInputError && (
+              <span id="mushaf-page-error" role="alert" style={{ fontSize: '11px', fontWeight: 700, color: '#dc2626' }}>
+                {pageInputError}
+              </span>
+            )}
           </form>
 
           {/* Page Next Button */}
@@ -804,8 +826,8 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
         {/* Reciter Selector */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
           <Volume2 size={20} style={{ color: 'var(--primary)' }} />
-          <span style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--text-primary)' }}>القارئ المرتل:</span>
-          <select
+          <label htmlFor="quran-reciter-select" style={{ fontSize: '14px', fontWeight: 'bold', color: 'var(--text-primary)' }}>القارئ المرتل:</label>
+          <select id="quran-reciter-select"
             value={selectedReciter}
             onChange={(e) => setSelectedReciter(e.target.value)}
             style={{
@@ -837,19 +859,26 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
             {[1, 3, 5, 'infinite'].map((val) => (
               <button
                 key={val}
+                type="button"
                 onClick={() => setRepeatCount(val)}
+                aria-pressed={repeatCount === val}
+                aria-label={val === 'infinite'
+                  ? (isRTL ? 'تكرار الآية بلا توقف' : 'Repeat the ayah without stopping')
+                  : (isRTL ? `تكرار الآية ${val} مرات` : `Repeat the ayah ${val} times`)}
                 style={{
+                  minWidth: '44px',
+                  minHeight: '44px',
                   padding: '4px 8px',
                   borderRadius: '6px',
                   border: 'none',
-                  background: repeatCount === val ? 'var(--primary)' : 'transparent',
+                  background: repeatCount === val ? 'var(--primary-strong)' : 'transparent',
                   color: repeatCount === val ? 'white' : 'var(--text-primary)',
                   fontWeight: 'bold',
                   fontSize: '12px',
                   cursor: 'pointer'
                 }}
               >
-                {val === 'infinite' ? <Infinity size={12} /> : `${val}x`}
+                {val === 'infinite' ? <Infinity size={14} aria-hidden="true" /> : `${val}x`}
               </button>
             ))}
           </div>
@@ -861,7 +890,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
               width: '44px',
               height: '44px',
               borderRadius: '50%',
-              background: 'var(--primary)',
+              background: 'var(--primary-strong)',
               color: 'white',
               border: 'none',
               display: 'flex',
@@ -922,7 +951,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
               padding: '9px 14px',
               borderRadius: '12px',
               border: `1px solid ${showRecitationModal && recitationScope === 'ayah' ? 'var(--primary)' : 'rgba(16, 185, 129, 0.3)'}`,
-              background: showRecitationModal && recitationScope === 'ayah' ? 'var(--primary)' : 'rgba(16, 185, 129, 0.08)',
+              background: showRecitationModal && recitationScope === 'ayah' ? 'var(--primary-strong)' : 'rgba(16, 185, 129, 0.08)',
               color: showRecitationModal && recitationScope === 'ayah' ? 'white' : 'var(--text-primary)',
               fontWeight: 700,
               fontSize: '12px',
@@ -1082,7 +1111,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
                     padding: '6px 14px',
                     borderRadius: '8px',
                     border: 'none',
-                    background: recitationScope === 'page' ? 'var(--primary)' : 'transparent',
+                    background: recitationScope === 'page' ? 'var(--primary-strong)' : 'transparent',
                     color: recitationScope === 'page' ? 'white' : 'var(--text-primary)',
                     fontWeight: 700,
                     fontSize: '12px',
@@ -1105,7 +1134,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
                     padding: '6px 14px',
                     borderRadius: '8px',
                     border: 'none',
-                    background: recitationScope === 'ayah' ? 'var(--primary)' : 'transparent',
+                    background: recitationScope === 'ayah' ? 'var(--primary-strong)' : 'transparent',
                     color: recitationScope === 'ayah' ? 'white' : 'var(--text-primary)',
                     fontWeight: 700,
                     fontSize: '12px',
@@ -1149,7 +1178,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
                     padding: '6px 12px',
                     borderRadius: '8px',
                     border: 'none',
-                    background: recitationMode === 'voice' ? 'var(--primary)' : 'transparent',
+                    background: recitationMode === 'voice' ? 'var(--primary-strong)' : 'transparent',
                     color: recitationMode === 'voice' ? 'white' : 'var(--text-primary)',
                     fontWeight: 700,
                     fontSize: '12px',
@@ -1168,7 +1197,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
                     padding: '6px 12px',
                     borderRadius: '8px',
                     border: 'none',
-                    background: recitationMode === 'text' ? 'var(--primary)' : 'transparent',
+                    background: recitationMode === 'text' ? 'var(--primary-strong)' : 'transparent',
                     color: recitationMode === 'text' ? 'white' : 'var(--text-primary)',
                     fontWeight: 700,
                     fontSize: '12px',
@@ -1473,7 +1502,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
                     padding: '8px 20px',
                     borderRadius: '10px',
                     border: 'none',
-                    background: 'var(--primary)',
+                    background: 'var(--primary-strong)',
                     color: 'white',
                     fontWeight: 700,
                     fontSize: '13px',
@@ -1604,7 +1633,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
                         try { await submitCurrentResultForReview(); setReviewSubmitState('submitted'); }
                         catch { setReviewSubmitState('error'); }
                       }}
-                      style={{ border: 0, borderRadius: '8px', padding: '8px 12px', background: 'var(--primary)', color: '#fff', fontWeight: 700, cursor: 'pointer' }}>
+                      style={{ border: 0, borderRadius: '8px', padding: '8px 12px', background: 'var(--primary-strong)', color: '#fff', fontWeight: 700, cursor: 'pointer' }}>
                       {reviewSubmitState === 'submitted' || aiAnalysisResult?.savedSession?.reviewStatus === 'pending' ? 'أُرسلت الجلسة للمعلم' : 'إرسال الجلسة للمعلم'}
                     </button>
                   )}
@@ -2036,7 +2065,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
                     padding: '8px 20px',
                     borderRadius: '10px',
                     border: 'none',
-                    background: 'var(--primary)',
+                    background: 'var(--primary-strong)',
                     color: 'white',
                     fontSize: '13px',
                     fontWeight: 700,
@@ -2256,11 +2285,18 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
                   </button>
 
                   <button
+                    type="button"
                     onClick={() => markAyahRecited(activeAyahObj.number)}
+                    aria-label="تحديد كـ تم التسميع يدوياً"
+                    aria-pressed={Boolean(recitedAyahs[activeAyahObj.number])}
                     style={{
                       background: 'transparent',
                       border: 'none',
                       cursor: 'pointer',
+                      minWidth: '44px',
+                      minHeight: '44px',
+                      alignItems: 'center',
+                      justifyContent: 'center',
                       display: 'flex',
                       color: recitedAyahs[activeAyahObj.number] ? '#10B981' : 'var(--text-secondary)'
                     }}
@@ -2358,7 +2394,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
                             borderRadius: '50%',
                             border: '1.5px solid var(--primary)',
                             color: isActive ? 'white' : 'var(--primary)',
-                            background: isActive ? 'var(--primary)' : 'transparent',
+                            background: isActive ? 'var(--primary-strong)' : 'transparent',
                             fontSize: '0.55em',
                             fontWeight: 800,
                             lineHeight: 1,
@@ -2460,7 +2496,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
             📖 التفسير الميسّر والتدبر للآية {ayahs.find(a => a.number === activeAyahNum)?.numberInSurah || ''}
           </h4>
           {tafsirLoading ? (
-            <div style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>جاري تحميل التفسير والتدبر للآية...</div>
+            <div role="status" style={{ fontSize: '14px', color: 'var(--text-secondary)' }}>{isRTL ? 'جاري تحميل التفسير والتدبر للآية...' : 'Loading the tafsir for this ayah...'}</div>
           ) : (
             <div>
               <p style={{ margin: '0 0 12px 0', fontSize: '15px', color: 'var(--text-primary)', lineHeight: 1.7, direction: 'rtl', textAlign: 'right' }}>

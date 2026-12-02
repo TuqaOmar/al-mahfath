@@ -299,7 +299,7 @@ export const CelebrationOverlay = () => {
                 padding: '12px',
                 borderRadius: '12px',
                 border: 'none',
-                background: 'var(--primary)',
+                background: 'var(--primary-strong)',
                 color: 'white',
                 fontWeight: 'bold',
                 fontSize: '14px',

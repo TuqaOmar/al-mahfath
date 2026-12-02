@@ -148,7 +148,9 @@ service cloud.firestore {
     }
 
     match /groups/{groupId} {
-      allow read: if isSignedIn();
+      // Group docs carry the invite code: only admins and the group's own teacher read them.
+      // Students join through /api/groups/lookup and /api/groups/join. (QA MFT-002)
+      allow read: if isAdmin() || (isTeacher() && resource.data.teacherId == request.auth.uid);
       // Group writes go through the API to keep memberships and counters atomic.
       allow write: if false;
     }

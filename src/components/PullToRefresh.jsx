@@ -220,7 +220,7 @@ export const PullToRefresh = ({
                     width: '22px',
                     height: '22px',
                     borderRadius: '50%',
-                    background: 'var(--primary)',
+                    background: 'var(--primary-strong)',
                     color: 'white',
                     display: 'flex',
                     alignItems: 'center',

@@ -493,7 +493,7 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
               <button
                 data-testid="save-declared-pages"
                 onClick={() => handleQuickUpdateLevel(quickPagesInput)}
-                style={{ padding: '10px 22px', borderRadius: '10px', border: 'none', background: 'var(--primary)', color: 'white', fontWeight: 'bold', cursor: 'pointer' }}
+                style={{ padding: '10px 22px', borderRadius: '10px', border: 'none', background: 'var(--primary-strong)', color: 'white', fontWeight: 'bold', cursor: 'pointer' }}
               >
                 حفظ والتحديث 🚀
               </button>
@@ -656,7 +656,7 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
                   padding: '5px 12px',
                   borderRadius: '8px',
                   border: `1px solid ${activeJuzTab === 'all' ? 'var(--primary)' : 'var(--glass-border)'}`,
-                  background: activeJuzTab === 'all' ? 'var(--primary)' : 'transparent',
+                  background: activeJuzTab === 'all' ? 'var(--primary-strong)' : 'transparent',
                   color: activeJuzTab === 'all' ? 'white' : 'var(--text-secondary)',
                   fontSize: '12px',
                   fontWeight: 'bold',
@@ -855,7 +855,7 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
             <label style={{ display: 'flex', flexDirection: 'column', fontSize: '12.5px', fontWeight: 700, color: 'var(--text-secondary)' }}>رقم السورة<input aria-label="رقم السورة للتقدم" type="number" min="1" max="114" value={ayahSurah} onChange={event => setAyahSurah(event.target.value)} style={{ ...{ display: 'block', marginTop: '6px', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--glass-border)', background: 'var(--bg-color)', color: 'var(--text-primary)', fontSize: '14px', boxSizing: 'border-box' }, width: '96px' }} /></label>
             <label style={{ display: 'flex', flexDirection: 'column', fontSize: '12.5px', fontWeight: 700, color: 'var(--text-secondary)' }}>رقم الآية<input aria-label="رقم الآية للتقدم" type="number" min="1" max="286" value={ayahNumber} onChange={event => setAyahNumber(event.target.value)} style={{ ...{ display: 'block', marginTop: '6px', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--glass-border)', background: 'var(--bg-color)', color: 'var(--text-primary)', fontSize: '14px', boxSizing: 'border-box' }, width: '96px' }} /></label>
             <label style={{ display: 'flex', flexDirection: 'column', fontSize: '12.5px', fontWeight: 700, color: 'var(--text-secondary)' }}>الحالة<select aria-label="حالة تقدم الآية" value={ayahStatus} onChange={event => setAyahStatus(event.target.value)} style={{ display: 'block', marginTop: '6px', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--glass-border)', background: 'var(--bg-color)', color: 'var(--text-primary)', fontSize: '14px', boxSizing: 'border-box' }}><option value="learning">قيد الحفظ</option><option value="review">مراجعة</option><option value="memorized">مصرّح بحفظها ذاتيًا</option><option value="unmemorized">غير محفوظ</option></select></label>
-            <button type="button" data-testid="save-ayah-progress" disabled={ayahSaving} onClick={saveRecordedAyahProgress} style={{ padding: '10px 18px', borderRadius: '10px', border: 'none', background: 'var(--primary)', color: '#FFFFFF', fontWeight: 700, fontSize: '13.5px', cursor: ayahSaving ? 'wait' : 'pointer', opacity: ayahSaving ? 0.7 : 1 }}>{ayahSaving ? 'جاري الحفظ...' : 'حفظ تقدم الآية'}</button>
+            <button type="button" data-testid="save-ayah-progress" disabled={ayahSaving} onClick={saveRecordedAyahProgress} style={{ padding: '10px 18px', borderRadius: '10px', border: 'none', background: 'var(--primary-strong)', color: '#FFFFFF', fontWeight: 700, fontSize: '13.5px', cursor: ayahSaving ? 'wait' : 'pointer', opacity: ayahSaving ? 0.7 : 1 }}>{ayahSaving ? 'جاري الحفظ...' : 'حفظ تقدم الآية'}</button>
           </div>
           <div data-testid="ayah-progress-count" style={{ marginTop: '12px', fontSize: '12.5px', color: 'var(--text-secondary)' }}>الآيات ذات السجل: {Object.keys(ayahPortfolio).length}</div>
           {ayahFeedback && <div role={ayahFeedback.startsWith('تعذر') ? 'alert' : 'status'} data-testid="ayah-progress-feedback" style={{ marginTop: '10px', fontSize: '13px', color: ayahFeedback.startsWith('تعذر') ? '#B91C1C' : '#047857' }}>{ayahFeedback}</div>}

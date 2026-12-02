@@ -55,6 +55,20 @@ test('public recitation analysis cannot auto-save without authentication', async
   });
 });
 
+test('audio recitation checks require sign-in (QA MFT-007)', async () => {
+  await withServer(async baseUrl => {
+    const response = await fetch(baseUrl + '/api/ai/recitation-check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        audioBase64: 'data:audio/webm;base64,AAAA',
+        autoSave: false, pageNumber: 604, surahNumber: 112, ayahNumber: 6222
+      })
+    });
+    assert.equal(response.status, 401);
+  });
+});
+
 test('public recitation analysis remains available when no save is requested', async () => {
   await withServer(async baseUrl => {
     const response = await fetch(baseUrl + '/api/ai/recitation-check', {

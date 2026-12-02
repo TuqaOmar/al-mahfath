@@ -1,5 +1,5 @@
 import { declaredPages, nextDeclaredPage } from '../lib/memorization';
-import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef, Suspense, lazy } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, MotionConfig } from 'framer-motion';
 import { 
@@ -66,8 +66,6 @@ import { PresentationModal } from '../components/PresentationModal';
 import { DocumentationModal } from '../components/DocumentationModal';
 import { QuickSettingsMenu } from '../components/QuickSettingsMenu';
 import { RoleSwitcherMenu } from '../components/RoleSwitcherMenu';
-import { SimilaritiesView } from '../components/SimilaritiesView';
-import { MindMapsView } from '../components/MindMapsView';
 
 import { JoinGroupModal } from '../components/onboarding/JoinGroupModal';
 import { TeacherDashboard } from '../components/teacher/TeacherDashboard';
@@ -76,12 +74,17 @@ import { TeacherStudentProfileModal } from '../components/teacher/TeacherStudent
 import { TeacherGroupsView } from '../components/teacher/TeacherGroupsView';
 import { TeacherReportsView } from '../components/teacher/TeacherReportsView';
 import { AdminDashboard } from '../components/admin/AdminDashboard';
-import { TajweedLab } from '../components/tajweed/TajweedLab';
 import { useUiConfiguration } from '../lib/uiConfiguration';
 import { getNavigation } from '../lib/navigation';
 import { useBackHandler } from '../hooks/useBackHandler';
 import { useSoftKeyboard } from '../hooks/useSoftKeyboard';
 import { getFortressPlanFromFirestore, saveFortressPlanToFirestore, currentFortressCompletion, numericFortressCompletion, fortressKeys } from '../lib/fortressService';
+import { defaultAvatar } from '../lib/avatar';
+
+// Heavy views load on first open: MindMapsView pulls the 2.6MB mind-map JSON. (QA MFT-006)
+const SimilaritiesView = lazy(() => import('../components/SimilaritiesView').then(m => ({ default: m.SimilaritiesView })));
+const MindMapsView = lazy(() => import('../components/MindMapsView').then(m => ({ default: m.MindMapsView })));
+const TajweedLab = lazy(() => import('../components/tajweed/TajweedLab').then(m => ({ default: m.TajweedLab })));
 
 
 // Hadiths on the virtues of the Quran
@@ -455,7 +458,7 @@ const Dashboard = () => {
                   style={{
                     padding: '8px 16px',
                     borderRadius: '10px',
-                    background: 'var(--primary)',
+                    background: 'var(--primary-strong)',
                     color: '#FFFFFF',
                     border: 'none',
                     fontSize: '12.5px',
@@ -757,7 +760,7 @@ const Dashboard = () => {
                         height: '24px',
                         borderRadius: '50%',
                         border: isDone ? 'none' : '1.5px solid var(--text-secondary)',
-                        background: isDone ? 'var(--primary)' : 'transparent',
+                        background: isDone ? 'var(--primary-strong)' : 'transparent',
                         color: 'white',
                         display: 'flex',
                         alignItems: 'center',
@@ -920,6 +923,10 @@ const Dashboard = () => {
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh', background: 'var(--bg-color)', width: '100%', maxWidth: '100vw', overflowX: 'hidden', boxSizing: 'border-box' }}>
+      {/* Keyboard users jump past the sidebar and header. (QA 2026-11-29 F9) */}
+      <a href="#main-content" className="skip-link">
+        {isRTL ? 'تخطَّ إلى المحتوى' : 'Skip to content'}
+      </a>
       {/* Desktop sidebar; mobile navigates with the bottom bar + "More" sheet */}
       {!isMobile && (
         <Sidebar
@@ -983,7 +990,7 @@ const Dashboard = () => {
             {isMobile && (
               <img
                 data-testid="header-profile-photo"
-                src={user?.photoURL || 'https://api.dicebear.com/7.x/avataaars/svg?seed=Ahmad'}
+                src={user?.photoURL || defaultAvatar(user?.name)}
                 alt=""
                 style={{ width: '38px', height: '38px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--primary)', flexShrink: 0 }}
               />
@@ -1105,7 +1112,8 @@ const Dashboard = () => {
         )}
 
         {/* Dashboard Main Content View with Native Pull-To-Refresh */}
-        <main style={{ 
+        <main id="main-content" tabIndex={-1} style={{ 
+          outline: 'none',
           padding: isMobile ? '12px 12px calc(90px + env(safe-area-inset-bottom, 0px)) 12px' : (isLaptop ? '20px 20px 40px 20px' : '28px 32px'), 
           flex: 1, 
           minWidth: 0, 
@@ -1151,13 +1159,15 @@ const Dashboard = () => {
           {/* Short fade between tabs (opacity only: a transform would re-anchor fixed docks inside a tab). */}
           <MotionConfig reducedMotion="user">
             <motion.div key={activeTab} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.16, ease: 'easeOut' }}>
-              {isMobile ? (
-                <PullToRefresh onRefresh={handleRefreshDashboard}>
-                  {renderTabContent()}
-                </PullToRefresh>
-              ) : (
-                renderTabContent()
-              )}
+              <Suspense fallback={<div role="status" style={{ padding: '48px', textAlign: 'center', color: 'var(--text-secondary)' }}>{isRTL ? 'جارٍ التحميل…' : 'Loading…'}</div>}>
+                {isMobile ? (
+                  <PullToRefresh onRefresh={handleRefreshDashboard}>
+                    {renderTabContent()}
+                  </PullToRefresh>
+                ) : (
+                  renderTabContent()
+                )}
+              </Suspense>
             </motion.div>
           </MotionConfig>
         </main>

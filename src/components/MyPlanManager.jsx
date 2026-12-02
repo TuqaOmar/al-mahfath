@@ -120,7 +120,7 @@ export const MyPlanManager = () => {
         gap: '16px'
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          <div style={{ width: '52px', height: '52px', borderRadius: '16px', background: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <div style={{ width: '52px', height: '52px', borderRadius: '16px', background: 'var(--primary-strong)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Sliders size={28} />
           </div>
           <div>
@@ -140,7 +140,7 @@ export const MyPlanManager = () => {
           style={{
             padding: '12px 24px',
             borderRadius: '12px',
-            background: 'var(--primary)',
+            background: 'var(--primary-strong)',
             color: 'white',
             border: 'none',
             fontWeight: 'bold',

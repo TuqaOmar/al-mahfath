@@ -11,6 +11,7 @@
 
 ## العيوب المكتشفة
 ### 🐞 خلل (0)
+- أُغلقت في 2026-12-02 (فحصا 26 و29 نوفمبر): خطأ الدخول يغلق النافذة (AuthContext)، قراءة رموز الحلقات لأي حساب (firestore.rules)، أصفار وهمية في لوحة المشرف، صفحة بيضاء لأي رابط غير موجود (NotFound)، خانة رقم الصفحة ترفض الأرقام العربية وتتجاهل خارج المدى، حد «غير نشطة» عند اليوم 7، og:image نسبي، صورة dicebear الخارجية، تباين الأزرار الخضراء، إطار التركيز المخفي، نافذة الملف الشخصي بلا dialog، قوائم select بلا اسم.
 
 ### ⧉ تكرار (0)
 - أُغلقت في 2026-11-15: المستند الافتراضي للمستخدم صار `defaultUserFields()` واحدًا في AuthContext؛ قيم الهدف اليومي الافتراضية مشتركة في `src/lib/planDefaults.js` (الشاشتان تكتبان نفس حقول preferences)؛ درجة مسار Gemini المباشر صارت من الخوارزمية نفسها (درجة النموذج في `modelAccuracy`).
@@ -49,11 +50,11 @@
 _سياقات، Firebase، api، ترجمة، عناصر UI عامة — يستخدمها الجميع_
 
 ### `src/components/SafeBoundary.jsx`
-- **يفعل:** يلتقط أي خطأ عرض في الشجرة ويعرض بطاقة عربية مطمئنة مع نص الخطأ وزرين: استئناف (يصفّر الحالة) أو الذهاب إلى /dashboard.
+- **يفعل:** يلتقط أي خطأ عرض في الشجرة ويعرض بطاقة مطمئنة (عربي أو إنجليزي حسب `<html lang>` الذي يضبطه LanguageContext) مع نص الخطأ وزرين: استئناف (يصفّر الحالة) أو الذهاب إلى /dashboard.
 - **لماذا:** في React الخطأ غير الملتقط يفرّغ الشاشة كلها؛ هذا يمنع الشاشة البيضاء.
 - **متى:** يلف التطبيق كله في main.jsx، ويُستخدم أيضًا داخل Dashboard حول التبويبات.
 - **إن تعطّل:** أي خطأ عرض = شاشة بيضاء.
-- **انتبه:** زر الاستئناف يعيد عرض نفس الشجرة، فإن كان الخطأ ثابتًا سيظهر مجددًا فورًا.
+- **انتبه:** زر الاستئناف يعيد عرض نفس الشجرة، فإن كان الخطأ ثابتًا سيظهر مجددًا فورًا. | مكوّن class فلا يستخدم useLanguage؛ يقرأ document.documentElement.lang.
 - **يستخدمه:** main.jsx, Dashboard.jsx
 
 ### `src/components/ThemeToggle.jsx`
@@ -87,6 +88,7 @@ _سياقات، Firebase، api، ترجمة، عناصر UI عامة — يست�
 - **يفعل:** يستمع لـ onAuthStateChanged ويحمّل users/{uid} من Firestore (أو ينشئ مستندًا افتراضيًا إن لم يوجد)، مع منع تحميلين متزامنين لنفس المستخدم. يوفر: user، activeRole/availableRoles/setActiveRole (الدور النشط محفوظ في localStorage لكل مستخدم)، login/signup (Firebase Auth بريد+كلمة مرور، رسائل خطأ عربية)، loginWithGoogle (ينتظر loadAuthenticatedProfile ويرجع الملف الكامل حتى يكون user في السياق قبل التنقل)، logout، deleteAccount، updateUserData (يسمح فقط بـ name/photoURL/preferences/favorites/fortressPlan/hasCompletedWizard ويرفض حقول الحفظ)، applyConfirmedUser (يقبل ملفًا فقط إن كان persisted ولنفس المستخدم)، refreshUserData (من الخادم مباشرة getDocFromServer، يرفض الكاش والكتابات المعلقة)، hasRole.
 - **لماذا:** قائمة الحقول المسموحة تطابق firestore.rules (isSafeProfileUpdate) حتى لا تُرفض الكتابة. الحماية من السباق (التحقق أن auth.currentUser لم يتغير قبل setUser) تمنع ظهور بيانات مستخدم سابق بعد تبديل الحساب.
 - **متى:** يغلف التطبيق كله؛ لا يعرض أي شيء حتى ينتهي loading الأول. كل شاشة تقرأ user منه.
+- **انتبه (loading):** loading العام للتحميل الأول فقط. login/signup لا يضبطانه إلى true، لأن `{!loading && children}` يمسح الشجرة كلها فتنغلق AuthModal قبل عرض الخطأ؛ AuthModal يستخدم isLoading المحلي.
 - **إن تعطّل:** التطبيق كله — 50+ ملفًا يستخدم useAuth.
 - **انتبه:** الحقول الافتراضية لحساب جديد في `defaultUserFields()` (يستخدمها signup وloadAuthenticatedProfile) — أي تعديل عليها يجب أن تقبله قاعدة isSafeInitialUser. | hasRole('teacher') يرجع true للمشرف، لكن grantedRoles لا يعطيه دور المعلم في مبدّل الأدوار. | deleteAccount يستدعي DELETE /api/user/me (server/accountDeletion.js يحذف كل البيانات ثم حساب Auth بصلاحية Admin — لا حاجة لإعادة الدخول)، ثم signOut ومسح ma7fath_user وسجلات المحادثة المحلية. Dashboard لا ينتقل لـ / إلا عند النجاح. | signup لا يضبط activeRole (يبقى من الحالة السابقة). | login يستدعي loadAuthenticatedProfile بينما onAuthStateChanged يستدعيها أيضًا — منع التكرار عبر profileLoadsRef. | logout يمسح مفاتيح ma7fath_active_tab:* من sessionStorage حتى يبدأ الدخول التالي من الرئيسية.
 - **يستخدم:** firebase.js
@@ -155,6 +157,11 @@ _سياقات، Firebase، api، ترجمة، عناصر UI عامة — يست�
 - **إن تعطّل:** إما أن يتصل الإنتاج بمحاكي غير موجود، أو تكتب الاختبارات في بيانات حقيقية.
 - **يستخدمه:** firebase.js
 
+### `src/lib/avatar.js`
+- **يفعل:** defaultAvatar(name) يرجع data URL لصورة SVG محلية: أول حرف من الاسم على لون محسوب من الاسم.
+- **لماذا:** بديل api.dicebear.com (صورة واحدة للجميع، وتنكسر بدون نت أو إن انحجب الموقع).
+- **يستخدمه:** Sidebar.jsx, Dashboard.jsx, UserProfileModal.jsx, AdminDashboard.jsx, AdminDistributionView.jsx
+
 ### `src/lib/planDefaults.js`
 - **يفعل:** DEFAULT_DAILY_TARGET وDEFAULT_OLD_REVIEW_TARGET.
 - **لماذا:** MyPlanManager وFiveFortressesPlan وAiAssistant تقرأ نفس حقول preferences؛ قيمة افتراضية واحدة تمنع اختلاف الشاشتين.
@@ -179,13 +186,20 @@ _سياقات، Firebase، api، ترجمة، عناصر UI عامة — يست�
 _نقطة الدخول، التوجيه، الصفحات، التنقل، النوافذ العامة_
 
 ### `src/App.jsx`
-- **يفعل:** يعرض AppUpdatePrompt فوق كل المسارات. ثلاثة مسارات فقط: / (LandingPage عام)، /wizard (OnboardingWizard، محمي ويشترط عدم إكمال المعالج)، /dashboard (Dashboard، محمي ويشترط إكمال المعالج).
+- **يفعل:** يعرض AppUpdatePrompt فوق كل المسارات. ثلاثة مسارات: / (LandingPage عام)، /wizard (OnboardingWizard، محمي ويشترط عدم إكمال المعالج)، /dashboard (Dashboard، محمي ويشترط إكمال المعالج)، و`*` لأي رابط آخر (NotFound).
 - **لماذا:** كل التنقل الداخلي يحدث داخل Dashboard عبر تبويبات (state) لا عبر مسارات URL.
 - **متى:** عند كل تغيير مسار.
 - **إن تعطّل:** لا تنقل بين الصفحات الثلاث.
-- **انتبه:** لا يوجد مسار 404 ولا مسارات للتبويبات (Dashboard يحفظ التبويب في sessionStorage).
-- **يستخدم:** LandingPage.jsx, Dashboard.jsx, OnboardingWizard.jsx, ProtectedRoute.jsx, AppUpdatePrompt.jsx
+- **انتبه:** لا مسارات للتبويبات (Dashboard يحفظ التبويب في sessionStorage).
+- **يستخدم:** LandingPage.jsx, Dashboard.jsx, OnboardingWizard.jsx, NotFound.jsx, ProtectedRoute.jsx, AppUpdatePrompt.jsx
 - **يستخدمه:** main.jsx
+
+### `src/pages/NotFound.jsx`
+- **يفعل:** صفحة «الصفحة غير موجودة» ثنائية اللغة مع رابط للرئيسية (/dashboard للمسجّل، / للضيف).
+- **لماذا:** بدونها أي رابط خاطئ يعرض صفحة بيضاء (vercel.json يعيد كل شيء إلى index.html).
+- **يستخدم:** LanguageContext.jsx, AuthContext.jsx
+- **يستخدمه:** App.jsx
+
 
 ### `src/components/AppUpdatePrompt.jsx`
 - **يفعل:** في التطبيق الأصلي فقط (Capacitor) يسأل المتجر عبر @capawesome/capacitor-app-update عند فتح التطبيق؛ إن وُجد إصدار أحدث يعرض نافذة "يتوفر تحديث جديد" (عربي/إنجليزي). "تحديث الآن": على أندرويد شاشة Google Play للتحديث الفوري إن كانت مسموحة وإلا فتح صفحة المتجر؛ على iOS فتح App Store. "لاحقًا" تخفيها لهذا الإصدار 24 ساعة (localStorage ma7fath_update_snooze).
@@ -283,12 +297,12 @@ _نقطة الدخول، التوجيه، الصفحات، التنقل، الن
 - **يستخدمه:** Dashboard.jsx
 
 ### `src/components/UserProfileModal.jsx`
-- **يفعل:** تعديل الاسم ورفع صورة (jpeg/png/webp/gif ≤ 2MB) إلى Storage avatars/{uid}/، ثم حفظ الرابط عبر updateUserData؛ يحذف الملف المرفوع إن فشل الحفظ. يعرض المستوى والـ streak.
+- **يفعل:** تعديل الاسم ورفع صورة (jpeg/png/webp/gif ≤ 2MB) إلى Storage avatars/{uid}/، ثم حفظ الرابط عبر updateUserData؛ يحذف الملف المرفوع إن فشل الحفظ. يعرض المستوى والـ streak. نافذة حقيقية: role=dialog وaria-modal، والتركيز ينتقل لحقل الاسم ويبقى داخلها مع Tab ويرجع لمن فتحها عند الإغلاق، وزر الإغلاق 44px بـ aria-label.
 - **لماذا:** الحدود تطابق storage.rules (2MB، image/*).
 - **متى:** من الهيدر أو الشريط السفلي.
 - **إن تعطّل:** لا تعديل للملف.
 - **انتبه:** يتطلب تفعيل Firebase Storage في المشروع — حتى 2026-10-07 الحاوية gen-lang-client-0651186360.firebasestorage.app ترد 404 فكل رفع يفشل. مهلة الرفع 30 ثانية (firebase.js) ورسالة الخطأ تعرض رمز Firebase. | خانة 'الحصون' تعرض 5 ثابتة دائمًا. | الصور القديمة لا تُحذف عند رفع جديدة.
-- **يستخدم:** AuthContext.jsx, LanguageContext.jsx, firebase.js
+- **يستخدم:** AuthContext.jsx, LanguageContext.jsx, firebase.js, avatar.js
 - **يستخدمه:** Dashboard.jsx
 
 ### `src/components/mobile/MobileWelcomeView.jsx`
@@ -343,6 +357,7 @@ _نقطة الدخول، التوجيه، الصفحات، التنقل، الن
 
 ### `src/main.jsx`
 - **يفعل:** يركّب React داخل #root بترتيب المزوّدات: SafeBoundary ← Auth ← Language ← Theme ← Notification ← App، ويستورد index.css.
+- **انتبه (index.css):** متغيرات `--primary-strong` (#047857، خلفية خضراء خلف نص أبيض بتباين 5.5) و`--focus-ring` و`--link-blue`؛ قاعدة `*:focus-visible` بـ !important تتغلب على `outline: 'none'` المضمّنة في المكوّنات؛ صنف `.skip-link`. استخدم `var(--primary-strong)` لا `var(--primary)` لأي خلفية عليها نص أبيض.
 - **لماذا:** ترتيب المزودات مهم: NotificationContext يحتاج useAuth، وAuth يحجب العرض حتى يُحمَّل المستخدم.
 - **متى:** مرة واحدة عند فتح الصفحة.
 - **إن تعطّل:** التطبيق كله لا يعمل.
@@ -363,7 +378,7 @@ _نقطة الدخول، التوجيه، الصفحات، التنقل، الن
 - **لماذا:** تبديل التبويب الافتراضي حسب الدور النشط عند تغيّر المستخدم أو الدور. تعليم الحصن من الرئيسية يقرأ الخطة المحفوظة أولًا ثم يعدّل علامة واحدة (لا يستبدل الخطة).
 - **متى:** طوال جلسة المستخدم بعد المعالج.
 - **إن تعطّل:** كل شيء بعد تسجيل الدخول.
-- **انتبه:** كل تبويب داخلي في AdminDashboard يستدعي onNavigateTab ← setActiveTab('admin-' + id)، فأي تبويب جديد هناك يحتاج case 'admin-<id>' هنا وإلا يظهر 'قسم … قيد التفعيل' (community وbadges كانا ناقصين). | التبويبات ليست في الـ URL — لا يمكن مشاركة رابط لتبويب (التحديث يسترجع التبويب من sessionStorage في نفس النافذة فقط). | لا تضف transform لحركة التبويب — يكسر العناصر fixed داخل التبويبات. | بعض الواردات غير مستخدمة (ThemeProvider، VisualProgressTracker). | ~1200 سطر بأنماط inline — أكبر ملف في الهيكل.
+- **انتبه:** كل تبويب داخلي في AdminDashboard يستدعي onNavigateTab ← setActiveTab('admin-' + id)، فأي تبويب جديد هناك يحتاج case 'admin-<id>' هنا وإلا يظهر 'قسم … قيد التفعيل' (community وbadges كانا ناقصين). | التبويبات ليست في الـ URL — لا يمكن مشاركة رابط لتبويب (التحديث يسترجع التبويب من sessionStorage في نفس النافذة فقط). | لا تضف transform لحركة التبويب — يكسر العناصر fixed داخل التبويبات. | بعض الواردات غير مستخدمة (ThemeProvider، VisualProgressTracker). | ~1200 سطر بأنماط inline — أكبر ملف في الهيكل. | SimilaritiesView وMindMapsView وTajweedLab تُحمَّل بـ React.lazy داخل Suspense (MindMapsView يسحب JSON بحجم 2.6MB)؛ لا تستوردها استيرادًا عاديًا في ملف آخر وإلا يرجع الحجم للملف الرئيسي. | رابط «تخطَّ إلى المحتوى» (.skip-link) يقفز إلى main#main-content.
 - **يستخدم:** memorization.js, Card.jsx, Sidebar.jsx, AchievementsView.jsx, RoleSwitcherMenu.jsx, ThemeContext.jsx, AuthContext.jsx, PullToRefresh.jsx, LanguageContext.jsx, AiAssistant.jsx, Community.jsx, QuranMapPage.jsx, PostSessionDhikr.jsx, AnalyticsView.jsx, VisualProgressTracker.jsx, QuranInteractiveView.jsx, SafeBoundary.jsx, LearningStyleProfiler.jsx, MyPlanManager.jsx, FiveFortressesPlan.jsx, quranData.js, NotificationCenter.jsx, NotificationContext.jsx, ReviewReminderAlert.jsx, CelebrationOverlay.jsx, BottomNavBar.jsx, MoreToolsModal.jsx, UserProfileModal.jsx, PresentationModal.jsx, DocumentationModal.jsx, QuickSettingsMenu.jsx, SimilaritiesView.jsx, MindMapsView.jsx, JoinGroupModal.jsx, TeacherDashboard.jsx, TeacherStudentsView.jsx, TeacherStudentProfileModal.jsx, TeacherGroupsView.jsx, TeacherReportsView.jsx, AdminDashboard.jsx, TajweedLab.jsx, uiConfiguration.js, fortressService.js, navigation.js, useBackHandler.js, useSoftKeyboard.js
 - **يستخدمه:** App.jsx
 
@@ -571,7 +586,7 @@ _المصحف والتسميع، الحصون الخمسة، الخريطة، ا
 - **لماذا:** التسميع يرسل userId فيصبح autoSave=true فيحفظ الخادم المحاولة (idempotent بـ sessionId). أمثلة جاهزة للصفحة 2 (صحيحة وبخطأ 'للمتقون') لعرض كشف اللحن الجلي.
 - **متى:** تبويب daily-session/mushaf، أو من الخريطة والخرائط الذهنية والمتشابهات عبر onSelectPageForRecitation.
 - **إن تعطّل:** الميزة الأساسية للتطبيق تتوقف.
-- **انتبه:** الآيات المعلّمة 'تم التسميع' يدويًا (recitedAyahs) محلية فقط وتضيع عند التنقل. | شارة دقة كل آية تُبنى من السجل بمفتاح ayahNumber — محاولات الصفحة الكاملة لها ayahNumber=null فلا تظهر على الآيات. | يعتمد على خدمات خارجية: التفسير والصوت بلا بديل عند تعطلها، وشكل الصفحة من quran.com (له بديل نصي). | activeAyahNum يبدأ بـ 8 قبل تحميل الصفحة. | المتصفح يطلق pause قبل ended؛ onPause يتجاهله إن كان audio.ended وإلا يتوقف التشغيل بعد آية واحدة.
+- **انتبه:** الآيات المعلّمة 'تم التسميع' يدويًا (recitedAyahs) محلية فقط وتضيع عند التنقل. | شارة دقة كل آية تُبنى من السجل بمفتاح ayahNumber — محاولات الصفحة الكاملة لها ayahNumber=null فلا تظهر على الآيات. | يعتمد على خدمات خارجية: التفسير والصوت بلا بديل عند تعطلها، وشكل الصفحة من quran.com (له بديل نصي). | activeAyahNum يبدأ بـ 8 قبل تحميل الصفحة. | المتصفح يطلق pause قبل ended؛ onPause يتجاهله إن كان audio.ended وإلا يتوقف التشغيل بعد آية واحدة. | خانة رقم الصفحة type=text مع inputMode=numeric وrole=spinbutton: submitPageInput يحوّل الأرقام العربية ٠-٩ والفارسية، ويعرض «رقم الصفحة من 1 إلى 604» ويعيد الخانة للصفحة الحالية عند قيمة خارج المدى. | أزرار التكرار 44px مع aria-label وaria-pressed. | قوائم السورة/الجزء/القارئ مربوطة بـ label (ids: quran-surah-select, quran-juz-select, quran-reciter-select).
 - **يستخدم:** LanguageContext.jsx, AuthContext.jsx, useRecitationRecorder.js, api.js, quranData.js, MushafPage.jsx, server/index.js
 - **يستخدمه:** Dashboard.jsx
 
@@ -644,7 +659,7 @@ _لوحات المعلم والإدارة_
 - **لماذا:** دور المعلم يمر عبر الخادم (لأنه يتحقق من ملكية الحلقات)، بينما دور المشرف يُكتب مباشرة (قواعد Firestore تسمح للمشرف).
 - **متى:** التبويب الافتراضي للدور 'مشرف'.
 - **إن تعطّل:** لا إدارة.
-- **انتبه:** إنشاء الحلقة موجود في تبويب التوزيع (AdminDistributionView) فقط؛ تبويب المجموعات فيه زر 'إنشاء حلقة جديدة' (admin-groups-create) ينقل إليه. | تبويب 'التحليلات والنمو' نص فقط بلا بيانات. | حالة المستخدم 'نشط' = تدريب مؤكد خلال آخر 7 أيام بتوقيت عمّان (status من /api/admin/users، نفس تعريف 'النشطون هذا الأسبوع')، وعليها يعمل فلترا 'نشطون/غير نشطين'. | الإحصاءات والحلقات تُجلب عند تغيير التبويب؛ قائمة المستخدمين تُجلب صفحة صفحة من /api/admin/users?page&search&filter (البحث بعد 300ms، وأي بحث/فلتر/تبويب جديد يعود للصفحة 1، ورد الطلب الأقدم يُهمل). تبويب المعلمات يفرض filter=teacher. فحص 'آخر مشرف' يعتمد adminCount من الخادم لا الصفحة المعروضة. | لا يمكن إلغاء صلاحية الإدارة عن الحساب نفسه أو عن آخر مشرف (فحص في الواجهة فقط — قواعد Firestore تسمح للمشرف).
+- **انتبه:** إنشاء الحلقة موجود في تبويب التوزيع (AdminDistributionView) فقط؛ تبويب المجموعات فيه زر 'إنشاء حلقة جديدة' (admin-groups-create) ينقل إليه. | تبويب 'التحليلات والنمو' نص فقط بلا بيانات. | حالة المستخدم 'نشط' = تدريب مؤكد خلال آخر 7 أيام بتوقيت عمّان (status من /api/admin/users، نفس تعريف 'النشطون هذا الأسبوع')، وعليها يعمل فلترا 'نشطون/غير نشطين'. | الإحصاءات والحلقات تُجلب عند تغيير التبويب؛ قائمة المستخدمين تُجلب صفحة صفحة من /api/admin/users?page&search&filter (البحث بعد 300ms، وأي بحث/فلتر/تبويب جديد يعود للصفحة 1، ورد الطلب الأقدم يُهمل). تبويب المعلمات يفرض filter=teacher. فحص 'آخر مشرف' يعتمد adminCount من الخادم لا الصفحة المعروضة. | لا يمكن إلغاء صلاحية الإدارة عن الحساب نفسه أو عن آخر مشرف (فحص في الواجهة فقط — قواعد Firestore تسمح للمشرف). | فشل /api/groups أو /api/admin/overview يضبط adminDataError فيعرض تبويبا لوحة القيادة والمجموعات بطاقة «تعذر تحميل الإحصائيات» مع زر إعادة المحاولة بدل أصفار وهمية.
 - **يستخدم:** memorization.js, LanguageContext.jsx, AdminPerformanceDashboard.jsx, AdminDistributionView.jsx, firebase.js, api.js, AdminExperienceSettings.jsx, AdminCommunityView.jsx, groups.js
 - **يستخدمه:** Dashboard.jsx
 
@@ -863,7 +878,7 @@ _Express index، routes، middleware، صلاحيات_
 - **لماذا:** خادم واحد يخدم الواجهة والـ API معًا. كل ما يتطلب ثقة (حساب دقة التسميع، نص المصحف المرجعي، الكتابة في Firestore بصلاحيات Admin) يحدث هنا لا في المتصفح.
 - **متى:** يعمل طوال الوقت؛ كل طلب /api يمر عبر logger ثم requireAuth حسب المسار.
 - **إن تعطّل:** كل حواف calls_api (22 حافة) تنقطع.
-- **انتبه:** مسارات المحفظة تتحقق من الملكية (403) قبل 410؛ المحفظة الحقيقية في Firestore users/{uid}/ayah_progress عبر portfolioService. | POST /api/ai/chat يقبل apiKey من جسم الطلب ويفضّله على مفتاح الخادم. | /api/ai/recitation-check يقبل token لـ HuggingFace من العميل. | قائمة نماذج Gemini من GEMINI_MODELS في recitationEngine.js. | /api/ai/chat و/api/ai/recitation-check عليهما rateLimit (20 و15 طلبًا/دقيقة لكل مستخدم أو IP). | /api/ai/chat يرجع fallback وfallbackReason عندما لم يجب أي نموذج. | DELETE /api/user/me يحذف حساب المتصل بالكامل (accountDeletion.js). | review القديم (/api/quran/pages/:n/review) يرجع 410 عمدًا. | Vite يُحمَّل بـ import() داخل startServer فقط (devDependency) — استيراده في أعلى الملف أسقط دالة Vercel كلها (FUNCTION_INVOCATION_FAILED لكل /api). | package.json يثبّت jwks-rsa على ^3 عبر overrides: الإصدار 4 (اعتماد firebase-admin) يعمل require() لـ jose 6 (ESM فقط) ومحمّل Vercel لا يدعمه فيسقط الخادم بـ ERR_REQUIRE_ESM — لا تحذف الـ override. | على Vercel يجب ضبط FIREBASE_SERVICE_ACCOUNT_JSON، وإلا تفشل كل قراءات Firestore في الخادم (503).
+- **انتبه:** مسارات المحفظة تتحقق من الملكية (403) قبل 410؛ المحفظة الحقيقية في Firestore users/{uid}/ayah_progress عبر portfolioService. | POST /api/ai/chat يقبل apiKey من جسم الطلب ويفضّله على مفتاح الخادم. | /api/ai/recitation-check يقبل token لـ HuggingFace من العميل. | قائمة نماذج Gemini من GEMINI_MODELS في recitationEngine.js. | /api/ai/chat و/api/ai/recitation-check عليهما rateLimit (20 و15 طلبًا/دقيقة لكل مستخدم أو IP). | /api/ai/chat يرجع fallback وfallbackReason عندما لم يجب أي نموذج. | DELETE /api/user/me يحذف حساب المتصل بالكامل (accountDeletion.js). | review القديم (/api/quran/pages/:n/review) يرجع 410 عمدًا. | Vite يُحمَّل بـ import() داخل startServer فقط (devDependency) — استيراده في أعلى الملف أسقط دالة Vercel كلها (FUNCTION_INVOCATION_FAILED لكل /api). | package.json يثبّت jwks-rsa على ^3 عبر overrides: الإصدار 4 (اعتماد firebase-admin) يعمل require() لـ jose 6 (ESM فقط) ومحمّل Vercel لا يدعمه فيسقط الخادم بـ ERR_REQUIRE_ESM — لا تحذف الـ override. | على Vercel يجب ضبط FIREBASE_SERVICE_ACCOUNT_JSON، وإلا تفشل كل قراءات Firestore في الخادم (503). | /api/ai/recitation-check: الصوت (audioBase64) يتطلب تسجيل الدخول (401 للضيف) لأنه يستهلك مفاتيح Whisper/Gemini؛ النص المكتوب يبقى متاحًا للضيف.
 - **يستخدم:** recitationEngine.js, firestoreRecitation.js, quranReference.js, auth.js, rateLimit.js, accountDeletion.js, groups.js, community.js, privateUserData.js, fortressPlanPersistence.js
 - **يستخدمه:** api/index.js, AiAssistant.jsx, FiveFortressesPlan.jsx, QuranInteractiveView.jsx, SimilaritiesView.jsx, AdminPerformanceDashboard.jsx, useRecitationRecorder.js, fortressService.js, learningProfileService.js
 
@@ -957,7 +972,7 @@ _safarEcosystem، database، Firestore، محرك التسميع_
 - **يستخدمه:** server/index.js
 
 ### `server/quranActivityStreak.js`
-- **يفعل:** ammanDateKey (YYYY-MM-DD بتوقيت Asia/Amman)، nextQuranActivityStreak (+1 إن كان النشاط السابق أمس، يبقى إن كان اليوم، وإلا يعود 1)، activityNow (يسمح بتثبيت الوقت في الاختبارات عبر MA7FATH_TEST_NOW). daysSinceQuranActivity وstudentActivityStatus: حالة الطالب لفلاتر المعلمة — منقطعة (لا نشاط أو أكثر من 7 أيام)، بحاجة لمتابعة (3–7 أيام)، متميزة (خلال يومين وstreak ≥ 3)، وإلا نشطة.
+- **يفعل:** ammanDateKey (YYYY-MM-DD بتوقيت Asia/Amman)، nextQuranActivityStreak (+1 إن كان النشاط السابق أمس، يبقى إن كان اليوم، وإلا يعود 1)، activityNow (يسمح بتثبيت الوقت في الاختبارات عبر MA7FATH_TEST_NOW). daysSinceQuranActivity وstudentActivityStatus: حالة الطالب لفلاتر المعلمة — منقطعة (لا نشاط أو 7 أيام فأكثر، نفس حد قائمة المشرف في routes/groups.js)، بحاجة لمتابعة (3–6 أيام)، متميزة (خلال يومين وstreak ≥ 3)، وإلا نشطة.
 - **لماذا:** اليوم يُحسب بتوقيت عمّان لا UTC حتى لا ينكسر الـ streak بعد منتصف الليل UTC (الثالثة فجرًا بتوقيت عمّان).
 - **متى:** عند حفظ كل محاولة تسميع، وفي إحصاءات المشرف والتحليلات وخطة الحصون.
 - **إن تعطّل:** الـ streak يُحسب خطأ أو يُصفّر.

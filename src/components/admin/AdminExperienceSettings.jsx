@@ -31,7 +31,7 @@ const Switch = ({ checked, onChange, label }) => (
 const BadgePreview = ({ badge, size = 52 }) => {
   const Icon = badgeRule(badge).icon;
   return (
-    <div style={{ width: size, height: size, borderRadius: '50%', flexShrink: 0, background: badge.visible ? 'var(--primary)' : 'var(--glass-border)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: badge.visible ? '0 6px 14px rgba(16, 185, 129, 0.25)' : 'none' }}>
+    <div style={{ width: size, height: size, borderRadius: '50%', flexShrink: 0, background: badge.visible ? 'var(--primary-strong)' : 'var(--glass-border)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', boxShadow: badge.visible ? '0 6px 14px rgba(16, 185, 129, 0.25)' : 'none' }}>
       <Icon size={Math.round(size * 0.46)} />
     </div>
   );
@@ -161,7 +161,7 @@ export function AdminExperienceSettings({ view = 'badges' }) {
                 <X size={16} /> إغلاق
               </button>
             ) : (
-              <button key="open" type="button" onClick={() => setShowAddForm(true)} style={{ padding: '9px 16px', borderRadius: '11px', backgroundColor: 'var(--primary)', color: 'white', border: '1px solid var(--primary)', fontWeight: 800, fontSize: '13.5px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              <button key="open" type="button" onClick={() => setShowAddForm(true)} style={{ padding: '9px 16px', borderRadius: '11px', backgroundColor: 'var(--primary-strong)', color: 'white', border: '1px solid var(--primary)', fontWeight: 800, fontSize: '13.5px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Plus size={16} /> وسام جديد
               </button>
             )}
@@ -199,7 +199,7 @@ export function AdminExperienceSettings({ view = 'badges' }) {
                       <input id="new-badge-value" aria-label="حد الوسام الجديد" type="number" min="1" value={newBadge.value} onChange={event => setNewBadge({ ...newBadge, value: event.target.value })} style={input} />
                     </div>
                   </div>
-                  <button type="button" data-testid="add-badge" disabled={saving} onClick={addBadge} style={{ padding: '10px 18px', background: 'var(--primary)', color: 'white', border: 0, borderRadius: '10px', justifySelf: 'start', cursor: 'pointer', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <button type="button" data-testid="add-badge" disabled={saving} onClick={addBadge} style={{ padding: '10px 18px', background: 'var(--primary-strong)', color: 'white', border: 0, borderRadius: '10px', justifySelf: 'start', cursor: 'pointer', fontWeight: 800, display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <Plus size={16} /> إضافة الوسام
                   </button>
                 </div>
@@ -272,7 +272,7 @@ export function AdminExperienceSettings({ view = 'badges' }) {
           {isDirty && (
             <button type="button" onClick={() => { setDraft(configuration); setStatus(null); }} disabled={saving} style={{ padding: '9px 16px', borderRadius: '10px', border: '1px solid var(--glass-border)', background: 'transparent', color: 'var(--text-secondary)', fontWeight: 700, cursor: 'pointer' }}>تراجع</button>
           )}
-          <button type="button" data-testid="save-experience-settings" disabled={saving || !isDirty} onClick={() => save()} style={{ padding: '9px 20px', borderRadius: '10px', border: 'none', background: 'var(--primary)', color: 'white', fontWeight: 800, cursor: isDirty && !saving ? 'pointer' : 'not-allowed', opacity: isDirty && !saving ? 1 : 0.5 }}>
+          <button type="button" data-testid="save-experience-settings" disabled={saving || !isDirty} onClick={() => save()} style={{ padding: '9px 20px', borderRadius: '10px', border: 'none', background: 'var(--primary-strong)', color: 'white', fontWeight: 800, cursor: isDirty && !saving ? 'pointer' : 'not-allowed', opacity: isDirty && !saving ? 1 : 0.5 }}>
             {saving ? 'جاري الحفظ...' : 'حفظ التعديلات'}
           </button>
         </div>

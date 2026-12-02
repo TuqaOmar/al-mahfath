@@ -386,10 +386,10 @@ export const MindMapsView = ({ onSelectPageForRecitation }) => {
 
           {/* Surah Direct Dropdown (All 114) */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flex: '1 1 240px' }}>
-            <span style={{ fontSize: '13px', color: 'var(--text-secondary)', fontWeight: 700, whiteSpace: 'nowrap' }}>
+            <label htmlFor="mindmap-surah-select" style={{ fontSize: '13px', color: 'var(--text-secondary)', fontWeight: 700, whiteSpace: 'nowrap' }}>
               السورة:
-            </span>
-            <select
+            </label>
+            <select id="mindmap-surah-select"
               value={selectedSurahNumber}
               onChange={(e) => setSelectedSurahNumber(parseInt(e.target.value))}
               style={{
@@ -488,10 +488,10 @@ export const MindMapsView = ({ onSelectPageForRecitation }) => {
 
           {/* Juz Filter */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginInlineStart: 'auto' }}>
-            <span style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: 600 }}>
+            <label htmlFor="mindmap-juz-select" style={{ fontSize: '12px', color: 'var(--text-secondary)', fontWeight: 600 }}>
               الجزء:
-            </span>
-            <select
+            </label>
+            <select id="mindmap-juz-select"
               value={selectedJuz}
               onChange={(e) => setSelectedJuz(e.target.value)}
               style={{
@@ -531,7 +531,7 @@ export const MindMapsView = ({ onSelectPageForRecitation }) => {
                   padding: '4px 10px',
                   borderRadius: '8px',
                   border: '1px solid var(--primary-border, var(--glass-border))',
-                  background: s.number === selectedSurahNumber ? 'var(--primary)' : 'var(--bg-color)',
+                  background: s.number === selectedSurahNumber ? 'var(--primary-strong)' : 'var(--bg-color)',
                   color: s.number === selectedSurahNumber ? '#FFFFFF' : 'var(--text-primary)',
                   fontSize: '12px',
                   fontWeight: 700,
@@ -778,7 +778,7 @@ export const MindMapsView = ({ onSelectPageForRecitation }) => {
                     width: '38px',
                     height: '38px',
                     borderRadius: '50%',
-                    background: isDone ? 'var(--primary)' : currentMindMap.color,
+                    background: isDone ? 'var(--primary-strong)' : currentMindMap.color,
                     color: 'white',
                     display: 'flex',
                     alignItems: 'center',

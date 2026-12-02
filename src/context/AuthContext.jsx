@@ -130,7 +130,9 @@ export const AuthProvider = ({ children }) => {
 
   // Email/Password Signup
   const signup = async (name, rawEmail, password) => {
-    setLoading(true);
+    // Global `loading` is for the first auth check only: setting it here unmounts
+    // the whole tree (Provider renders `!loading && children`), closing AuthModal
+    // before it can show an error. AuthModal keeps its own isLoading. (QA MFT-001)
     const email = (rawEmail || '').trim().toLowerCase();
     try {
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
@@ -163,7 +165,7 @@ export const AuthProvider = ({ children }) => {
 
   // Email/Password Login
   const login = async (rawEmail, password) => {
-    setLoading(true);
+    // See signup: no global setLoading(true) here, or a wrong password closes the modal. (QA MFT-001)
     const email = (rawEmail || '').trim().toLowerCase();
     try {
       const credential = await signInWithEmailAndPassword(auth, email, password);

@@ -76,7 +76,7 @@ export const LandingNavbar = ({ onOpenAuth }) => {
 
           {user ? (
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <button onClick={() => navigate('/dashboard')} style={{ ...smallButton, background: 'var(--primary)', color: '#fff', border: 'none' }}>
+              <button onClick={() => navigate('/dashboard')} style={{ ...smallButton, background: 'var(--primary-strong)', color: '#fff', border: 'none' }}>
                 <LayoutDashboard size={14} />
                 <span>{isRTL ? 'لوحة الحفظ' : 'Dashboard'}</span>
               </button>
@@ -86,7 +86,7 @@ export const LandingNavbar = ({ onOpenAuth }) => {
             </div>
           ) : (
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <button onClick={() => onOpenAuth('signup')} style={{ ...smallButton, background: 'var(--primary)', color: '#fff', border: 'none' }}>
+              <button onClick={() => onOpenAuth('signup')} style={{ ...smallButton, background: 'var(--primary-strong)', color: '#fff', border: 'none' }}>
                 <UserCheck size={14} />
                 <span>{isRTL ? 'ابدأ الآن' : 'Get Started'}</span>
               </button>

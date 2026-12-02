@@ -325,7 +325,7 @@ export const NotificationCenter = () => {
                       width: '38px',
                       height: '38px',
                       borderRadius: '10px',
-                      background: reminderSettings.enabled ? 'var(--primary)' : 'var(--bg-surface)',
+                      background: reminderSettings.enabled ? 'var(--primary-strong)' : 'var(--bg-surface)',
                       color: reminderSettings.enabled ? 'white' : 'var(--text-secondary)',
                       display: 'flex',
                       alignItems: 'center',

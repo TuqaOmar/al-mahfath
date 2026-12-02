@@ -77,7 +77,7 @@ export const PWAInstallButton = ({ collapsed = false, style = {} }) => {
           minHeight: '44px',
           padding: collapsed ? '8px' : '10px 14px',
           borderRadius: '12px',
-          background: 'var(--primary)',
+          background: 'var(--primary-strong)',
           color: '#ffffff',
           border: 'none',
           cursor: 'pointer',
@@ -140,7 +140,7 @@ export const PWAInstallButton = ({ collapsed = false, style = {} }) => {
             <ol style={{ listStyle: 'none', padding: 0, margin: '0 0 20px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {content.steps.map((step, index) => (
                 <li key={index} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px', background: 'var(--primary-light)', padding: '12px', borderRadius: '12px', fontSize: '14px', lineHeight: 1.7 }}>
-                  <span style={{ background: 'var(--primary)', color: '#fff', borderRadius: '50%', width: '24px', height: '24px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', fontWeight: 800, flexShrink: 0 }}>
+                  <span style={{ background: 'var(--primary-strong)', color: '#fff', borderRadius: '50%', width: '24px', height: '24px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px', fontWeight: 800, flexShrink: 0 }}>
                     {index + 1}
                   </span>
                   <span>{step}</span>

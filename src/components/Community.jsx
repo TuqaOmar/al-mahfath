@@ -267,7 +267,7 @@ export const Community = () => {
         padding: '10px 16px',
         borderRadius: '11px',
         border: 'none',
-        background: activeSubTab === id ? 'var(--primary)' : 'transparent',
+        background: activeSubTab === id ? 'var(--primary-strong)' : 'transparent',
         color: activeSubTab === id ? 'white' : 'var(--text-secondary)',
         fontWeight: 800,
         fontSize: '14px',
@@ -415,7 +415,7 @@ export const Community = () => {
                   style={{
                     padding: '9px 20px',
                     borderRadius: '11px',
-                    background: 'var(--primary)',
+                    background: 'var(--primary-strong)',
                     opacity: postText.trim() && !isPosting ? 1 : 0.45,
                     color: 'white',
                     border: 'none',
@@ -530,7 +530,7 @@ export const Community = () => {
                         style={{ width: '100%', boxSizing: 'border-box', padding: '10px 12px', borderRadius: '10px', border: '1px solid var(--primary)', background: 'var(--bg-color)', color: 'var(--text-primary)', fontFamily: 'var(--font-body)', fontSize: '14.5px', lineHeight: 1.7, outline: 'none', resize: 'vertical' }}
                       />
                       <div style={{ display: 'flex', gap: '8px', marginTop: '8px' }}>
-                        <button type="button" onClick={() => handleUpdatePost(post)} disabled={!editingText.trim()} style={{ padding: '7px 16px', borderRadius: '9px', background: 'var(--primary)', color: 'white', border: 'none', fontWeight: 800, fontSize: '13px', cursor: 'pointer' }}>حفظ التعديل</button>
+                        <button type="button" onClick={() => handleUpdatePost(post)} disabled={!editingText.trim()} style={{ padding: '7px 16px', borderRadius: '9px', background: 'var(--primary-strong)', color: 'white', border: 'none', fontWeight: 800, fontSize: '13px', cursor: 'pointer' }}>حفظ التعديل</button>
                         <button type="button" onClick={() => setEditingPostId(null)} style={{ padding: '7px 16px', borderRadius: '9px', background: 'transparent', color: 'var(--text-secondary)', border: '1px solid var(--glass-border)', fontWeight: 700, fontSize: '13px', cursor: 'pointer' }}>إلغاء</button>
                       </div>
                     </div>
@@ -601,7 +601,7 @@ export const Community = () => {
                       disabled={!(commentInputs[post.id] || '').trim()}
                       style={{
                         width: '38px', height: '38px', flexShrink: 0, borderRadius: '50%', border: 'none',
-                        background: 'var(--primary)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        background: 'var(--primary-strong)', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center',
                         cursor: (commentInputs[post.id] || '').trim() ? 'pointer' : 'not-allowed',
                         opacity: (commentInputs[post.id] || '').trim() ? 1 : 0.45
                       }}

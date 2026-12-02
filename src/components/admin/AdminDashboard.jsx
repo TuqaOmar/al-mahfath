@@ -33,6 +33,7 @@ import { fetchWithAuth } from '../../lib/api';
 import { AdminExperienceSettings } from './AdminExperienceSettings';
 import { AdminCommunityView } from './AdminCommunityView';
 import { doc, updateDoc } from 'firebase/firestore';
+import { defaultAvatar } from '../../lib/avatar';
 export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) => {
   const { lang, isRTL } = useLanguage();
 
@@ -47,6 +48,9 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
   const usersRequestRef = useRef(0);
   const [groups, setGroups] = useState([]);
   const [loading, setLoading] = useState(true);
+  // Set when /api/groups or /api/admin/overview fails, so the dashboard and groups
+  // tabs show an error card instead of zeros that look like real numbers. (QA MFT-003)
+  const [adminDataError, setAdminDataError] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [userFilter, setUserFilter] = useState('all'); // 'all' | 'safar_member' | 'independent' | 'teacher' | 'active' | 'inactive'
   
@@ -108,6 +112,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
 
   const fetchAdminData = async () => {
     setLoading(true);
+    setAdminDataError(false);
     try {
       const [groupsResponse, overviewResponse] = await Promise.all([
         fetchWithAuth('/api/groups'),
@@ -127,6 +132,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
       console.error('Error loading admin data:', e);
       setOverview(null);
       setGroups([]);
+      setAdminDataError(true);
     } finally {
       setLoading(false);
     }
@@ -279,7 +285,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                 style={{
                   padding: '8px 16px',
                   borderRadius: '12px',
-                  background: isActive ? 'var(--primary)' : 'var(--bg-surface)',
+                  background: isActive ? 'var(--primary-strong)' : 'var(--bg-surface)',
                   color: isActive ? '#FFFFFF' : 'var(--text-secondary)',
                   border: `1px solid ${isActive ? 'var(--primary)' : 'var(--glass-border)'}`,
                   fontSize: '13.5px',
@@ -321,8 +327,22 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
         </button>
       </div>
 
+      {adminDataError && !loading && (currentTab === 'dashboard' || currentTab === 'groups') && (
+        <div role="alert" className="glass-card" style={{ padding: '28px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '12px', border: '1px solid rgba(239, 68, 68, 0.35)' }}>
+          <AlertTriangle size={32} color="#EF4444" />
+          <h3 style={{ margin: 0, fontSize: '17px' }}>{isRTL ? 'تعذر تحميل الإحصائيات' : 'Could not load the statistics'}</h3>
+          <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '14px' }}>
+            {isRTL ? 'تحققي من الاتصال ثم أعيدي المحاولة. الأرقام لا تُعرض حتى تصل البيانات الحقيقية.' : 'Check the connection and try again. Numbers stay hidden until real data arrives.'}
+          </p>
+          <button type="button" className="btn-primary" onClick={fetchAdminData} style={{ minHeight: '44px', padding: '10px 22px', display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+            <RefreshCw size={16} />
+            {isRTL ? 'إعادة المحاولة' : 'Try again'}
+          </button>
+        </div>
+      )}
+
       {/* VIEW 1: DASHBOARD OVERVIEW */}
-      {currentTab === 'dashboard' && (
+      {currentTab === 'dashboard' && !adminDataError && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '22px' }}>
           
           {/* Hero Banner */}
@@ -547,7 +567,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                       style={{
                         padding: '6px 14px',
                         borderRadius: '16px',
-                        background: isActive ? 'var(--primary)' : 'var(--bg-color)',
+                        background: isActive ? 'var(--primary-strong)' : 'var(--bg-color)',
                         color: isActive ? '#FFFFFF' : 'var(--text-secondary)',
                         border: `1px solid ${isActive ? 'var(--primary)' : 'var(--glass-border)'}`,
                         fontSize: '12.5px',
@@ -604,7 +624,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: '240px' }}>
                       <img
-                        src={u.photoURL || 'https://api.dicebear.com/7.x/avataaars/svg?seed=User'}
+                        src={u.photoURL || defaultAvatar(u.name)}
                         alt={u.name}
                         style={{ width: '46px', height: '46px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--glass-border)' }}
                       />
@@ -807,7 +827,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
       )}
 
       {/* VIEW 3: GROUPS MANAGEMENT */}
-      {currentTab === 'groups' && (
+      {currentTab === 'groups' && !adminDataError && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
             <div>
@@ -829,7 +849,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                 minHeight: '44px',
                 padding: '0 18px',
                 borderRadius: '12px',
-                background: 'var(--primary)',
+                background: 'var(--primary-strong)',
                 color: '#FFFFFF',
                 border: 'none',
                 fontSize: '14px',
@@ -1088,7 +1108,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                 width: '100%',
                 padding: '12px',
                 borderRadius: '12px',
-                background: 'var(--primary)',
+                background: 'var(--primary-strong)',
                 color: '#FFFFFF',
                 border: 'none',
                 fontSize: '14px',
