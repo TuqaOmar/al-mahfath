@@ -773,7 +773,7 @@ export const SimilaritiesView = ({ onSelectPageForRecitation }) => {
                         gap: '6px'
                       }}>
                         <span>🎯 اللفظ المؤثر:</span>
-                        <strong style={{ color: '#1D4ED8' }}>{v.highlightWord}</strong>
+                        <strong style={{ color: 'var(--link-blue)' }}>{v.highlightWord}</strong>
                         {v.secondaryHighlight && (
                           <span style={{ color: 'var(--text-secondary)', fontSize: '11px', marginRight: '4px' }}>
                             ({v.secondaryHighlight})

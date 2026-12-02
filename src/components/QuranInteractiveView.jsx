@@ -1239,7 +1239,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
             alignItems: 'center',
             gap: '10px',
             fontSize: '12px',
-            color: '#1D4ED8'
+            color: 'var(--link-blue)'
           }}>
             <ShieldCheck size={18} style={{ flexShrink: 0 }} />
             <span>

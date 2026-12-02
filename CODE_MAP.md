@@ -363,7 +363,7 @@ _نقطة الدخول، التوجيه، الصفحات، التنقل، الن
 
 ### `src/main.jsx`
 - **يفعل:** يركّب React داخل #root بترتيب المزوّدات: SafeBoundary ← Auth ← Language ← Theme ← Notification ← App، ويستورد index.css.
-- **انتبه (index.css):** متغيرات `--primary-strong` (#047857، خلفية خضراء خلف نص أبيض بتباين 5.5) و`--focus-ring` و`--link-blue`؛ قاعدة `*:focus-visible` بـ !important تتغلب على `outline: 'none'` المضمّنة في المكوّنات؛ صنف `.skip-link`. استخدم `var(--primary-strong)` لا `var(--primary)` لأي خلفية عليها نص أبيض.
+- **انتبه (index.css):** لا تكتب ألوان نص ثابتة مثل #1D4ED8 أو #64748B (تفشل في الوضع الداكن)؛ استخدم var(--link-blue) أو var(--text-secondary). متغيرات `--primary-strong` (#047857، خلفية خضراء خلف نص أبيض بتباين 5.5) و`--focus-ring` و`--link-blue`؛ قاعدة `*:focus-visible` بـ !important تتغلب على `outline: 'none'` المضمّنة في المكوّنات؛ صنف `.skip-link`. استخدم `var(--primary-strong)` لا `var(--primary)` لأي خلفية عليها نص أبيض.
 - **لماذا:** ترتيب المزودات مهم: NotificationContext يحتاج useAuth، وAuth يحجب العرض حتى يُحمَّل المستخدم.
 - **متى:** مرة واحدة عند فتح الصفحة.
 - **إن تعطّل:** التطبيق كله لا يعمل.

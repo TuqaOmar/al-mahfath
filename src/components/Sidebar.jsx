@@ -98,7 +98,7 @@ export const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, onOp
         {sections.map(section => (
           <div key={section.title} style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
             {!collapsed && sections.length > 1 && (
-              <div style={{ fontSize: '11px', fontWeight: 700, color: '#64748B', padding: '4px 12px' }}>
+              <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--text-secondary)', padding: '4px 12px' }}>
                 {section.title}
               </div>
             )}
