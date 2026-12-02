@@ -215,8 +215,8 @@ _نقطة الدخول، التوجيه، الصفحات، التنقل، الن
 - **لماذا:** signInWithRedirect لا يعمل على Safari وChrome في الجوال: authDomain هو firebaseapp.com والتطبيق على Vercel، فالمتصفح يحجب التخزين عبر المواقع ويعود المستخدم للصفحة دون دخول. لذلك popup حتى على الجوال.
 - **متى:** عند نقر 'تسجيل الدخول/ابدأ' في الصفحة التعريفية.
 - **إن تعطّل:** لا يمكن الدخول.
-- **انتبه:** لا ترجع إلى redirect للجوال — يكسر الدخول بجوجل هناك. رسالة الخطأ تعرض رمز Firebase (مثل auth/popup-closed-by-user) للتشخيص. | isAccountReady نسخة من منطق ProtectedRoute.
-- **يستخدم:** AuthContext.jsx, LanguageContext.jsx, firebase.js, Logo.jsx, platform.js
+- **انتبه:** لا ترجع إلى redirect للجوال — يكسر الدخول بجوجل هناك. رسالة الخطأ تعرض رمز Firebase (مثل auth/popup-closed-by-user) للتشخيص. | isAccountReady نسخة من منطق ProtectedRoute. | يُغلق بـ Escape والرجوع (معطّل أثناء الإرسال) ويدير التركيز عبر useDialogFocus.
+- **يستخدم:** AuthContext.jsx, LanguageContext.jsx, firebase.js, Logo.jsx, platform.js, useDialogDismiss.js, useDialogFocus.js
 - **يستخدمه:** LandingPage.jsx
 
 ### `src/components/BottomNavBar.jsx`
@@ -302,7 +302,7 @@ _نقطة الدخول، التوجيه، الصفحات، التنقل، الن
 - **متى:** من الهيدر أو الشريط السفلي.
 - **إن تعطّل:** لا تعديل للملف.
 - **انتبه:** يتطلب تفعيل Firebase Storage في المشروع — حتى 2026-10-07 الحاوية gen-lang-client-0651186360.firebasestorage.app ترد 404 فكل رفع يفشل. مهلة الرفع 30 ثانية (firebase.js) ورسالة الخطأ تعرض رمز Firebase. | خانة 'الحصون' تعرض 5 ثابتة دائمًا. | الصور القديمة لا تُحذف عند رفع جديدة.
-- **يستخدم:** AuthContext.jsx, LanguageContext.jsx, firebase.js, avatar.js
+- **يستخدم:** AuthContext.jsx, LanguageContext.jsx, firebase.js, avatar.js, useDialogDismiss.js, useDialogFocus.js
 - **يستخدمه:** Dashboard.jsx
 
 ### `src/components/mobile/MobileWelcomeView.jsx`
@@ -344,7 +344,13 @@ _نقطة الدخول، التوجيه، الصفحات، التنقل، الن
 - **إن تعطّل:** تلك النوافذ لا تُغلق بـ Escape أو الرجوع.
 - **انتبه:** يُستدعى قبل أي return null مبكر في المكوّن (قاعدة الهوكس). | نوافذ لم تُنقل إليه بعد ولا تُغلق بـ Escape: نافذة الملف وتأكيد تغيير الدور في AdminDashboard.
 - **يستخدم:** useBackHandler.js
-- **يستخدمه:** RoleSwitcherMenu.jsx, JoinGroupModal.jsx, AiAssistant.jsx (نافذة مفتاح Gemini), QuranMapPage.jsx (نافذة تعديل التصريح), UserProfileModal.jsx, CelebrationOverlay.jsx
+- **يستخدمه:** RoleSwitcherMenu.jsx, JoinGroupModal.jsx, AiAssistant.jsx (نافذة مفتاح Gemini), QuranMapPage.jsx (نافذة تعديل التصريح), UserProfileModal.jsx, CelebrationOverlay.jsx, AuthModal.jsx
+
+### `src/hooks/useDialogFocus.js`
+- **يفعل:** useDialogFocus(active, containerRef, initialRef?): عند الفتح ينقل التركيز إلى initialRef أو أول عنصر قابل للتركيز، يُبقي Tab وShift+Tab داخل النافذة، ويعيد التركيز لمن فتحها عند الإغلاق.
+- **لماذا:** مستخدمو لوحة المفاتيح وقارئ الشاشة كانوا يبقون على الصفحة خلف النافذة (فحص 29 نوفمبر).
+- **انتبه:** يُستدعى قبل أي return null مبكر. يُقرن بـ useDialogDismiss لإغلاق Escape. أضِفه لأي نافذة جديدة.
+- **يستخدمه:** UserProfileModal.jsx, AuthModal.jsx
 
 ### `src/hooks/useSoftKeyboard.js`
 - **يفعل:** يرجع true ما دام حقل نصي (input نصي/textarea/contentEditable) في التركيز على جهاز لمس (pointer: coarse)، وبعد 320ms يمرّر الحقل لمنتصف الشاشة إن غطّاه الكيبورد (visualViewport).

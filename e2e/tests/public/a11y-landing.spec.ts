@@ -16,7 +16,7 @@ test.describe('Accessibility: public pages', () => {
   test('sign-in dialog is accessible when open, and Escape returns focus', async ({ page, baseURL }, testInfo) => {
     const expectedURL = new URL('/', baseURL).href;
     await page.goto(expectedURL);
-    const trigger = page.getByRole('button', { name: 'تسجيل الدخول' }).first();
+    const trigger = page.getByRole('button', { name: /^لدي حساب/ }).first();
     await trigger.click();
 
     const dialog = page.getByRole('dialog');

@@ -7,6 +7,8 @@ import { useNavigate } from 'react-router-dom';
 import { auth, googleProvider } from '../lib/firebase';
 import { signInWithPopup, signInWithRedirect } from 'firebase/auth';
 import { Logo } from './ui/Logo';
+import { useDialogDismiss } from '../hooks/useDialogDismiss';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 
 export const AuthModal = ({ isOpen, onClose, initialMode = 'login' }) => {
   const [isSignUp, setIsSignUp] = useState(initialMode === 'signup');
@@ -19,6 +21,12 @@ export const AuthModal = ({ isOpen, onClose, initialMode = 'login' }) => {
   const { login, signup, loginWithGoogle } = useAuth();
   const { t, isRTL } = useLanguage();
   const navigate = useNavigate();
+  const dialogRef = React.useRef(null);
+
+  // Escape / back button close it; focus moves in, stays inside, and returns to the
+  // button that opened it. Disabled while a request is in flight. (QA re-check 2026-12-02)
+  useDialogDismiss(isOpen && !isLoading, onClose);
+  useDialogFocus(isOpen, dialogRef);
 
   useEffect(() => {
     if (isOpen) {
@@ -160,6 +168,8 @@ export const AuthModal = ({ isOpen, onClose, initialMode = 'login' }) => {
         }}
       >
         <motion.div
+          ref={dialogRef}
+          tabIndex={-1}
           initial={{ opacity: 0, scale: 0.95, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}

@@ -4,6 +4,7 @@ import { X, User, Mail, Save, CheckCircle2, Sparkles, Trophy, Flame, Shield, Cam
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useDialogDismiss } from '../hooks/useDialogDismiss';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import { storage } from '../lib/firebase';
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'firebase/storage';
 import { defaultAvatar } from '../lib/avatar';
@@ -36,30 +37,8 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
   }, [user?.uid, isOpen]);
   useDialogDismiss(isOpen, onClose);
 
-  // Real dialog behaviour: focus moves in on open, Tab stays inside, and focus goes back
-  // to whatever opened it on close. (QA 2026-11-29 F2)
-  useEffect(() => {
-    if (!isOpen) return undefined;
-    const opener = document.activeElement;
-    const focusTimer = setTimeout(() => (nameInputRef.current || dialogRef.current)?.focus(), 0);
-    const trapTab = (e) => {
-      if (e.key !== 'Tab' || !dialogRef.current) return;
-      const focusable = [...dialogRef.current.querySelectorAll(
-        'button:not([disabled]), input:not([disabled]):not([type="file"]), select, textarea, a[href], [tabindex]:not([tabindex="-1"])'
-      )].filter(el => el.offsetParent !== null);
-      if (!focusable.length) return;
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-    };
-    document.addEventListener('keydown', trapTab);
-    return () => {
-      clearTimeout(focusTimer);
-      document.removeEventListener('keydown', trapTab);
-      if (opener && typeof opener.focus === 'function' && document.contains(opener)) opener.focus();
-    };
-  }, [isOpen]);
+  // Real dialog behaviour: focus in on open, Tab trapped, focus back on close. (QA 2026-11-29 F2)
+  useDialogFocus(isOpen, dialogRef, nameInputRef);
 
   if (!isOpen) return null;
 
