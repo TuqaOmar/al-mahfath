@@ -430,13 +430,16 @@ test('browser roles, Firestore community notifications, and Storage profile phot
   await chooseRole(multi, 'teacher');
   await expect(multi.locator('#sidebar-nav-teacher-dashboard')).toBeVisible();
   await expect(multi.locator('#sidebar-nav-community')).toHaveCount(0);
-  // Each role shows only its own sections: no student tabs while acting as teacher or admin.
-  await expect(multi.locator('#sidebar-nav-home')).toHaveCount(0);
-  await expect(multi.locator('#sidebar-nav-quran-map')).toHaveCount(0);
+  // Teacher and admin menus keep the "My Journey" section (home, mushaf map, fortresses)
+  // for their own memorization, but not the community/student-only tools.
+  await expect(multi.locator('#sidebar-nav-home')).toBeVisible();
+  await expect(multi.locator('#sidebar-nav-quran-map')).toBeVisible();
+  await expect(multi.locator('#sidebar-nav-five-fortresses')).toBeVisible();
   await chooseRole(multi, 'admin');
   await expect(multi.locator('#sidebar-nav-admin-dashboard')).toBeVisible();
   await expect(multi.locator('#sidebar-nav-teacher-dashboard')).toHaveCount(0);
-  await expect(multi.locator('#sidebar-nav-home')).toHaveCount(0);
+  await expect(multi.locator('#sidebar-nav-quran-map')).toBeVisible();
+  await expect(multi.locator('#sidebar-nav-community')).toHaveCount(0);
   await refresh(multi);
   await expect(multi.locator('#active-role-switcher')).toHaveAttribute('data-active-role', 'admin');
   await chooseRole(multi, 'user');

@@ -29,7 +29,19 @@ export const getNavigation = (role, lang, configuration) => {
   const ar = lang === 'ar';
   const item = (id, label, shortLabel, icon, extra = {}) => ({ id, label, shortLabel, icon, ...extra });
 
-  // Each role shows only its own sections; multi-role accounts switch roles from RoleSwitcherMenu.
+  // Teachers and admins memorize too. Their menus keep this section so they reach their own
+  // mushaf map without switching roles: the RoleSwitcherMenu only appears for accounts with
+  // 2+ roles, and teacher-only accounts lost the map when it was removed on 2026-10-08.
+  const studentJourney = {
+    title: ar ? 'مساري القرآني (طالب)' : 'My Journey (Student)',
+    items: [
+      item('home', ar ? 'رئيسية الطالب' : 'Student Home', ar ? 'الرئيسية' : 'Home', Home),
+      item('quran-map', ar ? 'مصحفي وخريطة الختمة' : 'My Quran', ar ? 'مصحفي' : 'My Quran', Compass),
+      item('five-fortresses', ar ? 'الحصون وإنجازاتي' : 'Five Fortresses', ar ? 'الحصون' : 'Fortresses', ShieldCheck)
+    ]
+  };
+
+  // Multi-role accounts still switch to the full student view from RoleSwitcherMenu.
   if (role === 'admin') {
     return {
       primary: ['admin-dashboard', 'admin-users', 'admin-groups', 'admin-analytics'],
@@ -44,6 +56,7 @@ export const getNavigation = (role, lang, configuration) => {
             item('admin-analytics', ar ? 'التحليلات ومعدلات النمو' : 'Analytics', ar ? 'التحليلات' : 'Analytics', TrendingUp)
           ]
         },
+        studentJourney,
         {
           // Modules under review, not yet visible to teachers or students.
           title: ar ? 'قيد التطوير' : 'In Development',
@@ -75,7 +88,8 @@ export const getNavigation = (role, lang, configuration) => {
             item('similarities', ar ? 'المتشابهات القرآنية' : 'Similarities', ar ? 'المتشابهات' : 'Similarities', BookOpen),
             item('mind-maps', ar ? 'الخرائط الذهنية' : 'Mind Maps', ar ? 'الخرائط الذهنية' : 'Mind Maps', Map)
           ]
-        }
+        },
+        studentJourney
       ]
     };
   }
