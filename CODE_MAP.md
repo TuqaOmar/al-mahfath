@@ -616,6 +616,16 @@ _المصحف والتسميع، الحصون الخمسة، الخريطة، ا
 - **يفعل:** getScoringMode/setScoringMode: وضع التصحيح المحفوظ على الجهاز (localStorage ma7fath_scoring_mode): 'words' افتراضيًا (الكلمات فقط) أو 'strict' (الكلمات والتشكيل).
 - **يستخدمه:** useRecitationRecorder.js (يرسله في الطلب ويدخل في بصمة المحاولة)، QuranInteractiveView.jsx (زرّا «الكلمات فقط / الكلمات والتشكيل» بجانب صوتي/كتابي)
 
+### `src/lib/liveFollow.js`
+- **يفعل:** normalizeWord (رسم المصحف → إملائي: ٱ→ا، الألف الخنجرية، ة→ه، بلا حركات)، wordSimilarity (مسافة التحرير، الكلمات القصيرة تطابق تامًا)، followAlong(expectedWords, spokenText) → حالة كل كلمة correct/missed/pending/mark (علامات الوقف ۖ ۛ رموز منفصلة في النص = mark) وموضع الكلمة التالية؛ نظرة أمامية 4 كلمات، وكلمتان منطوقتان قد تطابقان كلمة واحدة («يا أيها» = «يَٰٓأَيُّهَا»). نقي — tests/live-follow.test.js (كل الـ604 صفحة ≥97%).
+- **يستخدمه:** LiveFollowPage.jsx
+
+### `src/components/LiveFollowPage.jsx`
+- **يفعل:** عرض «متابعة مباشرة» مثل ترتيل أثناء تسميع الصفحة كاملة: الكلمات تتكشف خضراء وهي تُقرأ، الفائتة حمراء، الكلمة التالية مسطّرة، ومع «إخفاء للتسميع غيباً» يبقى الباقي مغطى. عدّاد كلمات صحيحة/فائتة. النتيجة الرسمية تبقى من الخادم عند «إيقاف وفحص».
+- **متى:** QuranInteractiveView يعرضه مكان نص الصفحة طالما isRecording ونطاق التسميع «صفحة كاملة»؛ يأخذ liveTranscript من useRecitationRecorder.
+- **انتبه:** يعتمد على Web Speech API في المتصفح (كروم/أندرويد/سفاري)؛ بدونها لا يتحرك العرض لكن التسجيل والتصحيح النهائي يعملان. صندوق النص في الورقة له flexShrink:0 وإلا يضغطه العمود على الجوال لسطر واحد.
+- **يستخدمه:** QuranInteractiveView.jsx
+
 ### `src/lib/pageMapService.js`
 - **يفعل:** applyDeclaredPageChanges(uid, {page: status|'unmemorized'}) في runTransaction بحقول 'preferences.studentDeclaredPages' و'preferences.studentDeclaredPageStatuses'؛ subscribeToPageProgress(uid) يستمع لـ users/{uid}/page_progress؛ يعيد تصدير قواعد pageMapRules.
 - **يستخدمه:** QuranMapPage.jsx
@@ -662,6 +672,7 @@ _المصحف والتسميع، الحصون الخمسة، الخريطة، ا
 - **لماذا:** الصوت + النص الحي معًا: إن فشل رفع الصوت أو كان قصيرًا (< 200 بايت) يُستخدم نص التعرف الصوتي بديلًا. sessionId الثابت يجعل إعادة الإرسال آمنة.
 - **متى:** عند ضغط 'ابدأ التسميع' و'إيقاف وفحص' أو 'فحص التسميع الكتابي'.
 - **إن تعطّل:** التسميع في المصحف (ونافذة السورة الميتة).
+- **انتبه:** التعرف على الكلام يُعاد تشغيله تلقائيًا عند توقف المتصفح (listeningRef) مع حفظ النص السابق (committedTextRef)، لتُسمَّع الصفحة كاملة متواصلة. | يرسل scoringMode من recitationScoring.js ويدخل في بصمة المحاولة الكتابية.
 - **انتبه:** يكتب كاش ma7fath_{uid}_quran_page_reviews في localStorage بعد كل حفظ، لكن لا يوجد أي ملف يقرأه (كتابة ميتة) — خريطة المصحف لا تعكس نتائج التسميع. | saveCurrentResult لا يستخدمه أي مكوّن. | منطق تحديث الكاش مكرر 3 مرات داخل الملف. | Web Speech Recognition غير مدعوم في Firefox وبعض متصفحات iOS — يعتمد حينها على الصوت فقط.
 - **يستخدم:** api.js, AuthContext.jsx, server/index.js
 - **يستخدمه:** QuranInteractiveView.jsx

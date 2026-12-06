@@ -21,6 +21,8 @@ export function useRecitationRecorder() {
   const timerRef = useRef(null);
   const streamRef = useRef(null);
   const recognitionRef = useRef(null);
+  const listeningRef = useRef(false);
+  const committedTextRef = useRef('');
   const transcriptBufferRef = useRef('');
   const sessionIdRef = useRef(null);
   const textAttemptRef = useRef(null);
@@ -46,32 +48,47 @@ export function useRecitationRecorder() {
     transcriptBufferRef.current = '';
     audioChunksRef.current = [];
 
-    // 1. Initialize Web Speech Recognition if available (Arabic)
+    // 1. Initialize Web Speech Recognition if available (Arabic).
+    // Browsers end recognition after a pause or about a minute; while recording we start a
+    // new one and keep the text so far, so a whole page can be recited in one go and the
+    // live follow-along view keeps moving.
+    listeningRef.current = true;
+    committedTextRef.current = '';
     try {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (SpeechRecognition) {
-        const recognition = new SpeechRecognition();
-        recognition.lang = 'ar-SA';
-        recognition.continuous = true;
-        recognition.interimResults = true;
-        recognition.maxAlternatives = 1;
+        const startRecognition = () => {
+          const recognition = new SpeechRecognition();
+          recognition.lang = 'ar-SA';
+          recognition.continuous = true;
+          recognition.interimResults = true;
+          recognition.maxAlternatives = 1;
 
-        recognition.onresult = (event) => {
-          let currentText = '';
-          for (let i = 0; i < event.results.length; i++) {
-            currentText += event.results[i][0].transcript + ' ';
-          }
-          const cleanText = currentText.trim();
-          transcriptBufferRef.current = cleanText;
-          setLiveTranscript(cleanText);
+          recognition.onresult = (event) => {
+            let currentText = '';
+            for (let i = 0; i < event.results.length; i++) {
+              currentText += event.results[i][0].transcript + ' ';
+            }
+            const cleanText = `${committedTextRef.current} ${currentText}`.trim();
+            transcriptBufferRef.current = cleanText;
+            setLiveTranscript(cleanText);
+          };
+
+          recognition.onerror = (e) => {
+            console.warn('[RecitationRecorder] SpeechRecognition event:', e.error);
+            if (e.error === 'not-allowed' || e.error === 'service-not-allowed') listeningRef.current = false;
+          };
+
+          recognition.onend = () => {
+            if (!listeningRef.current) return;
+            committedTextRef.current = transcriptBufferRef.current;
+            try { startRecognition(); } catch (restartErr) { console.warn('[RecitationRecorder] restart notice:', restartErr); }
+          };
+
+          recognition.start();
+          recognitionRef.current = recognition;
         };
-
-        recognition.onerror = (e) => {
-          console.warn('[RecitationRecorder] SpeechRecognition event:', e.error);
-        };
-
-        recognition.start();
-        recognitionRef.current = recognition;
+        startRecognition();
       }
     } catch (speechErr) {
       console.warn('[RecitationRecorder] SpeechRecognition start notice:', speechErr);
@@ -123,6 +140,7 @@ export function useRecitationRecorder() {
       }
       setError(msg);
       setIsRecording(false);
+      listeningRef.current = false;
       if (recognitionRef.current) {
         try { recognitionRef.current.stop(); } catch(e) {}
       }
@@ -138,6 +156,7 @@ export function useRecitationRecorder() {
     }
 
     // Stop Speech Recognition
+    listeningRef.current = false;
     if (recognitionRef.current) {
       try {
         recognitionRef.current.stop();
@@ -395,6 +414,7 @@ export function useRecitationRecorder() {
   }, [analysisResult]);
 
   const cancelRecording = useCallback(() => {
+    listeningRef.current = false;
     if (timerRef.current) {
       clearInterval(timerRef.current);
       timerRef.current = null;
@@ -417,6 +437,7 @@ export function useRecitationRecorder() {
 
   useEffect(() => {
     return () => {
+      listeningRef.current = false;
       if (timerRef.current) clearInterval(timerRef.current);
       if (recognitionRef.current) {
         try { recognitionRef.current.stop(); } catch (e) {}

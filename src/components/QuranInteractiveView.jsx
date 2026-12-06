@@ -37,6 +37,7 @@ import { surahs, getJuzForPage, getJuzStartPage } from '../utils/quranData';
 import { MushafPage } from './MushafPage';
 import { arCount } from '../lib/arabicCount';
 import { getScoringMode, setScoringMode } from '../lib/recitationScoring';
+import { LiveFollowPage } from './LiveFollowPage';
 
 const recitersList = [
   { id: 'ar.dossari', name: 'ياسر الدوسري', sub: 'إمام الحرم المكي (تلاوة خاشعة مميزة)' },
@@ -1096,7 +1097,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
                     : `تسميع وتصحيح الآية ${activeAyahObj?.numberInSurah || 1} من سورة ${surahName}`}
                 </h4>
                 <span style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
-                  نظام التسميع والتحقق الصارم: يضبط الحركات والإعراب بدقة، يصحح التلاوة، ويخزن نسبة الدقة.
+                  سمّعي الصفحة كاملة متواصلة: تتكشف الكلمات وأنتِ تقرئين، ثم تصحيح كامل للصفحة (الكلمات فقط أو مع الحركات حسب اختيارك) يُحفظ في سجلك.
                 </span>
               </div>
             </div>
@@ -1260,8 +1261,8 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
             </div>
           </div>
 
-          {/* Strict Diacritic & Grammar Verification Notice */}
-          <div style={{
+          {/* Strict Diacritic & Grammar Verification Notice (only in «الكلمات والتشكيل» mode) */}
+          {scoringMode === 'strict' && <div style={{
             padding: '10px 16px',
             borderRadius: '12px',
             background: 'rgba(59, 130, 246, 0.08)',
@@ -1276,7 +1277,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
             <span>
               <strong>تدقيق إعرابي وحركي صارم مفعل:</strong> يقوم المحرك بفحص اللحن الجلي (مثل: رفع المنصوب أو المجرور كقول <em>المؤمنون</em> بدل <em>المؤمنين</em>، وحركات الإعراب الأخيرة) واحتسابه خطأً صريحاً لضبط الحفظ بإتقان تام.
             </span>
-          </div>
+          </div>}
 
           {/* Reference Quran Text Box */}
           <div style={{
@@ -1286,10 +1287,13 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
             border: '1px solid var(--glass-border)',
             textAlign: 'center',
             position: 'relative',
-            maxHeight: '260px',
+            flexShrink: 0, // the sheet scrolls; without this the column squeezes the page to one line
+            maxHeight: isAiRecording && recitationScope === 'page' ? '58vh' : '260px',
             overflowY: 'auto'
           }}>
-            {hideAyahText ? (
+            {isAiRecording && recitationScope === 'page' && ayahs.length > 0 ? (
+              <LiveFollowPage ayahs={ayahs} transcript={aiLiveTranscript} hidden={hideAyahText} />
+            ) : hideAyahText ? (
               <div style={{ padding: '20px 0', color: 'var(--text-secondary)' }}>
                 <span style={{ fontSize: '15px', fontWeight: 600 }}>
                   🙈 {recitationScope === 'page' ? `نص الصفحة ${pageNumber} كاملة مخفي` : 'نص الآية مخفي'} لتسميعه غيباً من صدرك... انقر "إظهار" عند الحاجة للمراجعة.
