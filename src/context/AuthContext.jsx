@@ -9,7 +9,7 @@ import {
   signInAnonymously
 } from 'firebase/auth';
 import { fetchWithAuth } from '../lib/api';
-import { doc, getDoc, getDocFromServer, setDoc, updateDoc } from 'firebase/firestore';
+import { doc, getDoc, getDocFromServer, setDoc, updateDoc, onSnapshot } from 'firebase/firestore';
 
 const AuthContext = createContext();
 
@@ -229,6 +229,24 @@ export const AuthProvider = ({ children }) => {
       return { success: false, code: error?.code, message: error?.message };
     }
   };
+
+  // Live profile: changes saved from another device or by the server (streak, declared
+  // pages, roles) reach every open screen without a reload.
+  const liveUid = user?.uid;
+  useEffect(() => {
+    if (!liveUid) return undefined;
+    const unsubscribe = onSnapshot(doc(db, 'users', liveUid), snapshot => {
+      if (!snapshot.exists() || snapshot.metadata?.hasPendingWrites || auth.currentUser?.uid !== liveUid) return;
+      const data = snapshot.data();
+      setUser(previous => {
+        if (!previous || previous.uid !== liveUid) return previous;
+        const next = { ...previous, ...data, uid: liveUid };
+        try { localStorage.setItem('ma7fath_user', JSON.stringify(next)); } catch { /* cache only */ }
+        return next;
+      });
+    }, error => console.warn('Live profile updates unavailable:', error?.message || error));
+    return unsubscribe;
+  }, [liveUid]);
 
   const applyConfirmedUser = (result) => {
     const uid = auth.currentUser?.uid;

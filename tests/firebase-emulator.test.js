@@ -448,6 +448,7 @@ test('practice results commit atomically once without XP or memorization, includ
   assert.equal(summary.averageAccuracy, 88);
   const page = (await db.doc('users/practice-student/page_progress/604').get()).data();
   assert.equal(page.totalAttempts, 2);
+  assert.ok(Number.isFinite(page.lastAccuracy), 'page_progress keeps the latest accuracy for the Quran map');
   assert.equal((await db.collection('users/practice-student/ayah_progress').get()).size, 0);
   const profileAfter = (await db.doc('users/practice-student').get()).data();
   for (const field of ['xp', 'level', 'memoryScore', 'memorizedPagesCount', 'totalJuz']) {
@@ -573,6 +574,9 @@ test('trusted Quran references, assigned review, teacher notes, and reports enfo
     { method: 'PATCH', body: JSON.stringify({ decision: 'rejected', feedback: 'أعد المحاولة' }) });
   assert.equal(rejected.session.reviewStatus, 'rejected');
   assert.equal(rejected.session.rewardedXp, 0);
+  const reviewedPage = (await db.doc(`users/review-student/page_progress/${rejected.session.pageNumber}`).get()).data();
+  assert.equal(reviewedPage.teacherReview.decision, 'rejected', 'the latest teacher review is shown on the Quran map');
+  assert.equal(reviewedPage.teacherReview.sessionId, 'review-session-two');
   const profile = (await db.doc('users/review-student').get()).data();
   assert.equal(profile.xp, 41);
   assert.equal(profile.memorizedPagesCount, 3);

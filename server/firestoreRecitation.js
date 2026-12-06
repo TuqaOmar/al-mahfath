@@ -103,6 +103,14 @@ export async function reviewPracticeSession(teacherId, studentId, sessionId, dec
     const update = { reviewStatus: decision, reviewedAt: new Date().toISOString(), reviewedBy: teacherId,
       teacherFeedback: String(feedback || '').trim().slice(0, 1000), classification: 'practice', rewardedXp: 0 };
     tx.update(sessionRef, update);
+    const page = Number(session.data().pageNumber);
+    if (Number.isInteger(page) && page >= 1 && page <= 604) {
+      // Shown on the student's Quran map next to the page.
+      tx.set(db.doc(`users/${studentId}/page_progress/${page}`), { pageNumber: page, userId: studentId, teacherReview: {
+        decision, reviewedAt: update.reviewedAt, sessionId, accuracy: Number(session.data().accuracy ?? 0),
+        isFullPage: Boolean(session.data().isFullPage)
+      } }, { merge: true });
+    }
     return { ...publicSession(session), ...update };
   });
 }
@@ -156,7 +164,12 @@ export async function savePracticeAttempt(uid, prepared, result) {
     });
     tx.create(sessionRef, entry);
     tx.set(summaryRef, addAttempt(summary.data(), accuracy, createdAt));
-    tx.set(pageRef, { ...addAttempt(page.data(), accuracy, createdAt), pageNumber: prepared.pageNumber, userId: uid });
+    // Merge so the last full-page result and teacher review survive later ayah attempts.
+    tx.set(pageRef, {
+      ...addAttempt(page.data(), accuracy, createdAt), pageNumber: prepared.pageNumber, userId: uid,
+      lastAccuracy: accuracy, lastSessionId: prepared.sessionId,
+      ...(prepared.isFullPage ? { lastFullPageAccuracy: accuracy, lastFullPageAt: createdAt } : {})
+    }, { merge: true });
     if (activity.changed) tx.update(db.doc(`users/${uid}`), {
       streak: activity.streak, lastQuranActivityDate: activity.lastQuranActivityDate
     });

@@ -26,6 +26,12 @@ import { fetchWithAuth } from '../lib/api';
 import { useDialogDismiss } from '../hooks/useDialogDismiss';
 import { fetchUserPortfolio, saveAyahToPortfolio, makeAyahKey } from '../lib/portfolioService';
 import { arCount } from '../lib/arabicCount';
+import { applyDeclaredPageChanges, subscribeToPageProgress, mergePagePractice, PRACTICE_THRESHOLDS } from '../lib/pageMapService';
+
+const formatDay = value => {
+  const time = Date.parse(value);
+  return Number.isFinite(time) ? new Date(time).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long', year: 'numeric' }) : (value || '—');
+};
 
 // Helper to construct initial 604 pages accurately based on user's portfolio
 const buildQuranPagesData = (user) => {
@@ -39,17 +45,19 @@ const buildQuranPagesData = (user) => {
     let status = 'unmemorized';
     let score = 0;
     let lastReviewed = 'لم يراجع بعد';
+    let lastReviewedAt = null;
     let errorsCount = 0;
 
     if (custom) {
       status = custom.status;
       score = 0;
-      lastReviewed = custom.lastReviewed || 'اليوم';
+      lastReviewedAt = Number.isFinite(Date.parse(custom.lastReviewed)) ? custom.lastReviewed : null;
+      lastReviewed = lastReviewedAt ? formatDay(lastReviewedAt) : 'غير مسجّل';
       errorsCount = 0;
     } else if (isMemorized) {
       status = 'excellent';
       score = 0;
-      lastReviewed = 'اليوم';
+      lastReviewed = 'غير مسجّل';
       errorsCount = 0;
     }
 
@@ -59,6 +67,7 @@ const buildQuranPagesData = (user) => {
       status,
       score,
       lastReviewed,
+      lastReviewedAt,
       errorsCount,
       surahName: getSurahNameForPage(i)
     });
@@ -68,7 +77,7 @@ const buildQuranPagesData = (user) => {
 };
 
 export const QuranMapPage = ({ onSelectPageForRecitation }) => {
-  const { user, updateUserData } = useAuth();
+  const { user } = useAuth();
   const { notifyAndCelebrate } = useNotifications();
   const { isRTL, lang } = useLanguage();
 
@@ -88,6 +97,8 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
   const [ayahStatus, setAyahStatus] = useState('learning');
   const [ayahSaving, setAyahSaving] = useState(false);
   const [ayahFeedback, setAyahFeedback] = useState('');
+  const [practiceByPage, setPracticeByPage] = useState({});
+  const [isSavingDeclared, setIsSavingDeclared] = useState(false);
 
   const [isMobile, setIsMobile] = useState(typeof window !== 'undefined' && window.innerWidth <= 768);
   const [isCompact, setIsCompact] = useState(typeof window !== 'undefined' && window.innerWidth < 1180);
@@ -129,6 +140,12 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
     } finally { setAyahSaving(false); }
   };
 
+  // Recitation results update the map live (server writes users/{uid}/page_progress).
+  useEffect(() => {
+    if (!user?.uid) { setPracticeByPage({}); return undefined; }
+    return subscribeToPageProgress(user.uid, setPracticeByPage, error => console.warn('Page practice unavailable:', error?.message || error));
+  }, [user?.uid]);
+
   // Initialize and update pages when user changes
   useEffect(() => {
     const initialPages = buildQuranPagesData(user);
@@ -138,9 +155,9 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
 
   const activeMemorizedPages = pages.filter(p => p.status !== 'unmemorized');
   const activeMemorizedCount = activeMemorizedPages.length;
-  const excellentCount = pages.filter(p => p.status === 'excellent').length;
-  const reviewCount = pages.filter(p => p.status === 'review').length;
-  const criticalCount = pages.filter(p => p.status === 'critical').length;
+  const excellentCount = pages.map(page => mergePagePractice(page, practiceByPage[page.pageNumber])).filter(p => p.status === 'excellent').length;
+  const reviewCount = pages.map(page => mergePagePractice(page, practiceByPage[page.pageNumber])).filter(p => p.status === 'review').length;
+  const criticalCount = pages.map(page => mergePagePractice(page, practiceByPage[page.pageNumber])).filter(p => p.status === 'critical').length;
 
   // Calculate completed Juzs (where all pages in that Juz are memorized)
   const completedJuzs = [];
@@ -151,42 +168,54 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
     if (isCompleted) completedJuzs.push(j);
   }
 
-  // Commit self-reported planning data before changing counters or claiming success.
-  const persistDeclaredPages = async nextPages => {
-    const list = nextPages.filter(page => page.status !== 'unmemorized').map(page => page.pageNumber);
-    const statuses = Object.fromEntries(nextPages.filter(page => page.status !== 'unmemorized')
-      .map(page => [page.pageNumber, { status: page.status, lastReviewed: page.lastReviewed }]));
+  // Commit only the changed pages, in a transaction on the latest server copy, before
+  // updating the screen (two devices editing different pages no longer overwrite each other).
+  const persistDeclaredChanges = async changes => {
     setStatusMessage('');
-    const result = await updateUserData({ preferences: { ...(user?.preferences || {}),
-      studentDeclaredPages: list, studentDeclaredPageStatuses: statuses } });
-    if (!result?.success) {
+    setIsSavingDeclared(true);
+    try {
+      const saved = await applyDeclaredPageChanges(user.uid, changes);
+      const nextPages = buildQuranPagesData({ preferences: { ...(user?.preferences || {}), ...saved } });
+      setPages(nextPages);
+      setStatusMessage('تم حفظ الصفحات المصرّح بها ذاتيًا؛ ليست حفظًا معتمدًا.');
+      return nextPages;
+    } catch (error) {
+      console.error('Failed to save declared pages:', error);
       setStatusMessage('تعذر حفظ التصريح الذاتي؛ بقي السجل السابق.');
-      return false;
+      return null;
+    } finally {
+      setIsSavingDeclared(false);
     }
-    setPages(nextPages);
-    setStatusMessage('تم حفظ الصفحات المصرّح بها ذاتيًا؛ ليست حفظًا معتمدًا.');
-    return true;
   };
   const handleUpdatePageStatus = async (pageNumber, newStatus) => {
-    const next = pages.map(page => page.pageNumber === pageNumber
-      ? { ...page, status: newStatus, score: 0, errorsCount: 0, lastReviewed: 'اليوم' } : page);
-    if (await persistDeclaredPages(next)) setSelectedPage(next.find(page => page.pageNumber === pageNumber));
+    const next = await persistDeclaredChanges({ [pageNumber]: newStatus });
+    if (next) setSelectedPage(next.find(page => page.pageNumber === pageNumber));
   };
   const handleBulkSetJuzStatus = async (juzNum, shouldMemorize) => {
     const range = getPageRangeForJuz(juzNum);
-    const next = pages.map(page => page.pageNumber >= range.startPage && page.pageNumber <= range.endPage
-      ? { ...page, status: shouldMemorize ? 'excellent' : 'unmemorized', score: 0, errorsCount: 0, lastReviewed: 'اليوم' } : page);
-    await persistDeclaredPages(next);
+    const changes = {};
+    for (let page = range.startPage; page <= range.endPage; page++) changes[page] = shouldMemorize ? 'excellent' : 'unmemorized';
+    await persistDeclaredChanges(changes);
   };
   const handleQuickUpdateLevel = async count => {
     const limit = Math.min(604, Math.max(0, Math.floor(Number(count) || 0)));
-    const next = pages.map(page => ({ ...page, status: page.pageNumber <= limit ? 'excellent' : 'unmemorized',
-      score: 0, errorsCount: 0, lastReviewed: 'اليوم' }));
-    if (await persistDeclaredPages(next)) setShowLevelModal(false);
+    const changes = {};
+    for (let page = 1; page <= 604; page++) {
+      const current = pages[page - 1];
+      if (page <= limit && current?.status === 'unmemorized') changes[page] = 'excellent';
+      if (page > limit && current?.status !== 'unmemorized') changes[page] = 'unmemorized';
+    }
+    if (await persistDeclaredChanges(changes)) setShowLevelModal(false);
   };
 
+  // What the grid shows: the newer of the declaration and the latest full-page recitation.
+  const displayPages = pages.map(page => mergePagePractice(page, practiceByPage[page.pageNumber]));
+  const recitedPagesCount = displayPages.filter(page => page.practice?.lastFullPageAccuracy != null).length;
+  const approvedPagesCount = displayPages.filter(page => page.practice?.teacherReview?.decision === 'approved').length;
+  const selectedView = selectedPage ? displayPages[selectedPage.pageNumber - 1] : null;
+
   // Filtered pages for grid view
-  const filteredPages = pages.filter(p => {
+  const filteredPages = displayPages.filter(p => {
     const matchesSearch = searchQuery === '' || p.pageNumber.toString().includes(searchQuery) || p.surahName.includes(searchQuery);
     
     let matchesStatus = true;
@@ -207,7 +236,9 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
   };
 
   const renderDetailPanelContent = () => {
-    if (!selectedPage) return null;
+    if (!selectedPage || !selectedView) return null;
+    const declared = selectedView.declaredStatus;
+    const practice = selectedView.practice;
     return (
       <>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -237,12 +268,12 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
           </span>
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
             <button
-              onClick={() => handleUpdatePageStatus(selectedPage.pageNumber, 'excellent', 0)}
+              disabled={isSavingDeclared} onClick={() => handleUpdatePageStatus(selectedPage.pageNumber, 'excellent', 0)}
               style={{
                 padding: '8px 10px',
                 borderRadius: '8px',
-                border: selectedPage.status === 'excellent' ? '2px solid #10B981' : '1px solid var(--glass-border)',
-                background: selectedPage.status === 'excellent' ? 'rgba(16, 185, 129, 0.15)' : 'var(--bg-color)',
+                border: declared === 'excellent' ? '2px solid #10B981' : '1px solid var(--glass-border)',
+                background: declared === 'excellent' ? 'rgba(16, 185, 129, 0.15)' : 'var(--bg-color)',
                 color: '#10B981',
                 fontWeight: 'bold',
                 fontSize: '12px',
@@ -253,12 +284,12 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
             </button>
 
             <button
-              onClick={() => handleUpdatePageStatus(selectedPage.pageNumber, 'review', 0)}
+              disabled={isSavingDeclared} onClick={() => handleUpdatePageStatus(selectedPage.pageNumber, 'review', 0)}
               style={{
                 padding: '8px 10px',
                 borderRadius: '8px',
-                border: selectedPage.status === 'review' ? '2px solid #F59E0B' : '1px solid var(--glass-border)',
-                background: selectedPage.status === 'review' ? 'rgba(245, 158, 11, 0.15)' : 'var(--bg-color)',
+                border: declared === 'review' ? '2px solid #F59E0B' : '1px solid var(--glass-border)',
+                background: declared === 'review' ? 'rgba(245, 158, 11, 0.15)' : 'var(--bg-color)',
                 color: '#F59E0B',
                 fontWeight: 'bold',
                 fontSize: '12px',
@@ -269,12 +300,12 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
             </button>
 
             <button
-              onClick={() => handleUpdatePageStatus(selectedPage.pageNumber, 'critical', 0)}
+              disabled={isSavingDeclared} onClick={() => handleUpdatePageStatus(selectedPage.pageNumber, 'critical', 0)}
               style={{
                 padding: '8px 10px',
                 borderRadius: '8px',
-                border: selectedPage.status === 'critical' ? '2px solid #EF4444' : '1px solid var(--glass-border)',
-                background: selectedPage.status === 'critical' ? 'rgba(239, 68, 68, 0.15)' : 'var(--bg-color)',
+                border: declared === 'critical' ? '2px solid #EF4444' : '1px solid var(--glass-border)',
+                background: declared === 'critical' ? 'rgba(239, 68, 68, 0.15)' : 'var(--bg-color)',
                 color: '#EF4444',
                 fontWeight: 'bold',
                 fontSize: '12px',
@@ -285,12 +316,12 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
             </button>
 
             <button
-              onClick={() => handleUpdatePageStatus(selectedPage.pageNumber, 'unmemorized', 0)}
+              disabled={isSavingDeclared} onClick={() => handleUpdatePageStatus(selectedPage.pageNumber, 'unmemorized', 0)}
               style={{
                 padding: '8px 10px',
                 borderRadius: '8px',
-                border: selectedPage.status === 'unmemorized' ? '2px solid #94A3B8' : '1px solid var(--glass-border)',
-                background: selectedPage.status === 'unmemorized' ? 'rgba(148, 163, 184, 0.15)' : 'var(--bg-color)',
+                border: declared === 'unmemorized' ? '2px solid #94A3B8' : '1px solid var(--glass-border)',
+                background: declared === 'unmemorized' ? 'rgba(148, 163, 184, 0.15)' : 'var(--bg-color)',
                 color: 'var(--text-secondary)',
                 fontWeight: 'bold',
                 fontSize: '12px',
@@ -302,11 +333,33 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
           </div>
         </div>
 
+        <div data-testid="page-practice-summary" style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)', fontSize: '12.5px', color: 'var(--text-secondary)', lineHeight: 1.8 }}>
+          <strong style={{ color: 'var(--text-primary)', display: 'block', marginBottom: '2px' }}>🎤 نتيجة التسميع على هذه الصفحة</strong>
+          {practice?.lastFullPageAccuracy != null ? (
+            <>
+              آخر تسميع للصفحة كاملة: <strong data-testid="page-practice-last" style={{ color: getStatusColor(selectedView.status === 'unmemorized' ? 'excellent' : selectedView.status) }}>{practice.lastFullPageAccuracy}%</strong> ({formatDay(practice.lastFullPageAt)})
+              <br />أفضل نتيجة: {practice.bestAccuracy ?? '—'}% • المحاولات: {arCount(practice.totalAttempts || 0, 'attempt')}
+            </>
+          ) : practice ? (
+            <>محاولات على آيات من الصفحة: {arCount(practice.totalAttempts || 0, 'attempt')} (آخرها {practice.lastAccuracy ?? '—'}%). لون الصفحة يتغير بعد تسميعها كاملة.</>
+          ) : 'لم تُسمَّع هذه الصفحة بعد.'}
+          {practice?.teacherReview && (
+            <div data-testid="page-teacher-review" style={{ marginTop: '4px', color: practice.teacherReview.decision === 'approved' ? '#047857' : '#B91C1C', fontWeight: 700 }}>
+              {practice.teacherReview.decision === 'approved' ? '✓ قبلت المعلمة مراجعة التسميع' : '✗ رفضت المعلمة جلسة التسميع'} ({formatDay(practice.teacherReview.reviewedAt)})
+            </div>
+          )}
+          <div style={{ marginTop: '4px', fontSize: '11.5px' }}>
+            {selectedView.statusSource === 'recitation'
+              ? `اللون الآن من آخر تسميع: ${PRACTICE_THRESHOLDS.excellent}% فأكثر أخضر، ${PRACTICE_THRESHOLDS.review}–${PRACTICE_THRESHOLDS.excellent - 1}% أصفر، أقل أحمر. تغيير التصريح أدناه يعيد اللون لتصريحك حتى التسميع التالي.`
+              : 'اللون الآن من تصريحك الذاتي.'}
+          </div>
+        </div>
+
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
           <div style={{ padding: '10px', borderRadius: '10px', background: 'var(--bg-color)', textAlign: 'center' }}>
             <Clock size={16} color="var(--primary)" style={{ margin: '0 auto 4px' }} />
             <span style={{ fontSize: '11px', color: 'var(--text-secondary)', display: 'block' }}>آخر تصريح ذاتي</span>
-            <strong style={{ fontSize: '12px', color: 'var(--text-primary)' }}>{selectedPage.lastReviewed}</strong>
+            <strong style={{ fontSize: '12px', color: 'var(--text-primary)' }}>{selectedView.lastReviewed}</strong>
           </div>
 
           <div style={{ padding: '10px', borderRadius: '10px', background: 'var(--bg-color)', textAlign: 'center' }}>
@@ -323,9 +376,9 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
             <strong style={{ fontSize: '13px', color: 'var(--primary)' }}>توجيه عام للخطة (ليس تقييمًا):</strong>
           </div>
           <p style={{ margin: 0, fontSize: '12.5px', color: 'var(--text-primary)', lineHeight: 1.5 }}>
-            {selectedPage.status === 'unmemorized'
+            {selectedView.status === 'unmemorized'
               ? 'الصفحة غير مدرجة في محفوظك حالياً. يمكنك إضافتها لخطتك في الحصن الثالث (الحفظ الجديد).'
-              : (selectedPage.status === 'critical' 
+              : (selectedView.status === 'critical' 
                 ? 'ينصح بمراجعة هذه الصفحة اليوم في حصن الغد والتكرار 5 مرات صوتاً.' 
                 : 'هذا تصريحك الذاتي؛ راجع خطتك وحدد موعد المراجعة المناسب.')}
           </p>
@@ -505,7 +558,7 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
 
       {/* Main Grid View */}
       <div style={{ flex: 1, minWidth: 0, maxWidth: '100%', width: '100%', boxSizing: 'border-box', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-        <p data-testid="self-reported-page-disclaimer" style={{ margin: 0, fontSize: '13px', color: 'var(--text-secondary)' }}>حالات الصفحات تصريحات ذاتية؛ ليست حفظًا معتمدًا أو درجات تسميع.</p>
+        <p data-testid="self-reported-page-disclaimer" style={{ margin: 0, fontSize: '13px', color: 'var(--text-secondary)' }}>لون كل صفحة من تصريحك الذاتي أو من آخر تسميع لها كاملة (الأحدث منهما)، وعلامة ✓ تعني أن المعلمة قبلت مراجعة التسميع. هذا تدريب وتخطيط وليس حفظًا معتمدًا.</p>
         {/* KPI Portfolio Header Banner */}
         <div style={{
           padding: isMobile ? '16px' : '24px',
@@ -578,8 +631,14 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
             </div>
 
             <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
-              <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>🟢 مصرّح بحفظها ذاتيًا</span>
+              <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>🟢 ممتاز (تصريح أو تسميع)</span>
               <strong style={{ fontSize: '18px', color: '#10B981' }}>{excellentCount}</strong>
+            </div>
+
+            <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
+              <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>🎤 صفحات سمّعتها كاملة</span>
+              <strong data-testid="recited-pages-count" style={{ fontSize: '18px', color: 'var(--text-primary)' }}>{recitedPagesCount}</strong>
+              {approvedPagesCount > 0 && <span data-testid="approved-pages-count" style={{ fontSize: '11px', color: '#047857', display: 'block' }}>✓ قبلت المعلمة {arCount(approvedPagesCount, 'page')}</span>}
             </div>
 
             <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
@@ -610,7 +669,7 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
               {[
                 { id: 'all', label: `الكل (604)` },
                 { id: 'memorized', label: `📗 المصرّح بها ذاتيًا (${activeMemorizedCount})` },
-                { id: 'excellent', label: `🟢 مصرّح بها ذاتيًا (${excellentCount})` },
+                { id: 'excellent', label: `🟢 ممتاز (${excellentCount})` },
                 { id: 'review', label: `🟡 مراجعة (${reviewCount})` },
                 { id: 'critical', label: `🔴 حرج (${criticalCount})` }
               ].map(f => (
@@ -823,7 +882,8 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
                 <button
                   key={page.pageNumber}
                   onClick={() => setSelectedPage(page)}
-                  title={`صفحة ${page.pageNumber} - سورة ${page.surahName} (جزء ${page.juz})`}
+                  aria-label={`صفحة ${page.pageNumber}${page.practice?.lastFullPageAccuracy != null ? ` — آخر تسميع ${page.practice.lastFullPageAccuracy}%` : ''}`}
+                  title={`صفحة ${page.pageNumber} - سورة ${page.surahName} (جزء ${page.juz})${page.practice?.lastFullPageAccuracy != null ? ` • آخر تسميع ${page.practice.lastFullPageAccuracy}%` : ''}${page.practice?.teacherReview?.decision === 'approved' ? ' • قبلتها المعلمة' : ''}`}
                   style={{
                     height: isMobile ? '36px' : '40px',
                     borderRadius: '8px',
@@ -838,10 +898,16 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
                     justifyContent: 'center',
                     transition: 'transform 0.1s ease',
                     boxShadow: isSelected ? '0 0 12px rgba(16, 185, 129, 0.7)' : 'none',
-                    transform: isSelected ? 'scale(1.12)' : 'scale(1)'
+                    transform: isSelected ? 'scale(1.12)' : 'scale(1)',
+                    position: 'relative',
+                    outline: page.statusSource === 'recitation' ? '2px dashed rgba(255,255,255,0.55)' : undefined,
+                    outlineOffset: '-4px'
                   }}
                 >
                   {page.pageNumber}
+                  {page.practice?.teacherReview?.decision === 'approved' && (
+                    <span aria-hidden="true" style={{ position: 'absolute', top: '-4px', insetInlineEnd: '-4px', width: '15px', height: '15px', borderRadius: '50%', background: '#FFFFFF', color: '#047857', fontSize: '10px', lineHeight: '15px', boxShadow: '0 1px 3px rgba(0,0,0,0.3)' }}>✓</span>
+                  )}
                 </button>
               );
             })}

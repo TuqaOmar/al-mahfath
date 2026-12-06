@@ -89,6 +89,7 @@ _سياقات، Firebase، api، ترجمة، عناصر UI عامة — يست�
 - **يفعل:** يستمع لـ onAuthStateChanged ويحمّل users/{uid} من Firestore (أو ينشئ مستندًا افتراضيًا إن لم يوجد)، مع منع تحميلين متزامنين لنفس المستخدم. يوفر: user، activeRole/availableRoles/setActiveRole (الدور النشط محفوظ في localStorage لكل مستخدم)، login/signup (Firebase Auth بريد+كلمة مرور، رسائل خطأ عربية)، loginWithGoogle (ينتظر loadAuthenticatedProfile ويرجع الملف الكامل حتى يكون user في السياق قبل التنقل)، logout، deleteAccount، updateUserData (يسمح فقط بـ name/photoURL/preferences/favorites/fortressPlan/hasCompletedWizard ويرفض حقول الحفظ)، applyConfirmedUser (يقبل ملفًا فقط إن كان persisted ولنفس المستخدم)، refreshUserData (من الخادم مباشرة getDocFromServer، يرفض الكاش والكتابات المعلقة)، hasRole.
 - **لماذا:** قائمة الحقول المسموحة تطابق firestore.rules (isSafeProfileUpdate) حتى لا تُرفض الكتابة. الحماية من السباق (التحقق أن auth.currentUser لم يتغير قبل setUser) تمنع ظهور بيانات مستخدم سابق بعد تبديل الحساب.
 - **متى:** يغلف التطبيق كله؛ لا يعرض أي شيء حتى ينتهي loading الأول. كل شاشة تقرأ user منه.
+- **انتبه (حي):** بعد الدخول يستمع onSnapshot لـ users/{uid} ويدمج التغييرات في user (من جهاز آخر أو من الخادم: streak، الصفحات المصرّحة، الأدوار)؛ يتجاهل الكتابات المعلّقة والمستند المحذوف.
 - **انتبه (loading):** loading العام للتحميل الأول فقط. login/signup لا يضبطانه إلى true، لأن `{!loading && children}` يمسح الشجرة كلها فتنغلق AuthModal قبل عرض الخطأ؛ AuthModal يستخدم isLoading المحلي.
 - **إن تعطّل:** التطبيق كله — 50+ ملفًا يستخدم useAuth.
 - **انتبه:** الحقول الافتراضية لحساب جديد في `defaultUserFields()` (يستخدمها signup وloadAuthenticatedProfile) — أي تعديل عليها يجب أن تقبله قاعدة isSafeInitialUser. | hasRole('teacher') يرجع true للمشرف، لكن grantedRoles لا يعطيه دور المعلم في مبدّل الأدوار. | deleteAccount يستدعي DELETE /api/user/me (server/accountDeletion.js يحذف كل البيانات ثم حساب Auth بصلاحية Admin — لا حاجة لإعادة الدخول)، ثم signOut ومسح ma7fath_user وسجلات المحادثة المحلية. Dashboard لا ينتقل لـ / إلا عند النجاح. | signup لا يضبط activeRole (يبقى من الحالة السابقة). | login يستدعي loadAuthenticatedProfile بينما onAuthStateChanged يستدعيها أيضًا — منع التكرار عبر profileLoadsRef. | logout يمسح مفاتيح ma7fath_active_tab:* من sessionStorage حتى يبدأ الدخول التالي من الرئيسية.
@@ -603,14 +604,21 @@ _المصحف والتسميع، الحصون الخمسة، الخريطة، ا
 - **يستخدمه:** Dashboard.jsx
 
 ### `src/components/QuranMapPage.jsx`
-- **يفعل:** شبكة 604 مربعًا ملونًا حسب التصريح الذاتي (أخضر مصرّح، أصفر مراجعة، أحمر حرج، رمادي غير محفوظ) من preferences.studentDeclaredPages وstudentDeclaredPageStatuses. بحث بالرقم أو السورة، فلترة بالحالة والجزء، تعليم جزء كامل، 'تعديل التصريح' بعدد صفحات (أول N صفحة)، لوحة تفاصيل للصفحة مع تغيير حالتها وزر الانتقال للمصحف/التسميع. محرر 'تسجيل تقدم آية' (أسفل الشبكة) يكتب آية واحدة في ayah_progress عبر portfolioService. نافذة 'تعديل التصريح' تُغلق بـ Escape والرجوع. مؤشرات: صفحات، أجزاء كاملة، نسبة الختم.
-- **لماذا:** الخريطة تصريح ذاتي للتخطيط لا اعتماد — كل نص فيها يؤكد ذلك. الحفظ أولًا ثم تحديث العرض (لا تحديث متفائل).
-- **متى:** تبويب quran-map.
+- **يفعل:** شبكة 604 مربعًا ملونًا (أخضر ممتاز، أصفر مراجعة، أحمر حرج، رمادي غير محفوظ). لون كل صفحة = الأحدث من: تصريح الطالبة الذاتي (preferences.studentDeclaredPages وstudentDeclaredPageStatuses) وآخر تسميع للصفحة كاملة (page_progress.lastFullPageAccuracy: ≥85 أخضر، 70–84 أصفر، أقل أحمر — PRACTICE_THRESHOLDS في pageMapRules.js). ✓ على المربع = قبلت المعلمة مراجعة التسميع. بحث، فلترة، تعليم جزء كامل، 'تعديل التصريح' بعدد صفحات، لوحة تفاصيل فيها نتيجة التسميع وتاريخها وقرار المعلمة وأزرار التصريح، ومحرر 'تسجيل تقدم آية' (ayah_progress). مؤشرات: صفحات مصرّحة، أجزاء كاملة، ممتاز/مراجعة، صفحات سمّعتها كاملة.
+- **لماذا:** الطالبة ترى أثر تسميعها ومراجعة معلمتها على الخريطة، مع بقاء التصريح الذاتي ممكنًا.
+- **متى:** تبويب quran-map. يتحدث لحظيًا: page_progress عبر subscribeToPageProgress، والتصريح عبر onSnapshot في AuthContext.
 - **إن تعطّل:** لا خريطة ولا طريقة لتعديل الصفحات المحفوظة بعد المعالج.
-- **انتبه:** الحاوية الجذرية flex أفقية على سطح المكتب — أي عنصر يوضع مباشرة فيها يصبح عمودًا جانبيًا؛ ضع النصوص داخل العمود الرئيسي (Main Grid View). | لا تقرأ نتائج التسميع (page_progress) — الألوان لا تتغير بالتسميع. | كل حفظ يرسل كائن preferences كاملًا (updateDoc يستبدل الحقل) — تعديل متزامن من تبويب آخر قد يُفقد. | لا تستورد quranMap/QuranSurahAyahsModal ولا QuranMapSurahCard (بقيا يتيمين).
-- **يستخدم:** memorization.js, quranData.js, AuthContext.jsx, NotificationContext.jsx, LanguageContext.jsx, api.js, portfolioService.js
+- **انتبه:** الحفظ عبر applyDeclaredPageChanges (transaction يغيّر الصفحات المعدّلة فقط على آخر نسخة من الخادم) — كان يرسل preferences كاملًا فيضيع تعديل جهاز آخر. | lastReviewed يُحفظ ISO ويُعرض تاريخًا؛ القيم القديمة 'اليوم' تظهر «غير مسجّل» وتُعتبر أقدم من أي تسميع. | محاولات الآية الواحدة لا تغيّر اللون (تظهر في التفاصيل فقط). | الحاوية الجذرية flex أفقية على سطح المكتب — ضع النصوص داخل العمود الرئيسي. | لا تستورد quranMap/QuranSurahAyahsModal ولا QuranMapSurahCard (بقيا يتيمين).
+- **يستخدم:** memorization.js, quranData.js, AuthContext.jsx, NotificationContext.jsx, LanguageContext.jsx, api.js, portfolioService.js, pageMapService.js, arabicCount.js
 - **يستخدمه:** Dashboard.jsx
 
+### `src/lib/pageMapService.js`
+- **يفعل:** applyDeclaredPageChanges(uid, {page: status|'unmemorized'}) في runTransaction بحقول 'preferences.studentDeclaredPages' و'preferences.studentDeclaredPageStatuses'؛ subscribeToPageProgress(uid) يستمع لـ users/{uid}/page_progress؛ يعيد تصدير قواعد pageMapRules.
+- **يستخدمه:** QuranMapPage.jsx
+
+### `src/lib/pageMapRules.js`
+- **يفعل:** PRACTICE_THRESHOLDS، practiceStatus(accuracy)، mergePagePractice(page, progress) — دوال نقية بلا Firebase. اختبارها: tests/page-map.test.js (ضمن npm run test:engine).
+- **يستخدمه:** pageMapService.js
 ### `src/components/ReviewReminderAlert.jsx`
 - **يفعل:** تظهر عند activeReminderAlert: العنوان، الموعد، التركيز، الرسالة، وثلاثة أزرار: بدء المراجعة (يفتح تبويب الحصون)، تأجيل 15 دقيقة، إغلاق فقط (مع toast يوضح أنه لم يُحفظ شيء).
 - **لماذا:** تحويل التذكير مباشرة إلى فعل.
@@ -971,7 +979,7 @@ _safarEcosystem، database، Firestore، محرك التسميع_
 - **لماذا:** التسميع 'تدريب' وليس اعتمادًا: rewardedXp=0 دائمًا وحالة الآيات تُستبدل بـ 'practice'. التكرار الآمن (idempotency) يمنع احتساب نفس المحاولة مرتين عند إعادة الإرسال.
 - **متى:** بعد كل تسميع محفوظ (autoSave)، وعند فتح سجل/إحصاءات الصفحة، وعند إرسال/مراجعة جلسة.
 - **إن تعطّل:** حفظ التسميع وتاريخه ومراجعة المعلم وتقرير الأداء.
-- **انتبه:** readPracticeHistory يقرأ كل الجلسات ثم يفلتر في الذاكرة (تعليق المؤلف: يجب إضافة ترقيم/فهارس قبل الإنتاج الواسع). | readPracticePageStats يحسب من السجل ثم يستبدل بالقيم المخزنة في page_progress إن وُجدت.
+- **انتبه:** readPracticeHistory يقرأ كل الجلسات ثم يفلتر في الذاكرة (تعليق المؤلف: يجب إضافة ترقيم/فهارس قبل الإنتاج الواسع). | readPracticePageStats يحسب من السجل ثم يستبدل بالقيم المخزنة في page_progress إن وُجدت. | page_progress يُكتب بـ merge ويحفظ lastAccuracy وlastSessionId، وlastFullPageAccuracy/lastFullPageAt لمحاولات الصفحة الكاملة فقط؛ reviewPracticeSession يكتب teacherReview {decision, reviewedAt, sessionId, accuracy} على صفحة الجلسة — خريطة القرآن تقرأ هذه الحقول لحظيًا. الوثائق القديمة بلا هذه الحقول لا تلوّن الخريطة حتى التسميع التالي.
 - **يستخدم:** teacherScope.js, auth.js, accessControl.js, recitationStats.js, quranReference.js, quranActivityStreak.js
 - **يستخدمه:** server/index.js, groups.js
 
