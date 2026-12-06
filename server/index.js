@@ -3,7 +3,7 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import path from 'path';
 import { GoogleGenAI } from '@google/genai';
-import { analyzeRecitation, compareRecitation, comparePageRecitation, GEMINI_MODELS, WHISPER_MODELS } from './recitationEngine.js';
+import { analyzeRecitation, compareRecitation, comparePageRecitation, stripHarakat, GEMINI_MODELS, WHISPER_MODELS } from './recitationEngine.js';
 import {
   RecitationError, preparePracticeRequest, findPracticeAttempt, savePracticeAttempt,
   confirmPracticeAttempt, readPracticeHistory, readPracticeStats, readPracticePageStats,
@@ -399,10 +399,14 @@ app.post('/api/ai/recitation-check', optionalAuth, rateLimit({ name: 'recitation
     const fullExpected = trusted.expectedText;
     const trustedAyahs = trusted.ayahs;
 
+    // 'words' (default): harakat are ignored and only words count; 'strict': harakat count too.
+    const scoringMode = req.body?.scoringMode === 'strict' ? 'strict' : 'words';
+    const ignoreDiacritics = scoringMode === 'words';
     const compareSpokenText = () => {
+      const scoredText = ignoreDiacritics ? stripHarakat(spokenText) : spokenText;
       const comparison = isFullPage && trustedAyahs.length > 0
-        ? comparePageRecitation(trustedAyahs, spokenText)
-        : compareRecitation(fullExpected, spokenText);
+        ? comparePageRecitation(trustedAyahs, scoredText)
+        : compareRecitation(fullExpected, scoredText);
       return { transcribedText: spokenText.trim(), ...comparison };
     };
     const hasSpokenText = typeof spokenText === 'string' && spokenText.trim().length > 0;
@@ -419,7 +423,8 @@ app.post('/api/ai/recitation-check', optionalAuth, rateLimit({ name: 'recitation
           expectedText: fullExpected,
           ayahs: trustedAyahs,
           isFullPage: Boolean(isFullPage),
-          token
+          token,
+          ignoreDiacritics
         });
       } catch (audioErr) {
         if (audioErr?.code !== 'TRANSCRIPTION_UNAVAILABLE' || !hasSpokenText) throw audioErr;
@@ -449,7 +454,7 @@ app.post('/api/ai/recitation-check', optionalAuth, rateLimit({ name: 'recitation
       success: true,
       ...result,
       classification: 'practice', referenceVerified: true, referenceSource: 'quran-uthmani', rewardedXp: 0,
-      referenceText: fullExpected,
+      referenceText: fullExpected, scoringMode,
       savedSession, recitationStats
     });
   } catch (err) {

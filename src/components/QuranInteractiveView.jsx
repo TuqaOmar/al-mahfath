@@ -36,6 +36,7 @@ import { fetchWithAuth } from '../lib/api';
 import { surahs, getJuzForPage, getJuzStartPage } from '../utils/quranData';
 import { MushafPage } from './MushafPage';
 import { arCount } from '../lib/arabicCount';
+import { getScoringMode, setScoringMode } from '../lib/recitationScoring';
 
 const recitersList = [
   { id: 'ar.dossari', name: 'ياسر الدوسري', sub: 'إمام الحرم المكي (تلاوة خاشعة مميزة)' },
@@ -169,6 +170,8 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
   const [showRecitationModal, setShowRecitationModal] = useState(false);
   const [recitationScope, setRecitationScope] = useState('page'); // 'page' | 'ayah' (default to full page!)
   const [recitationMode, setRecitationMode] = useState('voice'); // 'voice' | 'text'
+  const [scoringMode, setScoringModeState] = useState(getScoringMode);
+  const chooseScoringMode = mode => { setScoringMode(mode); setScoringModeState(mode); };
   const [writtenRecitation, setWrittenRecitation] = useState('');
   const [hideAyahText, setHideAyahText] = useState(false);
   const [pageRecitationStats, setPageRecitationStats] = useState(null);
@@ -1213,6 +1216,33 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
                 </button>
               </div>
 
+              {/* Scoring: words only (default) vs words + harakat */}
+              <div role="radiogroup" aria-label="طريقة التصحيح" data-testid="scoring-mode" style={{ display: 'flex', background: 'var(--bg-color)', padding: '4px', borderRadius: '10px', border: '1px solid var(--glass-border)' }}>
+                {[['words', 'الكلمات فقط', 'يُحسب الخطأ على الكلمات الناقصة أو الخاطئة أو الزائدة؛ الحركات لا تُحسب'], ['strict', 'الكلمات والتشكيل', 'تُحسب أخطاء الحركات والإعراب أيضًا']].map(([mode, label, hint]) => (
+                  <button
+                    key={mode}
+                    type="button"
+                    role="radio"
+                    aria-checked={scoringMode === mode}
+                    title={hint}
+                    onClick={() => chooseScoringMode(mode)}
+                    style={{
+                      padding: '6px 12px',
+                      minHeight: '32px',
+                      borderRadius: '8px',
+                      border: 'none',
+                      background: scoringMode === mode ? 'var(--primary-strong)' : 'transparent',
+                      color: scoringMode === mode ? 'white' : 'var(--text-primary)',
+                      fontWeight: 700,
+                      fontSize: '12px',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+
               {/* Close Workspace */}
               <button
                 onClick={() => setShowRecitationModal(false)}
@@ -1600,6 +1630,9 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
                       )}
                       <span>أخطاء استبدال: <strong style={{ color: '#DC2626' }}>{aiAnalysisResult.stats?.errorCount || 0}</strong></span>
                       <span>كلمات منسية: <strong style={{ color: '#DC2626' }}>{aiAnalysisResult.stats?.missingCount || 0}</strong></span>
+                      {aiAnalysisResult.scoringMode === 'words' && (
+                        <span data-testid="scoring-mode-note">التصحيح على الكلمات فقط (الحركات لا تُحسب)</span>
+                      )}
                       {aiAnalysisResult.stats?.diacriticCount > 0 && (
                         <span>حركات/تشكيل: <strong style={{ color: '#D97706' }}>{aiAnalysisResult.stats.diacriticCount}</strong></span>
                       )}

@@ -143,3 +143,16 @@ test('MFT-101: correct text in Unicode NFC mark order scores ≥99 on every page
   assert.deepEqual(low, []);
   assert.ok(sc(E.compareRecitation(fullText, fullText.normalize('NFC'))) >= 99);
 });
+
+test('words-only scoring: wrong harakat do not cost marks, wrong or missing words do', () => {
+  const ayahs = Q.quranPageReference(1).ayahs;
+  const words = ayahs.map(pick).join(' ').split(' ');
+  // Change every vowel on the last word (ٱلضَّآلِّينَ → ٱلضُّآلُّونَ style) — letters stay the same.
+  const wrongHarakat = [...words.slice(0, -1), words.at(-1).replace(/[َِ]/g, 'ُ')].join(' ');
+  const strict = E.comparePageRecitation(ayahs, wrongHarakat);
+  const wordsOnly = E.comparePageRecitation(ayahs, E.stripHarakat(wrongHarakat));
+  assert.ok((strict.pageAccuracy ?? strict.accuracy) < 100, 'strict mode notices the harakat');
+  assert.ok((wordsOnly.pageAccuracy ?? wordsOnly.accuracy) >= 99, 'words-only mode ignores harakat');
+  const missingWord = E.comparePageRecitation(ayahs, E.stripHarakat(words.filter((_, i) => i !== 10).join(' ')));
+  assert.ok((missingWord.pageAccuracy ?? missingWord.accuracy) < 99, 'a missing word still costs marks');
+});
