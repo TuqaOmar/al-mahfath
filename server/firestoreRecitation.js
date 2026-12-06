@@ -42,7 +42,9 @@ export function preparePracticeRequest(input) {
     expectedText: reference.expectedText, spokenText, audioBase64, ayahs: reference.ayahs, isFullPage,
     pageNumber: reference.pageNumber, surahNumber: reference.surahNumber,
     ayahNumber: reference.ayahNumber, numberInSurah: reference.numberInSurah ?? null,
-    surahName: reference.surahName, type: audioBase64 ? 'voice' : 'text'
+    surahName: reference.surahName, type: audioBase64 ? 'voice' : 'text',
+    // Part of the fingerprint: the same text checked in another mode is a new attempt.
+    scoringMode: input.scoringMode === 'strict' ? 'strict' : 'words'
   };
   return { ...normalized, sessionId: input.sessionId,
     fingerprint: createHash('sha256').update(JSON.stringify(normalized)).digest('hex') };
@@ -153,7 +155,7 @@ export async function savePracticeAttempt(uid, prepared, result) {
       surahName: prepared.surahName, ayahNumber: prepared.ayahNumber,
       isFullPage: prepared.isFullPage, accuracy,
       classification: 'practice', referenceVerified: true, referenceSource: 'quran-uthmani', rewardedXp: 0,
-      status: 'practice', type: prepared.type, createdAt,
+      status: 'practice', type: prepared.type, scoringMode: prepared.scoringMode, createdAt,
       stats: storedResult.stats || {}, results: storedResult.results || [],
       // Remove the engine's 'memorized' status: this is practice, not approval.
       ayahBreakdown: (storedResult.ayahBreakdown || []).map(ayah => ({ ...ayah, status: 'practice', referenceVerified: true })),

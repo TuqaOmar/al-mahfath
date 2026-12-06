@@ -375,6 +375,15 @@ function buildMistakesList(results) {
 }
 
 /**
+ * Words-only scoring (the default, like Tarteel's word-level checking): drop harakat
+ * and tanween from the recited text so only missing, wrong or extra words count.
+ * The reference text is untouched.
+ */
+export function stripHarakat(text) {
+  return String(text || '').replace(/[\u064B-\u065F\u0670]/g, '');
+}
+
+/**
  * Puts combining marks in one fixed order before comparison.
  * The reference text stores shadda before the vowel (لَّ = ل + ّ + َ), while keyboards and
  * AI transcripts often send Unicode NFC order (ل + َ + ّ). Without this, identical text
@@ -1013,7 +1022,8 @@ export async function transcribeWithHuggingFace(wavBuffer, token) {
 /**
  * Complete recitation analysis pipeline supporting both single Ayah and Full Page Recitation.
  */
-export async function analyzeRecitation({ audioBuffer, expectedText, ayahs = [], isFullPage = false, token }) {
+export async function analyzeRecitation({ audioBuffer, expectedText, ayahs = [], isFullPage = false, token, ignoreDiacritics = false }) {
+  const forScoring = text => (ignoreDiacritics ? stripHarakat(text) : text);
   // 1. Direct Multimodal Quran Evaluation with modern Gemini Flash (examines raw audio + diacritics)
   if (process.env.GEMINI_API_KEY) {
     try {
@@ -1022,13 +1032,14 @@ export async function analyzeRecitation({ audioBuffer, expectedText, ayahs = [],
         // Also build comparison results for word-by-word visual coloring
         let comparison;
         if (isFullPage && ayahs && ayahs.length > 0) {
-          comparison = comparePageRecitation(ayahs, directEval.transcribedText);
+          comparison = comparePageRecitation(ayahs, forScoring(directEval.transcribedText));
         } else {
-          comparison = compareRecitation(expectedText, directEval.transcribedText);
+          comparison = compareRecitation(expectedText, forScoring(directEval.transcribedText));
         }
 
         // Merge direct expert mistakes if provided, otherwise use algorithmic mistakes
-        const mistakes = (directEval.mistakes && directEval.mistakes.length > 0)
+        // In words-only mode the model's harakat notes are not shown as mistakes.
+        const mistakes = (!ignoreDiacritics && directEval.mistakes && directEval.mistakes.length > 0)
           ? directEval.mistakes
           : (comparison.mistakes || []);
 
@@ -1113,9 +1124,9 @@ export async function analyzeRecitation({ audioBuffer, expectedText, ayahs = [],
   // 3. Comparison mode: Full Page or Single Ayah
   let comparison;
   if (isFullPage && ayahs && ayahs.length > 0) {
-    comparison = comparePageRecitation(ayahs, transcribedText);
+    comparison = comparePageRecitation(ayahs, forScoring(transcribedText));
   } else {
-    comparison = compareRecitation(expectedText, transcribedText);
+    comparison = compareRecitation(expectedText, forScoring(transcribedText));
   }
 
   return {

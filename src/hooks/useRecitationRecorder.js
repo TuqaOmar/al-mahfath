@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { fetchWithAuth } from '../lib/api';
 import { useAuth } from '../context/AuthContext';
+import { getScoringMode } from '../lib/recitationScoring';
 
 const createSessionId = () => globalThis.crypto?.randomUUID?.() || `practice_${Date.now()}_${Math.random().toString(36).slice(2)}`;
 
@@ -168,7 +169,8 @@ export function useRecitationRecorder() {
             surahNumber: meta.surahNumber,
             surahName: meta.surahName,
             ayahNumber: meta.ayahNumber,
-            type: 'voice'
+            type: 'voice',
+            scoringMode: getScoringMode()
           };
 
           const request = meta.userId ? fetchWithAuth : fetch;
@@ -275,7 +277,7 @@ export function useRecitationRecorder() {
     setSaveSuccess(false);
 
     try {
-      const fingerprint = JSON.stringify({ spokenText: spokenText.trim(), expectedText, meta });
+      const fingerprint = JSON.stringify({ spokenText: spokenText.trim(), expectedText, meta, scoringMode: getScoringMode() });
       if (textAttemptRef.current?.fingerprint !== fingerprint) {
         textAttemptRef.current = { fingerprint, sessionId: createSessionId() };
       }
@@ -292,7 +294,8 @@ export function useRecitationRecorder() {
         surahNumber: meta.surahNumber,
         surahName: meta.surahName,
         ayahNumber: meta.ayahNumber,
-        type: 'text'
+        type: 'text',
+        scoringMode: getScoringMode()
       };
 
       const request = meta.userId ? fetchWithAuth : fetch;
