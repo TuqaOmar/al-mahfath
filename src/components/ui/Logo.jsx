@@ -21,12 +21,12 @@ export const Logo = ({ size = 32, className = '', showText = true }) => {
             <feComposite in="SourceGraphic" in2="blur" operator="over" />
           </filter>
           <linearGradient id="primaryGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#10B981" />
-            <stop offset="100%" stopColor="#059669" />
+            <stop offset="0%" stopColor="#46A08E" />
+            <stop offset="100%" stopColor="#377d71" />
           </linearGradient>
-          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#F59E0B" />
-            <stop offset="100%" stopColor="#D97706" />
+          <linearGradient id="plumGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#9A5788" />
+            <stop offset="100%" stopColor="#7A4069" />
           </linearGradient>
         </defs>
 
@@ -46,22 +46,22 @@ export const Logo = ({ size = 32, className = '', showText = true }) => {
 
         {/* AI Circuit / Nodes inside */}
         <motion.circle 
-          cx="50" cy="45" r="5" fill="url(#goldGrad)"
+          cx="50" cy="45" r="5" fill="url(#plumGrad)"
           initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1 }}
         />
         <motion.circle 
-          cx="35" cy="55" r="3" fill="#10B981"
+          cx="35" cy="55" r="3" fill="#46A08E"
           initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.2 }}
         />
         <motion.circle 
-          cx="65" cy="55" r="3" fill="#059669"
+          cx="65" cy="55" r="3" fill="#377d71"
           initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 1.4 }}
         />
         
         {/* Connecting lines */}
         <motion.path
           d="M50 45 L35 55 M50 45 L65 55 M50 30 L50 45"
-          stroke="url(#goldGrad)"
+          stroke="url(#plumGrad)"
           strokeWidth="2"
           strokeLinecap="round"
           initial={{ pathLength: 0 }}

@@ -221,10 +221,10 @@ export const MindMapsView = ({ onSelectPageForRecitation }) => {
       <div style={{
         padding: '24px 28px',
         borderRadius: '24px',
-        background: 'linear-gradient(135deg, #0F172A 0%, #064E3B 100%)',
+        background: 'linear-gradient(135deg, #163849 0%, #1D4A42 100%)',
         color: 'white',
         boxShadow: '0 10px 30px rgba(0, 0, 0, 0.15)',
-        border: '1px solid rgba(16, 185, 129, 0.3)',
+        border: '1px solid rgba(70, 160, 142, 0.3)',
         display: 'flex',
         flexDirection: 'column',
         gap: '16px',
@@ -237,8 +237,8 @@ export const MindMapsView = ({ onSelectPageForRecitation }) => {
               <div style={{
                 padding: '8px',
                 borderRadius: '12px',
-                background: 'rgba(16, 185, 129, 0.25)',
-                color: '#34D399',
+                background: 'rgba(70, 160, 142, 0.25)',
+                color: '#6CC2AE',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center'
@@ -266,9 +266,9 @@ export const MindMapsView = ({ onSelectPageForRecitation }) => {
                 gap: '8px',
                 padding: '7px 14px',
                 borderRadius: '14px',
-                background: 'rgba(16, 185, 129, 0.18)',
-                border: '1px solid rgba(52, 211, 153, 0.4)',
-                color: '#34D399',
+                background: 'rgba(70, 160, 142, 0.18)',
+                border: '1px solid rgba(108, 194, 174, 0.4)',
+                color: '#6CC2AE',
                 fontSize: '12.5px',
                 fontWeight: 700,
                 cursor: 'pointer',
@@ -288,13 +288,13 @@ export const MindMapsView = ({ onSelectPageForRecitation }) => {
           <div style={{
             padding: '16px 20px',
             borderRadius: '16px',
-            background: 'rgba(15, 23, 42, 0.75)',
-            border: '1px solid rgba(52, 211, 153, 0.25)',
+            background: 'rgba(14, 26, 34, 0.75)',
+            border: '1px solid rgba(108, 194, 174, 0.25)',
             fontSize: '13px',
             lineHeight: 1.7,
             color: '#E2E8F0'
           }}>
-            <div style={{ fontWeight: 800, color: '#34D399', marginBottom: '6px' }}>
+            <div style={{ fontWeight: 800, color: '#6CC2AE', marginBottom: '6px' }}>
               📜 منهجية التوثيق والاعتماد العلمي للخرائط الذهنية:
             </div>
             <div>
@@ -327,9 +327,9 @@ export const MindMapsView = ({ onSelectPageForRecitation }) => {
               style={{
                 padding: '4px 12px',
                 borderRadius: '12px',
-                border: selectedSurahNumber === qs.num ? '1px solid #34D399' : '1px solid rgba(255,255,255,0.12)',
-                background: selectedSurahNumber === qs.num ? 'rgba(16, 185, 129, 0.35)' : 'rgba(255,255,255,0.06)',
-                color: selectedSurahNumber === qs.num ? '#34D399' : '#E2E8F0',
+                border: selectedSurahNumber === qs.num ? '1px solid #6CC2AE' : '1px solid rgba(255,255,255,0.12)',
+                background: selectedSurahNumber === qs.num ? 'rgba(70, 160, 142, 0.35)' : 'rgba(255,255,255,0.06)',
+                color: selectedSurahNumber === qs.num ? '#6CC2AE' : '#E2E8F0',
                 fontSize: '12px',
                 fontWeight: selectedSurahNumber === qs.num ? 800 : 500,
                 cursor: 'pointer',
@@ -589,8 +589,8 @@ export const MindMapsView = ({ onSelectPageForRecitation }) => {
                 <span style={{
                   padding: '3px 8px',
                   borderRadius: '8px',
-                  background: currentMindMap.revelationType === 'مكية' ? 'rgba(59, 130, 246, 0.12)' : 'rgba(16, 185, 129, 0.12)',
-                  color: currentMindMap.revelationType === 'مكية' ? '#3B82F6' : '#10B981',
+                  background: currentMindMap.revelationType === 'مكية' ? 'rgba(59, 130, 246, 0.12)' : 'rgba(70, 160, 142, 0.12)',
+                  color: currentMindMap.revelationType === 'مكية' ? '#3B82F6' : '#46A08E',
                   fontSize: '11.5px',
                   fontWeight: 700
                 }}>
@@ -763,7 +763,7 @@ export const MindMapsView = ({ onSelectPageForRecitation }) => {
                   alignItems: 'flex-start',
                   position: 'relative',
                   background: isDone 
-                    ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(5, 150, 105, 0.02) 100%)' 
+                    ? 'linear-gradient(135deg, rgba(70, 160, 142, 0.08) 0%, rgba(55, 125, 113, 0.02) 100%)' 
                     : 'var(--bg-surface)',
                   padding: '22px',
                   borderRadius: '18px',
@@ -785,7 +785,7 @@ export const MindMapsView = ({ onSelectPageForRecitation }) => {
                     justifyContent: 'center',
                     fontWeight: 800,
                     fontSize: '15px',
-                    boxShadow: `0 3px 10px ${isDone ? 'rgba(16, 185, 129, 0.4)' : `${currentMindMap.color}40`}`
+                    boxShadow: `0 3px 10px ${isDone ? 'rgba(70, 160, 142, 0.4)' : `${currentMindMap.color}40`}`
                   }}>
                     {isDone ? <Check size={18} strokeWidth={3} /> : index + 1}
                   </div>

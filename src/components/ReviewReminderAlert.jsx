@@ -63,10 +63,10 @@ export const ReviewReminderAlert = ({ onNavigateToReview }) => {
           exit={{ opacity: 0, y: -30, scale: 0.92 }}
           transition={{ type: 'spring', damping: 24, stiffness: 300 }}
           style={{
-            background: 'linear-gradient(135deg, #0F172A 0%, #064E3B 100%)',
-            border: '2px solid #10B981',
+            background: 'linear-gradient(135deg, #163849 0%, #1D4A42 100%)',
+            border: '2px solid #46A08E',
             borderRadius: '24px',
-            boxShadow: '0 20px 45px rgba(0, 0, 0, 0.45), 0 0 30px rgba(16, 185, 129, 0.3)',
+            boxShadow: '0 20px 45px rgba(0, 0, 0, 0.45), 0 0 30px rgba(70, 160, 142, 0.3)',
             padding: '24px',
             color: 'white',
             position: 'relative',
@@ -80,7 +80,7 @@ export const ReviewReminderAlert = ({ onNavigateToReview }) => {
             right: 0,
             width: '180px',
             height: '180px',
-            background: 'radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%)',
+            background: 'radial-gradient(circle, rgba(70, 160, 142, 0.2) 0%, transparent 70%)',
             borderRadius: '50%',
             pointerEvents: 'none'
           }} />
@@ -92,9 +92,9 @@ export const ReviewReminderAlert = ({ onNavigateToReview }) => {
                 width: '46px',
                 height: '46px',
                 borderRadius: '14px',
-                background: 'rgba(16, 185, 129, 0.25)',
-                border: '1px solid rgba(52, 211, 153, 0.4)',
-                color: '#34D399',
+                background: 'rgba(70, 160, 142, 0.25)',
+                border: '1px solid rgba(108, 194, 174, 0.4)',
+                color: '#6CC2AE',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -109,7 +109,7 @@ export const ReviewReminderAlert = ({ onNavigateToReview }) => {
                   height: '12px',
                   borderRadius: '50%',
                   background: '#EF4444',
-                  border: '2px solid #0F172A'
+                  border: '2px solid #163849'
                 }} />
               </div>
               <div>
@@ -121,7 +121,7 @@ export const ReviewReminderAlert = ({ onNavigateToReview }) => {
                     <span style={{
                       fontSize: '11px',
                       background: 'rgba(56, 189, 248, 0.2)',
-                      color: '#38BDF8',
+                      color: '#D29BC3',
                       border: '1px solid rgba(56, 189, 248, 0.4)',
                       padding: '2px 8px',
                       borderRadius: '10px',
@@ -132,8 +132,8 @@ export const ReviewReminderAlert = ({ onNavigateToReview }) => {
                   )}
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '2px', color: '#94A3B8', fontSize: '12.5px' }}>
-                  <Clock size={13} color="#34D399" />
-                  <span>الموعد المجدول: <strong style={{ color: '#34D399' }}>{activeReminderAlert.scheduledTime || '20:30'}</strong></span>
+                  <Clock size={13} color="#6CC2AE" />
+                  <span>الموعد المجدول: <strong style={{ color: '#6CC2AE' }}>{activeReminderAlert.scheduledTime || '20:30'}</strong></span>
                   <span>•</span>
                   <span>{activeReminderAlert.timestamp}</span>
                 </div>
@@ -172,8 +172,8 @@ export const ReviewReminderAlert = ({ onNavigateToReview }) => {
             marginBottom: '18px'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-              <Shield size={16} color="#34D399" />
-              <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#34D399' }}>
+              <Shield size={16} color="#6CC2AE" />
+              <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#6CC2AE' }}>
                 {activeReminderAlert.focusLabel || 'جلسة تثبيت المحفوظ والمراجعة اليومية'}
               </span>
             </div>
@@ -190,7 +190,7 @@ export const ReviewReminderAlert = ({ onNavigateToReview }) => {
                 flex: '1 1 180px',
                 padding: '12px 18px',
                 borderRadius: '14px',
-                background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                background: 'linear-gradient(135deg, #46A08E 0%, #377d71 100%)',
                 color: 'white',
                 border: 'none',
                 fontWeight: 'bold',
@@ -200,7 +200,7 @@ export const ReviewReminderAlert = ({ onNavigateToReview }) => {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
-                boxShadow: '0 4px 15px rgba(16, 185, 129, 0.4)',
+                boxShadow: '0 4px 15px rgba(70, 160, 142, 0.4)',
                 transition: 'all 0.2s ease'
               }}
               onMouseEnter={(e) => e.currentTarget.style.transform = 'translateY(-2px)'}
@@ -239,9 +239,9 @@ export const ReviewReminderAlert = ({ onNavigateToReview }) => {
               style={{
                 padding: '12px 16px',
                 borderRadius: '14px',
-                background: 'rgba(52, 211, 153, 0.15)',
-                border: '1px solid rgba(52, 211, 153, 0.35)',
-                color: '#34D399',
+                background: 'rgba(108, 194, 174, 0.15)',
+                border: '1px solid rgba(108, 194, 174, 0.35)',
+                color: '#6CC2AE',
                 fontWeight: 'bold',
                 fontSize: '13px',
                 cursor: 'pointer',
@@ -250,8 +250,8 @@ export const ReviewReminderAlert = ({ onNavigateToReview }) => {
                 gap: '6px',
                 transition: 'all 0.2s ease'
               }}
-              onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(52, 211, 153, 0.25)'}
-              onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(52, 211, 153, 0.15)'}
+              onMouseEnter={(e) => e.currentTarget.style.background = 'rgba(108, 194, 174, 0.25)'}
+              onMouseLeave={(e) => e.currentTarget.style.background = 'rgba(108, 194, 174, 0.15)'}
             >
               <CheckCircle size={15} />
               {isRTL ? 'إغلاق التذكير فقط' : 'Dismiss reminder only'}

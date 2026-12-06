@@ -228,7 +228,7 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
 
   const getStatusColor = (status) => {
     switch (status) {
-      case 'excellent': return '#10B981'; // Green
+      case 'excellent': return '#46A08E'; // Green
       case 'review': return '#F59E0B'; // Yellow
       case 'critical': return '#EF4444'; // Red
       default: return '#334155'; // Dark Slate Gray (unmemorized)
@@ -272,9 +272,9 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
               style={{
                 padding: '8px 10px',
                 borderRadius: '8px',
-                border: declared === 'excellent' ? '2px solid #10B981' : '1px solid var(--glass-border)',
-                background: declared === 'excellent' ? 'rgba(16, 185, 129, 0.15)' : 'var(--bg-color)',
-                color: '#10B981',
+                border: declared === 'excellent' ? '2px solid #46A08E' : '1px solid var(--glass-border)',
+                background: declared === 'excellent' ? 'rgba(70, 160, 142, 0.15)' : 'var(--bg-color)',
+                color: '#46A08E',
                 fontWeight: 'bold',
                 fontSize: '12px',
                 cursor: 'pointer'
@@ -344,7 +344,7 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
             <>محاولات على آيات من الصفحة: {arCount(practice.totalAttempts || 0, 'attempt')} (آخرها {practice.lastAccuracy ?? '—'}%). لون الصفحة يتغير بعد تسميعها كاملة.</>
           ) : 'لم تُسمَّع هذه الصفحة بعد.'}
           {practice?.teacherReview && (
-            <div data-testid="page-teacher-review" style={{ marginTop: '4px', color: practice.teacherReview.decision === 'approved' ? '#047857' : '#B91C1C', fontWeight: 700 }}>
+            <div data-testid="page-teacher-review" style={{ marginTop: '4px', color: practice.teacherReview.decision === 'approved' ? '#2c6a5f' : '#B91C1C', fontWeight: 700 }}>
               {practice.teacherReview.decision === 'approved' ? '✓ قبلت المعلمة مراجعة التسميع' : '✗ رفضت المعلمة جلسة التسميع'} ({formatDay(practice.teacherReview.reviewedAt)})
             </div>
           )}
@@ -398,7 +398,7 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
                 padding: '12px',
                 borderRadius: '12px',
                 border: 'none',
-                background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                background: 'linear-gradient(135deg, #46A08E 0%, #377d71 100%)',
                 color: 'white',
                 fontWeight: 700,
                 fontSize: '14px',
@@ -407,7 +407,7 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
                 alignItems: 'center',
                 justifyContent: 'center',
                 gap: '8px',
-                boxShadow: '0 4px 12px rgba(16, 185, 129, 0.35)'
+                boxShadow: '0 4px 12px rgba(70, 160, 142, 0.35)'
               }}
             >
               <BookOpen size={18} />
@@ -464,13 +464,13 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
           bottom: '24px',
           right: '24px',
           zIndex: 9999,
-          background: statusMessage.startsWith('تعذر') ? '#DC2626' : '#10B981',
+          background: statusMessage.startsWith('تعذر') ? '#DC2626' : '#46A08E',
           color: 'white',
           padding: '12px 20px',
           borderRadius: '12px',
           fontWeight: 'bold',
           fontSize: '14px',
-          boxShadow: '0 10px 25px rgba(16, 185, 129, 0.4)',
+          boxShadow: '0 10px 25px rgba(70, 160, 142, 0.4)',
           display: 'flex',
           alignItems: 'center',
           gap: '8px'
@@ -627,18 +627,18 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
 
             <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
               <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>📚 أجزاء مصرّح بها كاملة</span>
-              <strong style={{ fontSize: '18px', color: '#10B981' }}>{completedJuzs.length} <span style={{ fontSize: '12px', fontWeight: 'normal' }}>من 30</span></strong>
+              <strong style={{ fontSize: '18px', color: '#46A08E' }}>{completedJuzs.length} <span style={{ fontSize: '12px', fontWeight: 'normal' }}>من 30</span></strong>
             </div>
 
             <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
               <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>🟢 ممتاز (تصريح أو تسميع)</span>
-              <strong style={{ fontSize: '18px', color: '#10B981' }}>{excellentCount}</strong>
+              <strong style={{ fontSize: '18px', color: '#46A08E' }}>{excellentCount}</strong>
             </div>
 
             <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
               <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>🎤 صفحات سمّعتها كاملة</span>
               <strong data-testid="recited-pages-count" style={{ fontSize: '18px', color: 'var(--text-primary)' }}>{recitedPagesCount}</strong>
-              {approvedPagesCount > 0 && <span data-testid="approved-pages-count" style={{ fontSize: '11px', color: '#047857', display: 'block' }}>✓ قبلت المعلمة {arCount(approvedPagesCount, 'page')}</span>}
+              {approvedPagesCount > 0 && <span data-testid="approved-pages-count" style={{ fontSize: '11px', color: '#2c6a5f', display: 'block' }}>✓ قبلت المعلمة {arCount(approvedPagesCount, 'page')}</span>}
             </div>
 
             <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
@@ -749,7 +749,7 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
               const isActive = activeJuzTab === jNum.toString();
 
               let badgeColor = '#94A3B8';
-              if (isFull) badgeColor = '#10B981';
+              if (isFull) badgeColor = '#46A08E';
               else if (isPartial) badgeColor = '#F59E0B';
 
               return (
@@ -778,7 +778,7 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
                     fontSize: '10px',
                     padding: '2px 6px',
                     borderRadius: '6px',
-                    background: isFull ? 'rgba(16, 185, 129, 0.15)' : (isPartial ? 'rgba(245, 158, 11, 0.15)' : 'rgba(148, 163, 184, 0.15)'),
+                    background: isFull ? 'rgba(70, 160, 142, 0.15)' : (isPartial ? 'rgba(245, 158, 11, 0.15)' : 'rgba(148, 163, 184, 0.15)'),
                     color: badgeColor,
                     fontWeight: 'bold'
                   }}>
@@ -819,7 +819,7 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
                     padding: '6px 14px',
                     borderRadius: '8px',
                     border: 'none',
-                    background: '#10B981',
+                    background: '#46A08E',
                     color: 'white',
                     fontWeight: 'bold',
                     fontSize: '12px',
@@ -897,7 +897,7 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
                     alignItems: 'center',
                     justifyContent: 'center',
                     transition: 'transform 0.1s ease',
-                    boxShadow: isSelected ? '0 0 12px rgba(16, 185, 129, 0.7)' : 'none',
+                    boxShadow: isSelected ? '0 0 12px rgba(70, 160, 142, 0.7)' : 'none',
                     transform: isSelected ? 'scale(1.12)' : 'scale(1)',
                     position: 'relative',
                     outline: page.statusSource === 'recitation' ? '2px dashed rgba(255,255,255,0.55)' : undefined,
@@ -906,7 +906,7 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
                 >
                   {page.pageNumber}
                   {page.practice?.teacherReview?.decision === 'approved' && (
-                    <span aria-hidden="true" style={{ position: 'absolute', top: '-4px', insetInlineEnd: '-4px', width: '15px', height: '15px', borderRadius: '50%', background: '#FFFFFF', color: '#047857', fontSize: '10px', lineHeight: '15px', boxShadow: '0 1px 3px rgba(0,0,0,0.3)' }}>✓</span>
+                    <span aria-hidden="true" style={{ position: 'absolute', top: '-4px', insetInlineEnd: '-4px', width: '15px', height: '15px', borderRadius: '50%', background: '#FFFFFF', color: '#2c6a5f', fontSize: '10px', lineHeight: '15px', boxShadow: '0 1px 3px rgba(0,0,0,0.3)' }}>✓</span>
                   )}
                 </button>
               );
@@ -925,7 +925,7 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
             <button type="button" data-testid="save-ayah-progress" disabled={ayahSaving} onClick={saveRecordedAyahProgress} style={{ padding: '10px 18px', borderRadius: '10px', border: 'none', background: 'var(--primary-strong)', color: '#FFFFFF', fontWeight: 700, fontSize: '13.5px', cursor: ayahSaving ? 'wait' : 'pointer', opacity: ayahSaving ? 0.7 : 1 }}>{ayahSaving ? 'جاري الحفظ...' : 'حفظ تقدم الآية'}</button>
           </div>
           <div data-testid="ayah-progress-count" style={{ marginTop: '12px', fontSize: '12.5px', color: 'var(--text-secondary)' }}>الآيات ذات السجل: {Object.keys(ayahPortfolio).length}</div>
-          {ayahFeedback && <div role={ayahFeedback.startsWith('تعذر') ? 'alert' : 'status'} data-testid="ayah-progress-feedback" style={{ marginTop: '10px', fontSize: '13px', color: ayahFeedback.startsWith('تعذر') ? '#B91C1C' : '#047857' }}>{ayahFeedback}</div>}
+          {ayahFeedback && <div role={ayahFeedback.startsWith('تعذر') ? 'alert' : 'status'} data-testid="ayah-progress-feedback" style={{ marginTop: '10px', fontSize: '13px', color: ayahFeedback.startsWith('تعذر') ? '#B91C1C' : '#2c6a5f' }}>{ayahFeedback}</div>}
         </div>
 
       </div>

@@ -265,9 +265,9 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
       <div style={{
         padding: '24px 28px',
         borderRadius: '24px',
-        background: 'linear-gradient(135deg, #064E3B 0%, #0F172A 100%)',
+        background: 'linear-gradient(135deg, #1D4A42 0%, #163849 100%)',
         color: 'white',
-        border: '1.5px solid rgba(52, 211, 153, 0.35)',
+        border: '1.5px solid rgba(108, 194, 174, 0.35)',
         boxShadow: '0 12px 35px rgba(6, 78, 59, 0.25)',
         position: 'relative',
         overflow: 'hidden'
@@ -281,7 +281,7 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
           width: '180px',
           height: '180px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(70, 160, 142, 0.25) 0%, transparent 70%)',
           pointerEvents: 'none'
         }} />
 
@@ -292,12 +292,12 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
                 width: '44px',
                 height: '44px',
                 borderRadius: '14px',
-                background: 'rgba(52, 211, 153, 0.2)',
-                color: '#34D399',
+                background: 'rgba(108, 194, 174, 0.2)',
+                color: '#6CC2AE',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 4px 12px rgba(52, 211, 153, 0.2)'
+                boxShadow: '0 4px 12px rgba(108, 194, 174, 0.2)'
               }}>
                 <ShieldCheck size={26} />
               </div>
@@ -310,15 +310,15 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
                     fontSize: '11.5px',
                     padding: '3px 10px',
                     borderRadius: '12px',
-                    background: 'rgba(52, 211, 153, 0.25)',
-                    color: '#6EE7B7',
+                    background: 'rgba(108, 194, 174, 0.25)',
+                    color: '#93D3C3',
                     fontWeight: 800,
-                    border: '1px solid rgba(52, 211, 153, 0.3)'
+                    border: '1px solid rgba(108, 194, 174, 0.3)'
                   }}>
                     {isRTL ? 'المنهجية العلمية الراسخة' : 'Proven Scientific Methodology'}
                   </span>
                 </div>
-                <p style={{ margin: '4px 0 0 0', fontSize: '13.5px', color: '#A7F3D0' }}>
+                <p style={{ margin: '4px 0 0 0', fontSize: '13.5px', color: '#B9DAD3' }}>
                   {isRTL 
                     ? 'ربط وتوزيع أورادك الخمسة بدقة على كامل صفحات المصحف (604 صفحة) لتثبيت الحفظ ومنع النسيان.'
                     : 'Real-time mapping of your 5 daily Quranic fortresses across all 604 pages to guarantee unshakable retention.'}
@@ -338,9 +338,9 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
               alignItems: 'center',
               gap: '6px',
               fontSize: '12px',
-              color: '#D1FAE5'
+              color: '#DCEEEA'
             }}>
-              <Cloud size={14} color="#34D399" />
+              <Cloud size={14} color="#6CC2AE" />
               <span data-testid="visual-fortress-status">{syncStatus === 'failed' ? 'تعذر تحميل أو حفظ الخطة؛ بقي آخر سجل مؤكد' : syncStatus === 'loading' ? 'جاري تحميل الخطة...' : syncStatus === 'saving' ? 'جاري الحفظ...' : syncStatus === 'draft' ? 'مسودة غير محفوظة؛ احفظ الجزء أو أول إنجاز' : syncStatus === 'saved' ? 'تم حفظ الخطة ✓' : 'الخطة محفوظة'}</span>
             </div>
 
@@ -367,7 +367,7 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
           <div style={{
             width: `${progressPercent}%`,
             height: '100%',
-            background: 'linear-gradient(90deg, #FBBF24 0%, #10B981 100%)',
+            background: 'linear-gradient(90deg, #FBBF24 0%, #46A08E 100%)',
             transition: 'width 0.4s ease'
           }} />
         </div>
@@ -477,8 +477,8 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
               let borderStyle = '1px solid var(--glass-border)';
 
               if (isCurrent) {
-                bgColor = '#10B981';
-                borderStyle = '2px solid #34D399';
+                bgColor = '#46A08E';
+                borderStyle = '2px solid #6CC2AE';
               } else if (isPast) {
                 bgColor = 'rgba(245, 158, 11, 0.25)';
                 borderStyle = '1px solid rgba(245, 158, 11, 0.5)';
@@ -569,13 +569,13 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
                 gap: '6px',
                 padding: '6px 10px',
                 borderRadius: '10px',
-                background: activeFortressTab === 3 ? 'rgba(16, 185, 129, 0.15)' : 'transparent',
-                border: activeFortressTab === 3 ? '1px solid #10B981' : '1px solid transparent',
+                background: activeFortressTab === 3 ? 'rgba(70, 160, 142, 0.15)' : 'transparent',
+                border: activeFortressTab === 3 ? '1px solid #46A08E' : '1px solid transparent',
                 cursor: 'pointer',
-                color: '#10B981'
+                color: '#46A08E'
               }}
             >
-              <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#10B981' }} />
+              <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#46A08E' }} />
               <strong>{isRTL ? '٣. الحفظ الجديد:' : '3. New Mem:'}</strong>
               <span>{isRTL ? `ص ${fort3Page} (${fort3Surah})` : `P. ${fort3Page}`}</span>
             </div>
@@ -633,7 +633,7 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
         {[
           { id: 1, title: isRTL ? 'الحصن ١: قراءة الختمة والحدر' : 'Fortress 1: Continuous Reading', color: '#3B82F6', icon: BookOpen, target: isRTL ? `الجزء ${fort1Juz}` : `Juz ${fort1Juz}` },
           { id: 2, title: isRTL ? 'الحصن ٢: التحضير الثلاثي' : 'Fortress 2: Triple Prep', color: '#8B5CF6', icon: Moon, target: isRTL ? `ص ${currentPage} و ${nextPage}` : `P. ${currentPage} & ${nextPage}` },
-          { id: 3, title: isRTL ? 'الحصن ٣: الحفظ الجديد (20x/40x)' : 'Fortress 3: New Memorization', color: '#10B981', icon: Sparkles, target: isRTL ? `ص ${fort3Page} (${fort3Surah})` : `P. ${fort3Page}` },
+          { id: 3, title: isRTL ? 'الحصن ٣: الحفظ الجديد (20x/40x)' : 'Fortress 3: New Memorization', color: '#46A08E', icon: Sparkles, target: isRTL ? `ص ${fort3Page} (${fort3Surah})` : `P. ${fort3Page}` },
           { id: 4, title: isRTL ? 'الحصن ٤: المراجعة القريبة (آخر 20 ص)' : 'Fortress 4: Near Review', color: '#EC4899', icon: RefreshCw, target: `${fort4TotalPages} ${isRTL ? 'صفحة' : 'Pages'}` },
           { id: 5, title: isRTL ? 'الحصن ٥: المراجعة البعيدة والصلاة' : 'Fortress 5: Distant Review', color: '#F59E0B', icon: ShieldCheck, target: isRTL ? (pastAjzaaCount > 0 ? `الأجزاء 1 إلى ${pastAjzaaCount}` : 'ينشط لاحقاً') : `Juz 1-${pastAjzaaCount}` }
         ].map((tab) => {
@@ -687,8 +687,8 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
                     width: '24px',
                     height: '24px',
                     borderRadius: '50%',
-                    background: isDone ? '#10B981' : 'rgba(255, 255, 255, 0.1)',
-                    border: `1.5px solid ${isDone ? '#10B981' : (isActive ? 'white' : 'var(--glass-border)')}`,
+                    background: isDone ? '#46A08E' : 'rgba(255, 255, 255, 0.1)',
+                    border: `1.5px solid ${isDone ? '#46A08E' : (isActive ? 'white' : 'var(--glass-border)')}`,
                     color: 'white',
                     display: 'flex',
                     alignItems: 'center',
@@ -754,7 +754,7 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
               style={{
                 padding: '10px 20px',
                 borderRadius: '12px',
-                background: completion[1] ? '#10B981' : '#3B82F6',
+                background: completion[1] ? '#46A08E' : '#3B82F6',
                 color: 'white',
                 border: 'none',
                 fontWeight: 'bold',
@@ -904,7 +904,7 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
               style={{
                 padding: '10px 20px',
                 borderRadius: '12px',
-                background: completion[2] ? '#10B981' : '#8B5CF6',
+                background: completion[2] ? '#46A08E' : '#8B5CF6',
                 color: 'white',
                 border: 'none',
                 fontWeight: 'bold',
@@ -1002,7 +1002,7 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
           padding: '24px',
           borderRadius: '20px',
           background: 'var(--bg-surface)',
-          border: '1.5px solid #10B981',
+          border: '1.5px solid #46A08E',
           boxShadow: 'var(--shadow-soft)',
           display: 'flex',
           flexDirection: 'column',
@@ -1011,7 +1011,7 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '14px' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
-                <span style={{ fontSize: '12px', fontWeight: 'bold', color: '#10B981', background: 'rgba(16, 185, 129, 0.12)', padding: '3px 10px', borderRadius: '8px' }}>
+                <span style={{ fontSize: '12px', fontWeight: 'bold', color: '#46A08E', background: 'rgba(70, 160, 142, 0.12)', padding: '3px 10px', borderRadius: '8px' }}>
                   {isRTL ? 'الحصن الثالث: الحفظ الجديد المتين' : 'Fortress 3: Robust New Memorization'}
                 </span>
                 <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
@@ -1035,7 +1035,7 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
                   style={{
                     padding: '10px 18px',
                     borderRadius: '12px',
-                    background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                    background: 'linear-gradient(135deg, #46A08E 0%, #377d71 100%)',
                     color: 'white',
                     border: 'none',
                     fontWeight: 'bold',
@@ -1044,7 +1044,7 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
                     display: 'flex',
                     alignItems: 'center',
                     gap: '8px',
-                    boxShadow: '0 4px 14px rgba(16, 185, 129, 0.35)'
+                    boxShadow: '0 4px 14px rgba(70, 160, 142, 0.35)'
                   }}
                 >
                   <Mic size={16} />
@@ -1059,9 +1059,9 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
                 style={{
                   padding: '10px 18px',
                   borderRadius: '12px',
-                  background: completion[3] ? '#10B981' : 'var(--bg-color)',
+                  background: completion[3] ? '#46A08E' : 'var(--bg-color)',
                   color: completion[3] ? 'white' : 'var(--text-primary)',
-                  border: `1.5px solid ${completion[3] ? '#10B981' : 'var(--glass-border)'}`,
+                  border: `1.5px solid ${completion[3] ? '#46A08E' : 'var(--glass-border)'}`,
                   fontWeight: 'bold',
                   fontSize: '13.5px',
                   cursor: 'pointer',
@@ -1081,14 +1081,14 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
             padding: '24px',
             borderRadius: '18px',
             background: 'var(--bg-color)',
-            border: '1.5px solid rgba(16, 185, 129, 0.3)',
+            border: '1.5px solid rgba(70, 160, 142, 0.3)',
             display: 'flex',
             flexDirection: 'column',
             gap: '18px'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Zap size={20} color="#10B981" />
+                <Zap size={20} color="#46A08E" />
                 <strong style={{ fontSize: '15px', color: 'var(--text-primary)' }}>
                   {isRTL ? 'معمل التكرار التفاعلي (التكرار يصنع الرسوخ):' : 'Interactive Repetition Clicker Studio:'}
                 </strong>
@@ -1097,9 +1097,9 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
                   style={{
                     padding: '3px 8px',
                     borderRadius: '8px',
-                    background: soundEnabled ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.1)',
-                    color: soundEnabled ? '#10B981' : '#EF4444',
-                    border: `1px solid ${soundEnabled ? 'rgba(16, 185, 129, 0.25)' : 'rgba(239, 68, 68, 0.25)'}`,
+                    background: soundEnabled ? 'rgba(70, 160, 142, 0.12)' : 'rgba(239, 68, 68, 0.1)',
+                    color: soundEnabled ? '#46A08E' : '#EF4444',
+                    border: `1px solid ${soundEnabled ? 'rgba(70, 160, 142, 0.25)' : 'rgba(239, 68, 68, 0.25)'}`,
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: '4px',
@@ -1132,7 +1132,7 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
                     style={{
                       padding: '6px 12px',
                       borderRadius: '8px',
-                      background: repStep === s.step ? '#10B981' : 'var(--bg-surface)',
+                      background: repStep === s.step ? '#46A08E' : 'var(--bg-surface)',
                       color: repStep === s.step ? 'white' : 'var(--text-secondary)',
                       border: '1px solid var(--glass-border)',
                       fontSize: '12px',
@@ -1157,7 +1157,7 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
             }}>
               {/* Progress Ring / Counter */}
               <div style={{ textAlign: 'center' }}>
-                <div style={{ fontSize: '48px', fontWeight: 900, color: '#10B981', lineHeight: 1 }}>
+                <div style={{ fontSize: '48px', fontWeight: 900, color: '#46A08E', lineHeight: 1 }}>
                   {repCounter}
                 </div>
                 <span style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
@@ -1171,7 +1171,7 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
                 style={{
                   padding: '18px 36px',
                   borderRadius: '20px',
-                  background: repCounter >= repTarget ? '#059669' : '#10B981',
+                  background: repCounter >= repTarget ? '#377d71' : '#46A08E',
                   color: 'white',
                   border: 'none',
                   fontSize: '18px',
@@ -1180,7 +1180,7 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
                   display: 'flex',
                   alignItems: 'center',
                   gap: '12px',
-                  boxShadow: '0 8px 24px rgba(16, 185, 129, 0.35)',
+                  boxShadow: '0 8px 24px rgba(70, 160, 142, 0.35)',
                   transform: 'scale(1)',
                   transition: 'all 0.15s ease'
                 }}
@@ -1254,7 +1254,7 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
               style={{
                 padding: '10px 20px',
                 borderRadius: '12px',
-                background: completion[4] ? '#10B981' : '#EC4899',
+                background: completion[4] ? '#46A08E' : '#EC4899',
                 color: 'white',
                 border: 'none',
                 fontWeight: 'bold',
@@ -1349,7 +1349,7 @@ export const FiveFortressesVisualMap = ({ onNavigateToVoiceRecitation, onNavigat
               style={{
                 padding: '10px 20px',
                 borderRadius: '12px',
-                background: completion[5] ? '#10B981' : '#F59E0B',
+                background: completion[5] ? '#46A08E' : '#F59E0B',
                 color: 'white',
                 border: 'none',
                 fontWeight: 'bold',

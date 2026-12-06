@@ -60,7 +60,7 @@ export const AchievementsView = ({ user, badges, fortressesToday = {} }) => {
             background: item.unlocked ? 'var(--primary-strong)' : 'var(--bg-surface)',
             color: item.unlocked ? 'white' : 'var(--text-secondary)',
             border: item.unlocked ? 'none' : '1.5px dashed var(--glass-border)',
-            boxShadow: item.unlocked ? '0 6px 16px rgba(16, 185, 129, 0.3)' : 'none',
+            boxShadow: item.unlocked ? '0 6px 16px rgba(70, 160, 142, 0.3)' : 'none',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             opacity: item.unlocked ? 1 : 0.7
           }}>

@@ -151,7 +151,7 @@ export const DocumentationModal = ({ isOpen, onClose }) => {
         <div style={{
           padding: '18px 24px',
           borderBottom: '1px solid var(--glass-border)',
-          background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, transparent 100%)',
+          background: 'linear-gradient(135deg, rgba(70, 160, 142, 0.08) 0%, transparent 100%)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -163,12 +163,12 @@ export const DocumentationModal = ({ isOpen, onClose }) => {
               width: '42px',
               height: '42px',
               borderRadius: '12px',
-              background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+              background: 'linear-gradient(135deg, #46A08E 0%, #377d71 100%)',
               color: 'white',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              boxShadow: '0 4px 14px rgba(16, 185, 129, 0.35)'
+              boxShadow: '0 4px 14px rgba(70, 160, 142, 0.35)'
             }}>
               <BookOpen size={22} />
             </div>
@@ -428,8 +428,8 @@ export const DocumentationModal = ({ isOpen, onClose }) => {
                     </p>
                   </div>
 
-                  <div style={{ padding: '16px', borderRadius: '14px', border: '1px solid rgba(16, 185, 129, 0.3)', background: 'rgba(16, 185, 129, 0.05)' }}>
-                    <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', color: '#10B981' }}>
+                  <div style={{ padding: '16px', borderRadius: '14px', border: '1px solid rgba(70, 160, 142, 0.3)', background: 'rgba(70, 160, 142, 0.05)' }}>
+                    <h3 style={{ margin: '0 0 6px 0', fontSize: '16px', color: '#46A08E' }}>
                       3️⃣ الحصن الثالث: الحفظ الجديد المتقن (قاعدة 20x و 40x)
                     </h3>
                     <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-secondary)' }}>
@@ -529,8 +529,8 @@ export const DocumentationModal = ({ isOpen, onClose }) => {
 
                   <div style={{ padding: '16px', borderRadius: '14px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                      <Compass size={18} color="#10B981" />
-                      <strong style={{ color: '#10B981' }}>النمط البصري (Visual)</strong>
+                      <Compass size={18} color="#46A08E" />
+                      <strong style={{ color: '#46A08E' }}>النمط البصري (Visual)</strong>
                     </div>
                     <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-secondary)' }}>
                       يتذكر موقع الآية في أعلى الصفحة أو أسفلها. ننصحه بالاعتماد على مصحف واحد لا يغيره أبداً، وتلوين المتشابهات في الهامش.
@@ -577,7 +577,7 @@ export const DocumentationModal = ({ isOpen, onClose }) => {
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '12px 16px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
-                    <div style={{ width: '14px', height: '14px', borderRadius: '4px', background: '#10B981' }} />
+                    <div style={{ width: '14px', height: '14px', borderRadius: '4px', background: '#46A08E' }} />
                     <span style={{ fontSize: '14px' }}><strong>أخضر (حفظ ممتاز):</strong> درجات استقرار تفوق 85% مع إتقان الحدر والتسميع.</span>
                   </div>
 
@@ -714,7 +714,7 @@ export const DocumentationModal = ({ isOpen, onClose }) => {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
                   <div style={{ padding: '14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                      <span style={{ padding: '2px 6px', borderRadius: '4px', background: '#10B981', color: 'white', fontSize: '11px', fontWeight: 'bold' }}>POST</span>
+                      <span style={{ padding: '2px 6px', borderRadius: '4px', background: '#46A08E', color: 'white', fontSize: '11px', fontWeight: 'bold' }}>POST</span>
                       <code style={{ fontSize: '13.5px', color: 'var(--text-primary)' }}>Firebase Auth: createUserWithEmailAndPassword</code>
                     </div>
                     <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)' }}>إنشاء الحساب عبر Firebase Authentication. مسار JSON القديم معطّل.</span>
@@ -730,7 +730,7 @@ export const DocumentationModal = ({ isOpen, onClose }) => {
 
                   <div style={{ padding: '14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                      <span style={{ padding: '2px 6px', borderRadius: '4px', background: '#10B981', color: 'white', fontSize: '11px', fontWeight: 'bold' }}>POST</span>
+                      <span style={{ padding: '2px 6px', borderRadius: '4px', background: '#46A08E', color: 'white', fontSize: '11px', fontWeight: 'bold' }}>POST</span>
                       <code style={{ fontSize: '13.5px', color: 'var(--text-primary)' }}>/api/ai/chat</code>
                     </div>
                     <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)' }}>إرسال رسالة للمعلم القرآني الذكي واستلام إجابة فورية وحفظها في التاريخ.</span>

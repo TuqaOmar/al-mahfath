@@ -206,7 +206,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
-              boxShadow: '0 4px 14px rgba(16, 185, 129, 0.25)',
+              boxShadow: '0 4px 14px rgba(70, 160, 142, 0.25)',
               transition: 'transform 0.15s ease'
             }}
           >
@@ -243,8 +243,8 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
       <div style={{
         padding: '14px 18px',
         borderRadius: '16px',
-        background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(59, 130, 246, 0.05) 100%)',
-        border: '1px solid rgba(16, 185, 129, 0.25)',
+        background: 'linear-gradient(135deg, rgba(70, 160, 142, 0.08) 0%, rgba(59, 130, 246, 0.05) 100%)',
+        border: '1px solid rgba(70, 160, 142, 0.25)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
@@ -287,9 +287,9 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
             opacity: groupCode ? 1 : 0.5,
             padding: '8px 14px',
             borderRadius: '10px',
-            background: copiedCode ? '#10B981' : 'var(--bg-surface)',
+            background: copiedCode ? '#46A08E' : 'var(--bg-surface)',
             color: copiedCode ? '#FFFFFF' : 'var(--text-primary)',
-            border: `1px solid ${copiedCode ? '#10B981' : 'var(--glass-border)'}`,
+            border: `1px solid ${copiedCode ? '#46A08E' : 'var(--glass-border)'}`,
             fontSize: '12.5px',
             fontWeight: 700,
             cursor: groupCode ? 'pointer' : 'not-allowed',
@@ -419,7 +419,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
             const isNeedAttention = student.status === 'needs_attention';
             const isInactive = student.status === 'inactive';
             const isExcellent = student.status === 'excellent';
-            const statusColor = isNeedAttention ? '#F59E0B' : (isInactive ? '#EF4444' : (isExcellent ? '#10B981' : '#3B82F6'));
+            const statusColor = isNeedAttention ? '#F59E0B' : (isInactive ? '#EF4444' : (isExcellent ? '#46A08E' : '#3B82F6'));
             const statusLabel = isNeedAttention ? tx('بحاجة لمتابعة', "Needs follow-up") : (isInactive ? tx('منقطعة', "Inactive") : (isExcellent ? tx('متميزة', "Excelling") : tx('نشطة', "Active")));
 
             return (
@@ -571,7 +571,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
                   width: '38px',
                   height: '38px',
                   borderRadius: '12px',
-                  background: 'rgba(16, 185, 129, 0.12)',
+                  background: 'rgba(70, 160, 142, 0.12)',
                   color: 'var(--primary)',
                   display: 'flex',
                   alignItems: 'center',
@@ -609,9 +609,9 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
                 marginBottom: '16px',
                 fontSize: '13px',
                 fontWeight: 600,
-                background: addFeedback.type === 'success' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(239, 68, 68, 0.12)',
-                color: addFeedback.type === 'success' ? '#10B981' : '#EF4444',
-                border: `1px solid ${addFeedback.type === 'success' ? 'rgba(16, 185, 129, 0.3)' : 'rgba(239, 68, 68, 0.3)'}`
+                background: addFeedback.type === 'success' ? 'rgba(70, 160, 142, 0.12)' : 'rgba(239, 68, 68, 0.12)',
+                color: addFeedback.type === 'success' ? '#46A08E' : '#EF4444',
+                border: `1px solid ${addFeedback.type === 'success' ? 'rgba(70, 160, 142, 0.3)' : 'rgba(239, 68, 68, 0.3)'}`
               }}>
                 {addFeedback.text}
               </div>
@@ -685,7 +685,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
                 </p>
               )}
 
-              <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.25)', fontSize: '12.5px', lineHeight: 1.7, color: 'var(--text-secondary)' }}>
+              <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'rgba(70, 160, 142, 0.08)', border: '1px solid rgba(70, 160, 142, 0.25)', fontSize: '12.5px', lineHeight: 1.7, color: 'var(--text-secondary)' }}>
                 {tx("لإضافة طالبة جديدة: تسجّل الطالبة حسابها ثم تدخل رمز الدعوة من 'انضمام لحلقة'.", "To add a new student: she creates an account, then enters the invite code from 'Join a circle'.")}
                 {groupCode && <> {tx("رمز حلقتك:", "Your circle code:")} <strong style={{ color: 'var(--text-primary)', letterSpacing: '1px' }}>{groupCode}</strong></>}
               </div>
@@ -719,7 +719,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
                     fontWeight: 800,
                     cursor: addLoading ? 'wait' : 'pointer',
                     opacity: moveForm.studentUid ? 1 : 0.6,
-                    boxShadow: '0 4px 12px rgba(16, 185, 129, 0.25)'
+                    boxShadow: '0 4px 12px rgba(70, 160, 142, 0.25)'
                   }}
                 >
                   {addLoading ? tx('جاري النقل...', "Moving...") : tx('تأكيد النقل 🌿', "Confirm move 🌿")}

@@ -25,8 +25,8 @@ export const ThemeToggle = ({ variant = 'pill', size = 'medium', className = '',
           borderRadius: '20px',
           border: '1px solid var(--glass-border, #e5e7eb)',
           background: isDark 
-            ? 'linear-gradient(135deg, #0F172A 0%, #1E293B 100%)' 
-            : 'linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%)',
+            ? 'linear-gradient(135deg, #163849 0%, #22495C 100%)' 
+            : 'linear-gradient(135deg, #EEF6F4 0%, #DCEEEA 100%)',
           cursor: 'pointer',
           padding: '3px',
           display: 'flex',
@@ -34,7 +34,7 @@ export const ThemeToggle = ({ variant = 'pill', size = 'medium', className = '',
           justifyContent: 'space-between',
           overflow: 'hidden',
           boxShadow: isDark 
-            ? 'inset 0 2px 4px rgba(0,0,0,0.4), 0 0 12px rgba(16, 185, 129, 0.2)' 
+            ? 'inset 0 2px 4px rgba(0,0,0,0.4), 0 0 12px rgba(70, 160, 142, 0.2)' 
             : 'inset 0 2px 4px rgba(0,0,0,0.06), 0 0 12px rgba(245, 158, 11, 0.25)',
           transition: 'background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease',
           outline: 'none'
@@ -63,7 +63,7 @@ export const ThemeToggle = ({ variant = 'pill', size = 'medium', className = '',
           transition: 'opacity 0.3s ease',
           zIndex: 1
         }}>
-          <Moon size={size === 'small' ? 14 : 16} color="#10B981" />
+          <Moon size={size === 'small' ? 14 : 16} color="#46A08E" />
         </span>
 
         {/* Sliding Knob */}
@@ -83,10 +83,10 @@ export const ThemeToggle = ({ variant = 'pill', size = 'medium', className = '',
             height: size === 'small' ? '22px' : '26px',
             borderRadius: '50%',
             background: isDark 
-              ? 'linear-gradient(135deg, #10B981 0%, #059669 100%)' 
+              ? 'linear-gradient(135deg, #46A08E 0%, #377d71 100%)' 
               : 'linear-gradient(135deg, #F59E0B 0%, #D97706 100%)',
             boxShadow: isDark 
-              ? '0 2px 8px rgba(16, 185, 129, 0.5)' 
+              ? '0 2px 8px rgba(70, 160, 142, 0.5)' 
               : '0 2px 8px rgba(245, 158, 11, 0.5)',
             display: 'flex',
             alignItems: 'center',
@@ -131,12 +131,12 @@ export const ThemeToggle = ({ variant = 'pill', size = 'medium', className = '',
         borderRadius: '50%',
         cursor: 'pointer',
         background: isDark 
-          ? 'linear-gradient(135deg, #1E293B 0%, #0F172A 100%)' 
-          : 'linear-gradient(135deg, #ECFDF5 0%, #D1FAE5 100%)',
+          ? 'linear-gradient(135deg, #22495C 0%, #163849 100%)' 
+          : 'linear-gradient(135deg, #EEF6F4 0%, #DCEEEA 100%)',
         border: '1px solid var(--glass-border, #e5e7eb)',
         boxShadow: isDark 
           ? '0 2px 8px rgba(0,0,0,0.3)' 
-          : '0 2px 8px rgba(16, 185, 129, 0.2)',
+          : '0 2px 8px rgba(70, 160, 142, 0.2)',
         transition: 'background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease',
         outline: 'none',
         position: 'relative',
@@ -155,7 +155,7 @@ export const ThemeToggle = ({ variant = 'pill', size = 'medium', className = '',
           {isDark ? (
             <Sun size={size === 'small' ? 18 : 20} color="#F59E0B" />
           ) : (
-            <Moon size={size === 'small' ? 18 : 20} color="#10B981" />
+            <Moon size={size === 'small' ? 18 : 20} color="#46A08E" />
           )}
         </motion.div>
       </AnimatePresence>

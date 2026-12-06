@@ -31,7 +31,7 @@ export const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, onOp
       style={{
         width: collapsed ? '76px' : '248px',
         height: '100vh',
-        backgroundColor: '#0F172A',
+        backgroundColor: '#163849',
         color: '#F8FAFC',
         display: 'flex',
         flexDirection: 'column',
@@ -61,7 +61,7 @@ export const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, onOp
               width: '34px',
               height: '34px',
               borderRadius: '10px',
-              background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+              background: 'linear-gradient(135deg, #46A08E 0%, #377d71 100%)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center'
@@ -69,7 +69,7 @@ export const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, onOp
               <BookOpen size={18} />
             </div>
             <span style={{ fontSize: '17px', fontWeight: 800 }}>
-              المحفظ <span style={{ color: '#10B981', fontSize: '12px', fontWeight: 600 }}>Ma7fath</span>
+              المحفظ <span style={{ color: '#46A08E', fontSize: '12px', fontWeight: 600 }}>Ma7fath</span>
             </span>
           </div>
         )}
@@ -122,8 +122,8 @@ export const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, onOp
                     justifyContent: collapsed ? 'center' : 'flex-start',
                     borderRadius: '10px',
                     border: 'none',
-                    background: isActive ? 'rgba(16, 185, 129, 0.18)' : 'transparent',
-                    color: isActive ? '#34D399' : '#CBD5E1',
+                    background: isActive ? 'rgba(70, 160, 142, 0.18)' : 'transparent',
+                    color: isActive ? '#6CC2AE' : '#CBD5E1',
                     fontWeight: isActive ? 700 : 500,
                     fontSize: '13.5px',
                     cursor: 'pointer',
@@ -157,7 +157,7 @@ export const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, onOp
           padding: collapsed ? '12px 8px' : '14px 16px',
           border: 'none',
           borderTop: '1px solid rgba(255, 255, 255, 0.08)',
-          background: '#0B1120',
+          background: '#0E1A22',
           color: 'inherit',
           cursor: 'pointer',
           textAlign: 'start',
@@ -168,7 +168,7 @@ export const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, onOp
           data-testid="sidebar-profile-photo"
           src={user?.photoURL || defaultAvatar(user?.name)}
           alt=""
-          style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #10B981', flexShrink: 0 }}
+          style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover', border: '2px solid #46A08E', flexShrink: 0 }}
         />
         {!collapsed && (
           <span style={{ minWidth: 0 }}>

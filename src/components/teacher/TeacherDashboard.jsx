@@ -36,7 +36,7 @@ export const TeacherDashboard = ({ onOpenStudentProfile, onViewAllStudents, onVi
   const { stats, groups = [], studentsWhoNeedAttention = [], recentActivities = [] } = data;
   const groupSummary = groups.length ? groups.map(group => `${group.name}: ${group.studentsCount ?? group.membersCount ?? 0}`).join(tx('، ', ", ")) : tx('لا توجد حلقات معيّنة', "No circles assigned");
   return <div data-testid="teacher-dashboard" style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
-    <section style={{ padding: 24, borderRadius: 22, background: 'linear-gradient(135deg,#064E3B,#047857)', color: 'white' }}>
+    <section style={{ padding: 24, borderRadius: 22, background: 'linear-gradient(135deg,#1D4A42,#2c6a5f)', color: 'white' }}>
       <h1 style={{ margin: 0 }}>{lang === 'ar' ? `مرحبًا ${user?.name || tx('بالمعلم', "to the teacher")}` : `Welcome, ${user?.name || 'teacher'}`}</h1>
       <p>{tx("البيانات التالية تخص العضويات النشطة في حلقاتك فقط.", "The data below covers active memberships in your circles only.")}</p>
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>

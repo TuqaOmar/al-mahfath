@@ -236,9 +236,9 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
         <div style={{
           padding: '12px 18px',
           borderRadius: '14px',
-          background: actionFeedback.type === 'success' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(239, 68, 68, 0.15)',
-          border: `1px solid ${actionFeedback.type === 'success' ? '#10B981' : '#EF4444'}`,
-          color: actionFeedback.type === 'success' ? '#10B981' : '#EF4444',
+          background: actionFeedback.type === 'success' ? 'rgba(70, 160, 142, 0.15)' : 'rgba(239, 68, 68, 0.15)',
+          border: `1px solid ${actionFeedback.type === 'success' ? '#46A08E' : '#EF4444'}`,
+          color: actionFeedback.type === 'success' ? '#46A08E' : '#EF4444',
           fontSize: '14px',
           fontWeight: 700,
           display: 'flex',
@@ -350,12 +350,12 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
           <div style={{
             padding: '24px 28px',
             borderRadius: '24px',
-            background: 'linear-gradient(135deg, #1E293B 0%, #0F172A 100%)',
+            background: 'linear-gradient(135deg, #22495C 0%, #163849 100%)',
             color: '#FFFFFF',
             border: '1px solid rgba(255, 255, 255, 0.1)'
           }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(255, 255, 255, 0.1)', padding: '4px 12px', borderRadius: '16px', fontSize: '12px', fontWeight: 600, marginBottom: '8px' }}>
-              <ShieldCheck size={14} color="#10B981" /> {tx("مركز إدارة منصة المحفظ القرآنية", "Ma7fath platform admin center")}
+              <ShieldCheck size={14} color="#46A08E" /> {tx("مركز إدارة منصة المحفظ القرآنية", "Ma7fath platform admin center")}
             </div>
             <h1 style={{ margin: '0 0 6px 0', fontSize: '24px', fontWeight: 800 }}>
               {tx("نظرة عامة على المنصة والإحصائيات اللحظية 📊", "Platform overview and live statistics 📊")}
@@ -379,15 +379,15 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
               <div style={{ fontSize: '28px', fontWeight: 800, color: 'var(--text-primary)' }}>
                 {stats.totalRegisteredUsers.toLocaleString()}
               </div>
-              <span style={{ fontSize: '11.5px', color: '#10B981', fontWeight: 600 }}>{tx("مستخدمين مسجلين بالمنصة", "Users registered on the platform")}</span>
+              <span style={{ fontSize: '11.5px', color: '#46A08E', fontWeight: 600 }}>{tx("مستخدمين مسجلين بالمنصة", "Users registered on the platform")}</span>
             </div>
 
             <div style={{ padding: '20px', borderRadius: '20px', background: 'var(--bg-surface)', border: '1px solid var(--glass-border)', boxShadow: 'var(--shadow-soft)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
                 <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)', fontWeight: 600 }}>{tx("أعضاء الحلقات", "Circle members")}</span>
-                <Sparkles size={18} color="#10B981" />
+                <Sparkles size={18} color="#46A08E" />
               </div>
-              <div style={{ fontSize: '28px', fontWeight: 800, color: '#10B981' }}>
+              <div style={{ fontSize: '28px', fontWeight: 800, color: '#46A08E' }}>
                 {stats.safarMembers.toLocaleString()}
               </div>
               <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>{tx("منضمون لمجموعات رسمية", "Enrolled in official circles")}</span>
@@ -442,7 +442,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
               <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
                 <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("النشطون اليوم", "Active today")}</span>
-                <strong data-testid="admin-active-today" style={{ fontSize: '20px', color: '#10B981' }}>{realTime.activeToday.toLocaleString()}</strong>
+                <strong data-testid="admin-active-today" style={{ fontSize: '20px', color: '#46A08E' }}>{realTime.activeToday.toLocaleString()}</strong>
                 <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("لديهم نشاط قرآني محفوظ اليوم بتوقيت عمّان", "Have saved Quran activity today (Amman time)")}</span>
               </div>
 
@@ -466,7 +466,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
 
               <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
                 <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("معلمات نشطات", "Active teachers")}</span>
-                <strong style={{ fontSize: '20px', color: '#10B981' }}>{realTime.activeTeachers} / {stats.teachersCount}</strong>
+                <strong style={{ fontSize: '20px', color: '#46A08E' }}>{realTime.activeTeachers} / {stats.teachersCount}</strong>
                 <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("راجعن جلسة واحدة على الأقل خلال 7 أيام", "Reviewed at least one session in the last 7 days")}</span>
               </div>
 
@@ -641,7 +641,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                             padding: '2px 8px',
                             borderRadius: '8px',
                             background: isAdmin ? '#EF444415' : (isTeacher ? '#8B5CF618' : '#10B98118'),
-                            color: isAdmin ? '#EF4444' : (isTeacher ? '#8B5CF6' : '#10B981')
+                            color: isAdmin ? '#EF4444' : (isTeacher ? '#8B5CF6' : '#46A08E')
                           }}>
                             {isAdmin ? tx('مدير المنصة 👑', "Platform admin 👑") : (isTeacher ? tx('معلمة 👩‍🏫', "Teacher 👩‍🏫") : (isSafar ? tx('عضوة في حلقة 🌸', "Circle member 🌸") : tx('حافظ مستقل 📖', "Independent memorizer 📖")))}
                           </span>
@@ -665,7 +665,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                         {tx("تصريح ذاتي:", "Self-declared:")} <strong style={{ color: 'var(--text-primary)' }}>{arCount(declaredPages(u).length, 'page')}</strong>
                       </div>
                       <div>
-                        {tx("الحالة:", "Status:")} <span style={{ color: u.status === 'active' ? '#10B981' : '#F59E0B', fontWeight: 600 }}>{u.status === 'active' ? tx('نشط 🟢', "Active 🟢") : tx('غير نشط هذا الأسبوع 🟡', "Inactive this week 🟡")}</span>
+                        {tx("الحالة:", "Status:")} <span style={{ color: u.status === 'active' ? '#46A08E' : '#F59E0B', fontWeight: 600 }}>{u.status === 'active' ? tx('نشط 🟢', "Active 🟢") : tx('غير نشط هذا الأسبوع 🟡', "Inactive this week 🟡")}</span>
                       </div>
                     </div>
 
@@ -886,7 +886,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <h4 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: 'var(--text-primary)' }}>{grp.name || tx('بدون اسم', "Untitled")}</h4>
-                    <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.12)', color: 'var(--primary)' }}>
+                    <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '8px', background: 'rgba(70, 160, 142, 0.12)', color: 'var(--primary)' }}>
                       {tx("نشطة", "Active")}
                     </span>
                   </div>
@@ -925,7 +925,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
               <div style={{ padding: '16px', borderRadius: '16px', background: 'var(--bg-color)' }}>
                 <span style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block' }}>{tx("معدل إكمال الأوراد الأسبوعية", "Weekly wird completion rate")}</span>
-                <strong style={{ fontSize: '24px', color: '#10B981', display: 'block', margin: '4px 0' }}>{tx("غير متاح", "N/A")}</strong>
+                <strong style={{ fontSize: '24px', color: '#46A08E', display: 'block', margin: '4px 0' }}>{tx("غير متاح", "N/A")}</strong>
                 <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>{tx("لا يوجد سجل موحد للأوراد المكتملة حاليًا", "There is no unified record of completed wirds yet")}</span>
               </div>
               <div style={{ padding: '16px', borderRadius: '16px', background: 'var(--bg-color)' }}>
@@ -950,7 +950,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
         <div style={{
           position: 'fixed',
           inset: 0,
-          backgroundColor: 'rgba(15, 23, 42, 0.75)',
+          backgroundColor: 'rgba(14, 26, 34, 0.75)',
           backdropFilter: 'blur(8px)',
           WebkitBackdropFilter: 'blur(8px)',
           zIndex: 100,
@@ -1043,7 +1043,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
         <div style={{
           position: 'fixed',
           inset: 0,
-          backgroundColor: 'rgba(15, 23, 42, 0.75)',
+          backgroundColor: 'rgba(14, 26, 34, 0.75)',
           backdropFilter: 'blur(8px)',
           WebkitBackdropFilter: 'blur(8px)',
           zIndex: 100,

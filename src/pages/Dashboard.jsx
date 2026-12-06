@@ -401,7 +401,7 @@ const Dashboard = () => {
                 padding: '12px 18px',
                 borderRadius: '16px',
                 background: 'var(--bg-surface)',
-                border: '1px solid rgba(16, 185, 129, 0.3)',
+                border: '1px solid rgba(70, 160, 142, 0.3)',
                 boxShadow: 'var(--shadow-soft)',
                 display: 'flex',
                 alignItems: 'center',
@@ -410,7 +410,7 @@ const Dashboard = () => {
                 gap: '10px'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(16, 185, 129, 0.12)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(70, 160, 142, 0.12)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Layers size={18} />
                   </div>
                   <div>
@@ -441,7 +441,7 @@ const Dashboard = () => {
                 gap: '12px'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                  <div style={{ width: '38px', height: '38px', borderRadius: '12px', background: 'rgba(16, 185, 129, 0.12)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <div style={{ width: '38px', height: '38px', borderRadius: '12px', background: 'rgba(70, 160, 142, 0.12)', color: 'var(--primary)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <Users size={18} />
                   </div>
                   <div>
@@ -481,10 +481,10 @@ const Dashboard = () => {
             <div style={{
               borderRadius: isMobile ? '20px' : '24px',
               padding: isMobile ? '20px 16px' : '32px 36px',
-              background: 'linear-gradient(135deg, #0F172A 0%, #064E3B 55%, #022C22 100%)',
+              background: 'linear-gradient(135deg, #163849 0%, #1D4A42 55%, #0F2925 100%)',
               color: 'white',
               boxShadow: '0 8px 24px rgba(6, 78, 59, 0.25)',
-              border: '1px solid rgba(16, 185, 129, 0.3)',
+              border: '1px solid rgba(70, 160, 142, 0.3)',
               display: 'flex',
               flexDirection: 'column',
               gap: isMobile ? '14px' : '20px',
@@ -499,7 +499,7 @@ const Dashboard = () => {
                 width: '160px',
                 height: '160px',
                 borderRadius: '50%',
-                background: 'radial-gradient(circle, rgba(16, 185, 129, 0.25) 0%, transparent 70%)',
+                background: 'radial-gradient(circle, rgba(70, 160, 142, 0.25) 0%, transparent 70%)',
                 pointerEvents: 'none'
               }} />
 
@@ -507,8 +507,8 @@ const Dashboard = () => {
                 <span style={{ 
                   padding: '4px 12px', 
                   borderRadius: '20px', 
-                  background: 'rgba(16, 185, 129, 0.2)', 
-                  color: '#34D399', 
+                  background: 'rgba(70, 160, 142, 0.2)', 
+                  color: '#6CC2AE', 
                   fontSize: '12px', 
                   fontWeight: 'bold', 
                   display: 'inline-flex', 
@@ -542,7 +542,7 @@ const Dashboard = () => {
                 border: '1px solid rgba(255, 255, 255, 0.12)'
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.2)', color: '#34D399', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(70, 160, 142, 0.2)', color: '#6CC2AE', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
                     <BookOpen size={16} />
                   </div>
                   <div>
@@ -574,7 +574,7 @@ const Dashboard = () => {
                     flex: isMobile ? 1 : 'none',
                     padding: isMobile ? '13px 20px' : '14px 28px', 
                     borderRadius: '14px', 
-                    background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)', 
+                    background: 'linear-gradient(135deg, #46A08E 0%, #377d71 100%)', 
                     color: 'white', 
                     border: 'none', 
                     fontWeight: 'bold', 
@@ -584,7 +584,7 @@ const Dashboard = () => {
                     alignItems: 'center', 
                     justifyContent: 'center',
                     gap: '8px',
-                    boxShadow: '0 4px 14px rgba(16, 185, 129, 0.4)',
+                    boxShadow: '0 4px 14px rgba(70, 160, 142, 0.4)',
                     transition: 'all 0.15s ease',
                     touchAction: 'manipulation'
                   }}
@@ -698,7 +698,7 @@ const Dashboard = () => {
                 <div style={{
                   width: `${(Object.values(fortressesToday).filter(Boolean).length / 5) * 100}%`,
                   height: '100%',
-                  background: 'linear-gradient(90deg, #10B981, #059669)',
+                  background: 'linear-gradient(90deg, #46A08E, #377d71)',
                   borderRadius: '4px',
                   transition: 'width 0.3s ease'
                 }} />
@@ -1136,11 +1136,11 @@ const Dashboard = () => {
                 left: '50%',
                 transform: 'translateX(-50%)',
                 zIndex: 9999,
-                background: 'rgba(15, 23, 42, 0.94)',
-                color: syncFailed ? '#FCA5A5' : '#34D399',
+                background: 'rgba(14, 26, 34, 0.94)',
+                color: syncFailed ? '#FCA5A5' : '#6CC2AE',
                 padding: '10px 20px',
                 borderRadius: '24px',
-                border: '1px solid rgba(16, 185, 129, 0.35)',
+                border: '1px solid rgba(70, 160, 142, 0.35)',
                 boxShadow: '0 8px 30px rgba(0, 0, 0, 0.35)',
                 fontSize: '13px',
                 fontWeight: 700,

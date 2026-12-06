@@ -106,13 +106,13 @@ export const LearningStyleProfiler = () => {
           top: '-16px',
           left: '50%',
           transform: 'translateX(-50%)',
-          background: '#10B981',
+          background: '#46A08E',
           color: 'white',
           padding: '8px 18px',
           borderRadius: '12px',
           fontSize: '13px',
           fontWeight: 'bold',
-          boxShadow: '0 8px 20px rgba(16, 185, 129, 0.4)',
+          boxShadow: '0 8px 20px rgba(70, 160, 142, 0.4)',
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
@@ -166,7 +166,7 @@ export const LearningStyleProfiler = () => {
       <div style={{
         padding: '20px 24px',
         borderRadius: '16px',
-        background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.12) 0%, rgba(5, 150, 105, 0.05) 100%)',
+        background: 'linear-gradient(135deg, rgba(70, 160, 142, 0.12) 0%, rgba(55, 125, 113, 0.05) 100%)',
         border: '1.5px solid var(--primary)',
         marginBottom: '24px',
         display: 'flex',
@@ -197,7 +197,7 @@ export const LearningStyleProfiler = () => {
             <strong style={{ color: 'var(--primary)' }}>{percentageLabel(percentages.auditory)}</strong>
           </div>
           <div style={{ width: '100%', height: '6px', background: 'var(--glass-border)', borderRadius: '3px', overflow: 'hidden' }}>
-            <div style={{ width: `${percentages.auditory ?? 0}%`, height: '100%', background: '#10B981' }} />
+            <div style={{ width: `${percentages.auditory ?? 0}%`, height: '100%', background: '#46A08E' }} />
           </div>
         </div>
 
@@ -239,7 +239,7 @@ export const LearningStyleProfiler = () => {
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
         <div style={{ padding: '14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
-          <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#10B981', display: 'block', marginBottom: '4px' }}>{tx("🎧 للنمط الصوتي (السمعي):", "🎧 For the auditory style:")}</span>
+          <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#46A08E', display: 'block', marginBottom: '4px' }}>{tx("🎧 للنمط الصوتي (السمعي):", "🎧 For the auditory style:")}</span>
           <span style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
             {tx("تفعيل مشغل القارئ التلقائي، جلسات التسميع الصوتي المباشر، وتكرار الحدر.", "Auto-play reciter, live voice recitation sessions and repeated fast reading.")}
           </span>

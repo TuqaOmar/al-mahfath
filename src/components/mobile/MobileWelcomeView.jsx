@@ -31,7 +31,7 @@ export const MobileWelcomeView = ({ onOpenAuth }) => {
           width: '300px',
           height: '300px',
           borderRadius: '50%',
-          background: 'radial-gradient(circle, rgba(16, 185, 129, 0.2) 0%, transparent 70%)',
+          background: 'radial-gradient(circle, rgba(70, 160, 142, 0.2) 0%, transparent 70%)',
           filter: 'blur(40px)',
           pointerEvents: 'none'
         }}
@@ -44,11 +44,11 @@ export const MobileWelcomeView = ({ onOpenAuth }) => {
             width: '84px',
             height: '84px',
             borderRadius: '26px',
-            background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+            background: 'linear-gradient(135deg, #46A08E 0%, #377d71 100%)',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            boxShadow: '0 12px 30px rgba(16, 185, 129, 0.35)',
+            boxShadow: '0 12px 30px rgba(70, 160, 142, 0.35)',
             border: '2px solid rgba(255, 255, 255, 0.2)'
           }}
         >
@@ -117,7 +117,7 @@ export const MobileWelcomeView = ({ onOpenAuth }) => {
               height: '40px',
               borderRadius: '12px',
               background: 'var(--primary-light)',
-              color: 'var(--primary, #10B981)',
+              color: 'var(--primary, #46A08E)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',

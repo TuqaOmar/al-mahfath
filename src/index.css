@@ -1,51 +1,53 @@
 :root {
-  /* Modern Refined Islamic Theme (Light Mode) */
-  --bg-color: #f8fafc;
+  /* Safar brand identity (light): teal-green leads, plum and navy are quiet accents.
+     Logo colours: teal #377D71, plum #7A4069, navy #163849. Warm paper background, navy ink text. */
+  --bg-color: #f6f7f5;
   --bg-surface: #ffffff;
-  --bg-surface-elevated: #f1f5f9;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #94a3b8;
+  --bg-surface-elevated: #eef2f0;
+  --text-primary: #13283a;
+  --text-secondary: #4a5d68;
+  --text-muted: #687b85;
   
-  --primary: #059669; /* Emerald 600 */
-  --primary-hover: #047857; /* Emerald 700 */
-  --primary-light: #ecfdf5; /* Emerald 50 */
-  --primary-border: #a7f3d0;
-  --primary-glow: rgba(5, 150, 105, 0.25);
-  --primary-gradient: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  /* Solid green behind white text: 5.5:1 contrast (WCAG AA needs 4.5). (QA 2026-11-29 F3) */
-  --primary-strong: #047857;
-  --primary-strong-hover: #065f46;
+  --primary: #377d71; /* Brand teal: 4.85:1 on white */
+  --primary-hover: #2c6a5f;
+  --primary-light: #eef6f4;
+  --primary-border: #b9dad3;
+  --primary-glow: rgba(55, 125, 113, 0.22);
+  --primary-gradient: linear-gradient(135deg, #46a08e 0%, #377d71 100%);
+  /* Solid teal behind white text: 6.3:1 (WCAG AA needs 4.5). (QA 2026-11-29 F3) */
+  --primary-strong: #2c6a5f;
+  --primary-strong-hover: #22544b;
   /* Keyboard focus ring, 3:1+ against the page background. (QA 2026-11-29 F4) */
-  --focus-ring: #047857;
+  --focus-ring: #2c6a5f;
   /* Link-blue text on the page background. (QA 2026-11-29 F8) */
   --link-blue: #1d4ed8;
   
-  --secondary: #d97706; /* Amber 600 */
+  --secondary: #d97706; /* Amber 600 (streaks, warnings) */
   --secondary-hover: #b45309;
   --secondary-light: #fffbeb;
   --secondary-border: #fde68a;
   --secondary-glow: rgba(217, 119, 6, 0.25);
   --secondary-gradient: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
 
-  --accent: #0284c7; /* Sky 600 */
-  --accent-light: #f0f9ff;
-  --accent-border: #bae6fd;
+  --accent: #7a4069; /* Brand plum: 7.6:1 on white, used sparingly */
+  --accent-light: #f6eef3;
+  --accent-border: #e2c6d8;
   
-  --brand-navy: #0f172a;
-  --brand-navy-light: #1e293b;
+  --brand-navy: #163849;
+  --brand-navy-light: #22495c;
+  --brand-plum: #7a4069;
 
-  --success: #059669;
+  --success: #377d71;
   --warning: #d97706;
   --error: #e11d48;
   
   --glass-bg: rgba(255, 255, 255, 0.88);
-  --glass-border: rgba(15, 23, 42, 0.08);
-  --card-border: rgba(15, 23, 42, 0.06);
+  --glass-border: rgba(19, 40, 58, 0.09);
+  --card-border: rgba(19, 40, 58, 0.07);
   
   --shadow-soft: 0 2px 8px -1px rgba(15, 23, 42, 0.05), 0 1px 3px -1px rgba(15, 23, 42, 0.03);
   --shadow-md: 0 4px 20px -2px rgba(15, 23, 42, 0.08);
-  --shadow-hover: 0 12px 28px -4px rgba(15, 23, 42, 0.12), 0 0 20px rgba(16, 185, 129, 0.12);
+  --shadow-hover: 0 12px 28px -4px rgba(15, 23, 42, 0.12), 0 0 20px rgba(55, 125, 113, 0.12);
   --shadow-lg: 0 20px 40px -8px rgba(15, 23, 42, 0.15);
   --shadow-xl: 0 28px 60px -15px rgba(15, 23, 42, 0.18);
 
@@ -61,46 +63,48 @@
 }
 
 .dark {
-  /* Colors - Modern Refined Islamic Theme (Dark Mode) */
-  --bg-color: #0b1120;
-  --bg-surface: #0f172a;
-  --bg-surface-elevated: #1e293b;
-  --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  /* Safar brand identity (dark): deep navy surfaces instead of black, soft off-white text,
+     desaturated mint for the brand teal. Easier on the eyes for long sessions. */
+  --bg-color: #0e1a22;
+  --bg-surface: #13232d;
+  --bg-surface-elevated: #1b2f3b;
+  --text-primary: #e6edef;
+  --text-secondary: #9db0b8;
+  --text-muted: #7d929b;
   
-  --primary: #10b981;
-  --primary-hover: #34d399;
-  --primary-light: rgba(16, 185, 129, 0.15);
-  --primary-border: rgba(16, 185, 129, 0.3);
-  --primary-glow: rgba(16, 185, 129, 0.35);
-  --primary-gradient: linear-gradient(135deg, #34d399 0%, #059669 100%);
-  --primary-strong: #047857;
-  --primary-strong-hover: #065f46;
-  --focus-ring: #34d399;
-  --link-blue: #60a5fa;
+  --primary: #5db9a4; /* 6.85:1 on the surface */
+  --primary-hover: #7ccab8;
+  --primary-light: rgba(93, 185, 164, 0.14);
+  --primary-border: rgba(93, 185, 164, 0.3);
+  --primary-glow: rgba(93, 185, 164, 0.28);
+  --primary-gradient: linear-gradient(135deg, #5db9a4 0%, #377d71 100%);
+  --primary-strong: #2c6a5f;
+  --primary-strong-hover: #22544b;
+  --focus-ring: #7ccab8;
+  --link-blue: #7cb8e8;
   
-  --secondary: #f59e0b;
-  --secondary-hover: #fbbf24;
-  --secondary-light: rgba(245, 158, 11, 0.15);
-  --secondary-border: rgba(245, 158, 11, 0.3);
-  --secondary-glow: rgba(245, 158, 11, 0.3);
-  --secondary-gradient: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  --secondary: #f0a43a;
+  --secondary-hover: #f5b95e;
+  --secondary-light: rgba(240, 164, 58, 0.14);
+  --secondary-border: rgba(240, 164, 58, 0.3);
+  --secondary-glow: rgba(240, 164, 58, 0.25);
+  --secondary-gradient: linear-gradient(135deg, #f5b95e 0%, #d97706 100%);
 
-  --accent: #38bdf8;
-  --accent-light: rgba(56, 189, 248, 0.15);
-  --accent-border: rgba(56, 189, 248, 0.3);
+  --accent: #d29bc3; /* Light plum: 7:1 on the surface */
+  --accent-light: rgba(210, 155, 195, 0.14);
+  --accent-border: rgba(210, 155, 195, 0.3);
   
-  --brand-navy: #0f172a;
-  --brand-navy-light: #1e293b;
+  --brand-navy: #163849;
+  --brand-navy-light: #22495c;
+  --brand-plum: #d29bc3;
   
-  --glass-bg: rgba(15, 23, 42, 0.88);
+  --glass-bg: rgba(19, 35, 45, 0.9);
   --glass-border: rgba(255, 255, 255, 0.08);
   --card-border: rgba(255, 255, 255, 0.06);
   
   --shadow-soft: 0 4px 12px -2px rgba(0, 0, 0, 0.35);
   --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.5);
-  --shadow-hover: 0 16px 36px -6px rgba(0, 0, 0, 0.65), 0 0 25px rgba(16, 185, 129, 0.25);
+  --shadow-hover: 0 16px 36px -6px rgba(0, 0, 0, 0.65), 0 0 25px rgba(93, 185, 164, 0.2);
   --shadow-lg: 0 24px 50px -10px rgba(0, 0, 0, 0.75);
   --shadow-xl: 0 32px 70px -15px rgba(0, 0, 0, 0.88);
 }
@@ -172,7 +176,7 @@ body {
 .lp-btn--primary { background: var(--primary-strong); color: #fff; border: none; }
 .lp-btn--primary:hover { background: var(--primary-strong-hover); }
 .lp-btn--ghost { background: transparent; color: var(--text-primary); border: 1px solid var(--glass-border); }
-.lp-btn--light { background: #fff; color: #064e3b; border: none; }
+.lp-btn--light { background: #fff; color: #1d4a42; border: none; }
 
 .lp-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-top: 40px; }
 .lp-card { display: flex; flex-direction: column; gap: 12px; padding: 28px; border-radius: var(--radius-lg); background: var(--bg-surface); border: 1px solid var(--glass-border); }
@@ -198,7 +202,7 @@ body {
 .lp-faq details[open] summary svg { transform: rotate(180deg); }
 .lp-faq details p { margin: 0; padding: 0 20px 18px; font-size: 15px; line-height: 1.8; color: var(--text-secondary); }
 
-.lp-cta { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 48px 24px; border-radius: var(--radius-xl); background: #064e3b; text-align: center; }
+.lp-cta { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 48px 24px; border-radius: var(--radius-xl); background: #1d4a42; text-align: center; }
 .lp-footer-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 24px; padding-bottom: 24px; }
 
 @media (max-width: 900px) {
@@ -273,14 +277,14 @@ a {
 
 /* Gradients & Badges */
 .text-gradient {
-  background: linear-gradient(135deg, var(--primary) 0%, #059669 45%, var(--secondary) 100%);
+  background: linear-gradient(135deg, #2c6a5f 0%, #377d71 55%, #7a4069 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
 }
 
 .dark .text-gradient {
-  background: linear-gradient(135deg, #34d399 0%, #10b981 45%, #f59e0b 100%);
+  background: linear-gradient(135deg, #7ccab8 0%, #5db9a4 55%, #d29bc3 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   display: inline-block;
@@ -525,7 +529,7 @@ a {
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(16, 185, 129, 0.6);
+  background: rgba(70, 160, 142, 0.6);
 }
 
 /* Button Classes */

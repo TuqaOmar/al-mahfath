@@ -650,7 +650,7 @@ export const SimilaritiesView = ({ onSelectPageForRecitation }) => {
                       style={{
                         padding: '8px',
                         borderRadius: '10px',
-                        background: isCopied ? '#10B981' : 'var(--bg-color)',
+                        background: isCopied ? '#46A08E' : 'var(--bg-color)',
                         color: isCopied ? '#FFFFFF' : 'var(--text-secondary)',
                         border: '1px solid var(--glass-border)',
                         cursor: 'pointer',

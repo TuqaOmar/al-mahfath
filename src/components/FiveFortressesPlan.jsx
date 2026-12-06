@@ -297,7 +297,7 @@ export const FiveFortressesPlan = ({ setActiveTab, onSelectPageForRecitation }) 
         tx('الخطوة 4: كرّر الآية الثانية 20 مرة، ثم اربط الأولى بالثانية وكرّرهما معاً 20 مرة.', "Step 4: Repeat the second ayah 20 times, then link the first and second and repeat them together 20 times."),
         tx('الخطوة 5: بعد إتمام الصفحة كاملة، اسردها غيباً من 20 إلى 40 مرة متتالية.', "Step 5: After finishing the whole page, recite it by heart 20 to 40 times in a row.")
       ],
-      color: '#10B981',
+      color: '#46A08E',
       badge: tx('الحفظ الراسخ', "Firm memorization"),
       interactiveAction: true
     },
@@ -356,20 +356,20 @@ export const FiveFortressesPlan = ({ setActiveTab, onSelectPageForRecitation }) 
       <div style={{
         padding: '28px',
         borderRadius: '24px',
-        background: 'linear-gradient(135deg, #0F172A 0%, #064E3B 100%)',
+        background: 'linear-gradient(135deg, #163849 0%, #1D4A42 100%)',
         color: 'white',
-        border: '1px solid rgba(16, 185, 129, 0.3)',
+        border: '1px solid rgba(70, 160, 142, 0.3)',
         boxShadow: '0 10px 30px rgba(0,0,0,0.15)'
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '16px', marginBottom: '16px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <div style={{ width: '48px', height: '48px', borderRadius: '16px', background: 'rgba(16, 185, 129, 0.2)', color: '#34D399', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <div style={{ width: '48px', height: '48px', borderRadius: '16px', background: 'rgba(70, 160, 142, 0.2)', color: '#6CC2AE', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
               <Shield size={28} />
             </div>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <h1 style={{ margin: 0, fontSize: '24px', fontWeight: 'bold' }}>{tx("🏰 نظام ومنهجية الحصون الخمسة", "🏰 The Five Fortresses system and method")}</h1>
-                <span style={{ fontSize: '12px', padding: '3px 10px', borderRadius: '12px', background: 'rgba(52, 211, 153, 0.2)', color: '#34D399', fontWeight: 'bold' }}>
+                <span style={{ fontSize: '12px', padding: '3px 10px', borderRadius: '12px', background: 'rgba(108, 194, 174, 0.2)', color: '#6CC2AE', fontWeight: 'bold' }}>
                   {tx("طريقة د. سعيد أبو العلا حمزة", "Method of Dr. Saeed Abul-Ela Hamza")}
                 </span>
               </div>
@@ -381,7 +381,7 @@ export const FiveFortressesPlan = ({ setActiveTab, onSelectPageForRecitation }) 
 
           <div style={{ textAlign: isRTL ? 'left' : 'right' }}>
             <span style={{ fontSize: '12px', color: '#94A3B8', display: 'block' }}>{tx("إنجاز حصون اليوم:", "Today's fortresses done:")}</span>
-            <div data-testid="fortress-header-count" style={{ fontSize: '20px', fontWeight: 'bold', color: '#34D399' }}>
+            <div data-testid="fortress-header-count" style={{ fontSize: '20px', fontWeight: 'bold', color: '#6CC2AE' }}>
               {completedCount} {tx("من 5 حصون (", "of 5 fortresses (")}{progressPercent}%)
             </div>
           </div>
@@ -389,7 +389,7 @@ export const FiveFortressesPlan = ({ setActiveTab, onSelectPageForRecitation }) 
 
         {/* Global Progress Bar */}
         <div style={{ width: '100%', height: '8px', background: 'rgba(255, 255, 255, 0.1)', borderRadius: '4px', overflow: 'hidden' }}>
-          <div style={{ width: `${progressPercent}%`, height: '100%', background: 'linear-gradient(90deg, #10B981, #34D399)', transition: 'width 0.4s ease' }} />
+          <div style={{ width: `${progressPercent}%`, height: '100%', background: 'linear-gradient(90deg, #46A08E, #6CC2AE)', transition: 'width 0.4s ease' }} />
         </div>
       </div>
 
@@ -434,7 +434,7 @@ export const FiveFortressesPlan = ({ setActiveTab, onSelectPageForRecitation }) 
                 justifyContent: 'center',
                 gap: '8px',
                 transition: 'all 0.2s ease',
-                boxShadow: isActive ? '0 4px 12px rgba(16, 185, 129, 0.2)' : 'none'
+                boxShadow: isActive ? '0 4px 12px rgba(70, 160, 142, 0.2)' : 'none'
               }}
             >
               <Icon size={16} />
@@ -500,7 +500,7 @@ export const FiveFortressesPlan = ({ setActiveTab, onSelectPageForRecitation }) 
                 style={{
                   padding: '10px 18px',
                   borderRadius: '12px',
-                  background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                  background: 'linear-gradient(135deg, #46A08E 0%, #377d71 100%)',
                   color: 'white',
                   border: 'none',
                   fontWeight: 'bold',
@@ -546,7 +546,7 @@ export const FiveFortressesPlan = ({ setActiveTab, onSelectPageForRecitation }) 
             <div style={{
               padding: '24px',
               borderRadius: '20px',
-              background: 'linear-gradient(135deg, rgba(16, 185, 129, 0.1) 0%, rgba(5, 150, 105, 0.04) 100%)',
+              background: 'linear-gradient(135deg, rgba(70, 160, 142, 0.1) 0%, rgba(55, 125, 113, 0.04) 100%)',
               border: '1.5px solid var(--primary)',
               display: 'flex',
               flexDirection: 'column',
@@ -601,7 +601,7 @@ export const FiveFortressesPlan = ({ setActiveTab, onSelectPageForRecitation }) 
                   key={fort.id}
                   style={{
                     borderRadius: '20px',
-                    background: isDone ? 'linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(5, 150, 105, 0.02) 100%)' : 'var(--bg-surface)',
+                    background: isDone ? 'linear-gradient(135deg, rgba(70, 160, 142, 0.08) 0%, rgba(55, 125, 113, 0.02) 100%)' : 'var(--bg-surface)',
                     border: `1.5px solid ${isDone ? 'var(--primary)' : 'var(--glass-border)'}`,
                     overflow: 'hidden',
                     transition: 'all 0.2s ease'
@@ -667,7 +667,7 @@ export const FiveFortressesPlan = ({ setActiveTab, onSelectPageForRecitation }) 
                             display: 'flex',
                             alignItems: 'center',
                             gap: '6px',
-                            boxShadow: '0 4px 12px rgba(16, 185, 129, 0.2)'
+                            boxShadow: '0 4px 12px rgba(70, 160, 142, 0.2)'
                           }}
                         >
                           <Play size={14} /> {tx("جلسة الحفظ والتسميع 🎤", "Memorization & recitation session 🎤")}
@@ -847,7 +847,7 @@ export const FiveFortressesPlan = ({ setActiveTab, onSelectPageForRecitation }) 
               {[
                 { title: tx('1. الإخلاص والدعاء بالثبات', "1. Sincerity and praying for steadfastness"), desc: tx('استحضر نية التقرب إلى الله وطلب رضاه في كل آية تكررها.', "Keep the intention of drawing closer to Allah in every ayah you repeat."), icon: Heart, color: '#EF4444' },
                 { title: tx('2. وحدة المصحف (الذاكرة الصورية)', "2. One mushaf (photographic memory)"), desc: tx('استخدم طبعة واحدة من المصحف طوال رحلتك لترتسم الصفحات في خيالك.', "Use one printing of the mushaf throughout your journey so its pages are printed in your mind."), icon: BookOpen, color: '#3B82F6' },
-                { title: tx('3. قانون التكرار (20x للآية)', "3. The law of repetition (20x per ayah)"), desc: tx('لا تنتقل لأي آية جديدة حتى تكرر الآية 20 مرة والمقطع 20 مرة.', "Do not move to a new ayah until you have repeated the ayah 20 times and the segment 20 times."), icon: Repeat, color: '#10B981' },
+                { title: tx('3. قانون التكرار (20x للآية)', "3. The law of repetition (20x per ayah)"), desc: tx('لا تنتقل لأي آية جديدة حتى تكرر الآية 20 مرة والمقطع 20 مرة.', "Do not move to a new ayah until you have repeated the ayah 20 times and the segment 20 times."), icon: Repeat, color: '#46A08E' },
                 { title: tx('4. التحضير المسبق (سرعة الحفظ)', "4. Preparation first (faster memorization)"), desc: tx('قراءة الصفحة وسماعها قبل الحفظ يزيل عثرات اللسان وصعوبة المعنى.', "Reading and listening to the page before memorizing removes slips of the tongue and difficulty with meaning."), icon: Zap, color: '#8B5CF6' },
                 { title: tx('5. الصلاة بالمحفوظ (أعلى درجات التثبيت)', "5. Praying with what you memorized (the strongest fixing)"), desc: tx('صلِّ بما حفظت اليوم في السنن والنوافل وقيام الليل ليثبت كالفاتحة.', "Pray with what you memorized today in sunnah, voluntary and night prayers so it becomes as firm as Al-Fatiha."), icon: Moon, color: '#F59E0B' },
                 { title: tx('6. الاستمرار وعدم الانقطاع', "6. Consistency without breaks"), desc: tx('قليل دائم خير من كثير منقطع. الورد اليومي التزام لا يسقط أبداً.', "A little done constantly is better than a lot done occasionally. The daily wird is a commitment that never drops."), icon: Flame, color: '#EC4899' }
@@ -967,7 +967,7 @@ export const FiveFortressesPlan = ({ setActiveTab, onSelectPageForRecitation }) 
                   width: '130px',
                   height: '130px',
                   borderRadius: '50%',
-                  background: currentReps >= targetReps ? 'linear-gradient(135deg, #10B981, #059669)' : 'linear-gradient(135deg, #059669, #0F172A)',
+                  background: currentReps >= targetReps ? 'linear-gradient(135deg, #46A08E, #377d71)' : 'linear-gradient(135deg, #377d71, #163849)',
                   color: 'white',
                   border: 'none',
                   fontSize: '42px',
@@ -990,12 +990,12 @@ export const FiveFortressesPlan = ({ setActiveTab, onSelectPageForRecitation }) 
 
               {/* Progress visual */}
               <div style={{ width: '100%', maxWidth: '280px', height: '8px', background: 'var(--glass-border)', borderRadius: '4px', overflow: 'hidden' }}>
-                <div style={{ width: `${Math.min(100, (currentReps / targetReps) * 100)}%`, height: '100%', background: currentReps >= targetReps ? '#10B981' : '#3B82F6', transition: 'width 0.2s ease' }} />
+                <div style={{ width: `${Math.min(100, (currentReps / targetReps) * 100)}%`, height: '100%', background: currentReps >= targetReps ? '#46A08E' : '#3B82F6', transition: 'width 0.2s ease' }} />
               </div>
 
               {/* Status Note */}
               {currentReps >= targetReps ? (
-                <div style={{ color: '#10B981', fontWeight: 'bold', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}>
+                <div style={{ color: '#46A08E', fontWeight: 'bold', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '6px' }}>
                   <CheckCircle2 size={18} /> {tx("اكتملت جولة العداد المحلي؛ لم تُحفظ جلسة أو مكافأة. انتقل للمقطع التالي 🌿", "Local counter round complete; no session or reward was saved. Move to the next segment 🌿")}
                 </div>
               ) : (
@@ -1162,7 +1162,7 @@ export const FiveFortressesPlan = ({ setActiveTab, onSelectPageForRecitation }) 
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
-                  boxShadow: '0 4px 12px rgba(16, 185, 129, 0.3)'
+                  boxShadow: '0 4px 12px rgba(70, 160, 142, 0.3)'
                 }}
               >
                 {isPlanSaved ? <CheckCircle2 size={18} /> : <Check size={18} />}

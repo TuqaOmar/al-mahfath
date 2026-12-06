@@ -79,7 +79,7 @@ _سياقات، Firebase، api، ترجمة، عناصر UI عامة — يست�
 - **يستخدمه:** AnalyticsView.jsx, MindMapsView.jsx, SimilaritiesView.jsx, VisualProgressTracker.jsx, Dashboard.jsx, OnboardingWizard.jsx
 
 ### `src/components/ui/Logo.jsx`
-- **يفعل:** شعار SVG (شكل كتاب/قلب بتدرج أخضر وذهبي) يُرسم بحركة framer-motion، مع نص اختياري.
+- **يفعل:** شعار SVG (شكل كتاب/قلب بتدرج أخضر تركوازي ونقاط بنفسجية من هوية سفر) يُرسم بحركة framer-motion، مع نص اختياري.
 - **لماذا:** هوية بصرية موحدة.
 - **متى:** في نافذة الدخول، المعالج، وشريط وتذييل الصفحة التعريفية.
 - **إن تعطّل:** يختفي الشعار.
@@ -370,7 +370,7 @@ _نقطة الدخول، التوجيه، الصفحات، التنقل، الن
 
 ### `src/main.jsx`
 - **يفعل:** يركّب React داخل #root بترتيب المزوّدات: SafeBoundary ← Auth ← Language ← Theme ← Notification ← App، ويستورد index.css.
-- **انتبه (index.css):** لا تكتب ألوان نص ثابتة مثل #1D4ED8 أو #64748B (تفشل في الوضع الداكن)؛ استخدم var(--link-blue) أو var(--text-secondary). متغيرات `--primary-strong` (#047857، خلفية خضراء خلف نص أبيض بتباين 5.5) و`--focus-ring` و`--link-blue`؛ قاعدة `*:focus-visible` بـ !important تتغلب على `outline: 'none'` المضمّنة في المكوّنات؛ صنف `.skip-link`. استخدم `var(--primary-strong)` لا `var(--primary)` لأي خلفية عليها نص أبيض.
+- **انتبه (index.css):** لا تكتب ألوان نص ثابتة مثل #1D4ED8 أو #64748B (تفشل في الوضع الداكن)؛ استخدم var(--link-blue) أو var(--text-secondary). ألوان هوية سفر (2026-12-06): الأخضر المائل للتركواز #377d71 هو الأساسي، والبنفسجي #7a4069 (`--accent`/`--brand-plum`) لمسات قليلة فقط، والكحلي #163849 للأسطح الداكنة والتدرجات؛ الوضع الداكن أسطح كحلية (#0e1a22/#13232d) ونص أبيض مطفي #e6edef. لا ترجع للزمردي #10b981/#059669 ولا تجعل البنفسجي أساسيًا (رفضته المستخدمة). متغيرات `--primary-strong` (#2c6a5f، خلفية خلف نص أبيض بتباين 6.3) و`--focus-ring` و`--link-blue`؛ قاعدة `*:focus-visible` بـ !important تتغلب على `outline: 'none'` المضمّنة في المكوّنات؛ صنف `.skip-link`. استخدم `var(--primary-strong)` لا `var(--primary)` لأي خلفية عليها نص أبيض.
 - **لماذا:** ترتيب المزودات مهم: NotificationContext يحتاج useAuth، وAuth يحجب العرض حتى يُحمَّل المستخدم.
 - **متى:** مرة واحدة عند فتح الصفحة.
 - **إن تعطّل:** التطبيق كله لا يعمل.

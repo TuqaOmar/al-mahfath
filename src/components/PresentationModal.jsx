@@ -60,7 +60,7 @@ export const PresentationModal = ({ isOpen, onClose }) => {
         ? 'المنظومة الرقمية الرائدة لإتقان وتثبيت القرآن الكريم بمنهجية الحصون الخمسة والذكاء الاصطناعي'
         : 'The Premier Digital Ecosystem for Quran Memorization & Retention via the Five Fortresses and AI',
       icon: Sparkles,
-      color: '#10B981',
+      color: '#46A08E',
       highlights: [
         { label: isRTL ? 'المنهجية العلمية' : 'Scientific Methodology', value: isRTL ? 'الحصون الخمسة للشيخ د. سعيد أبو العلا حمزة' : 'Five Fortresses Methodology' },
         { label: isRTL ? 'التقنية المعتمدة' : 'Core Technology', value: isRTL ? 'الذكاء الاصطناعي الصوتي والمصحف التفاعلي' : 'Voice AI & Interactive Mus-haf' },
@@ -227,7 +227,7 @@ export const PresentationModal = ({ isOpen, onClose }) => {
         ? 'رسالتنا نشر نور القرآن في كل بيت وتحقيق الإتقان لكل راغب'
         : 'Empowering every Muslim to memorize, understand, and retain the Quran with certainty',
       icon: Flame,
-      color: '#10B981',
+      color: '#46A08E',
       highlights: [
         { label: isRTL ? 'الرؤية الاستراتيجية' : 'Core Vision', value: isRTL ? 'تخريج مليون حافظ متقن' : 'Empower 1M steadfast Hufadh' },
         { label: isRTL ? 'الشراكات المستهدفة' : 'Partnerships', value: isRTL ? 'حلقات ودور التحفيظ والمدارس' : 'Quranic academies & institutes' },
@@ -382,8 +382,8 @@ ${s.speakerNotes}
                 style={{
                   padding: '6px 12px',
                   borderRadius: '10px',
-                  background: copied ? 'rgba(16, 185, 129, 0.15)' : 'transparent',
-                  color: copied ? '#10B981' : 'var(--text-secondary)',
+                  background: copied ? 'rgba(70, 160, 142, 0.15)' : 'transparent',
+                  color: copied ? '#46A08E' : 'var(--text-secondary)',
                   border: '1px solid var(--glass-border)',
                   cursor: 'pointer',
                   fontSize: '12px',

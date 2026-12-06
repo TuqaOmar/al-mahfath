@@ -231,9 +231,9 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
             <div role="status" data-testid="profile-success" style={{
               padding: '12px 16px',
               borderRadius: '12px',
-              background: 'rgba(16, 185, 129, 0.12)',
-              border: '1px solid rgba(16, 185, 129, 0.3)',
-              color: '#10B981',
+              background: 'rgba(70, 160, 142, 0.12)',
+              border: '1px solid rgba(70, 160, 142, 0.3)',
+              color: '#46A08E',
               fontSize: '14px',
               fontWeight: 'bold',
               display: 'flex',
@@ -284,7 +284,7 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
                   height: '80px',
                   borderRadius: '50%',
                   border: '3px solid var(--primary)',
-                  boxShadow: '0 4px 14px rgba(16, 185, 129, 0.25)',
+                  boxShadow: '0 4px 14px rgba(70, 160, 142, 0.25)',
                   backgroundColor: 'var(--bg-surface)',
                   objectFit: 'cover'
                 }}
@@ -463,7 +463,7 @@ export const UserProfileModal = ({ isOpen, onClose }) => {
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '8px',
-                  boxShadow: '0 4px 14px rgba(16, 185, 129, 0.3)'
+                  boxShadow: '0 4px 14px rgba(70, 160, 142, 0.3)'
                 }}
               >
                 <Save size={18} />

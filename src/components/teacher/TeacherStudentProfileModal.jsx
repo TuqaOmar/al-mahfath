@@ -145,7 +145,7 @@ export const TeacherStudentProfileModal = ({ studentId, isOpen, onClose }) => {
     <div style={{
       position: 'fixed',
       inset: 0,
-      backgroundColor: 'rgba(15, 23, 42, 0.75)',
+      backgroundColor: 'rgba(14, 26, 34, 0.75)',
       backdropFilter: 'blur(8px)',
       WebkitBackdropFilter: 'blur(8px)',
       zIndex: 100,
@@ -349,7 +349,7 @@ export const TeacherStudentProfileModal = ({ studentId, isOpen, onClose }) => {
                     </div>
                     {/* Visual Progress Bar */}
                     <div style={{ width: '100%', height: '10px', borderRadius: '6px', background: 'var(--primary-light)', overflow: 'hidden' }}>
-                      <div style={{ width: `${Math.min(100, Math.max(0, Number(student.goalPercent) || 0))}%`, height: '100%', borderRadius: '6px', background: 'linear-gradient(90deg, #10B981 0%, #059669 100%)' }} />
+                      <div style={{ width: `${Math.min(100, Math.max(0, Number(student.goalPercent) || 0))}%`, height: '100%', borderRadius: '6px', background: 'linear-gradient(90deg, #46A08E 0%, #377d71 100%)' }} />
                     </div>
                     <div style={{ marginTop: '10px', fontSize: '12.5px', color: 'var(--text-secondary)' }}>
                       {tx("الهدف الحالي:", "Current goal:")} <strong style={{ color: 'var(--text-primary)' }}>{student.currentTarget || tx('غير محدد', "Not set")}</strong>

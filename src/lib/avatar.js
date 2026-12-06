@@ -2,7 +2,7 @@
 // Replaces api.dicebear.com, which gave everyone the same face and broke offline
 // or where the site is blocked. Returns an SVG data URL, so it works in <img src>. (QA MFT-008)
 
-const COLORS = ['#047857', '#0e7490', '#1d4ed8', '#7c3aed', '#b45309', '#be123c', '#0f766e', '#4338ca'];
+const COLORS = ['#2c6a5f', '#0e7490', '#1d4ed8', '#7c3aed', '#b45309', '#be123c', '#0f766e', '#4338ca'];
 
 export function defaultAvatar(name = '') {
   const clean = String(name || '').trim();

@@ -83,7 +83,7 @@ export class SafeBoundary extends React.Component {
                   padding: '12px 22px',
                   borderRadius: '12px',
                   border: 'none',
-                  background: 'var(--primary, #10B981)',
+                  background: 'var(--primary, #46A08E)',
                   color: '#ffffff',
                   fontWeight: 700,
                   fontSize: '14px',

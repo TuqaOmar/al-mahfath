@@ -93,10 +93,10 @@ export const AppUpdatePrompt = () => {
           style={{
             width: '100%',
             maxWidth: '420px',
-            background: 'linear-gradient(135deg, #0F172A 0%, #064E3B 100%)',
-            border: '2px solid #10B981',
+            background: 'linear-gradient(135deg, #163849 0%, #1D4A42 100%)',
+            border: '2px solid #46A08E',
             borderRadius: '24px',
-            boxShadow: '0 20px 45px rgba(0, 0, 0, 0.45), 0 0 30px rgba(16, 185, 129, 0.3)',
+            boxShadow: '0 20px 45px rgba(0, 0, 0, 0.45), 0 0 30px rgba(70, 160, 142, 0.3)',
             padding: '24px',
             color: 'white',
             position: 'relative',
@@ -130,9 +130,9 @@ export const AppUpdatePrompt = () => {
             height: '60px',
             margin: '4px auto 14px',
             borderRadius: '18px',
-            background: 'rgba(16, 185, 129, 0.25)',
-            border: '1px solid rgba(52, 211, 153, 0.4)',
-            color: '#34D399',
+            background: 'rgba(70, 160, 142, 0.25)',
+            border: '1px solid rgba(108, 194, 174, 0.4)',
+            color: '#6CC2AE',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center'
@@ -156,13 +156,13 @@ export const AppUpdatePrompt = () => {
                 flex: '1 1 160px',
                 padding: '12px 18px',
                 borderRadius: '14px',
-                background: 'linear-gradient(135deg, #10B981 0%, #059669 100%)',
+                background: 'linear-gradient(135deg, #46A08E 0%, #377d71 100%)',
                 color: 'white',
                 border: 'none',
                 fontWeight: 'bold',
                 fontSize: '14px',
                 cursor: 'pointer',
-                boxShadow: '0 4px 15px rgba(16, 185, 129, 0.4)'
+                boxShadow: '0 4px 15px rgba(70, 160, 142, 0.4)'
               }}
             >
               {isRTL ? 'تحديث الآن' : 'Update now'}
