@@ -13,7 +13,7 @@ import {
   ChevronLeft
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage, tx } from '../../context/LanguageContext';
 import { useTeacherRefresh } from '../../hooks/useTeacherRefresh';
 import { fetchWithAuth } from '../../lib/api';
 
@@ -40,7 +40,7 @@ export const TeacherGroupsView = ({ onViewStudentsInGroup }) => {
       } else { throw new Error('Group request failed');
       }
     } catch (e) {
-      if (version === requestVersion.current) { setGroups([]); setError('تعذر تحميل الحلقات أو انتهت صلاحية الوصول.'); }
+      if (version === requestVersion.current) { setGroups([]); setError(tx('تعذر تحميل الحلقات أو انتهت صلاحية الوصول.', "Could not load circles, or access has expired.")); }
     } finally {
       if (version === requestVersion.current) setLoading(false);
     }
@@ -68,16 +68,16 @@ export const TeacherGroupsView = ({ onViewStudentsInGroup }) => {
         </div>
       </div>
 
-      <button data-testid="teacher-groups-refresh" onClick={fetchGroups}>تحديث الحلقات</button>
+      <button data-testid="teacher-groups-refresh" onClick={fetchGroups}>{tx("تحديث الحلقات", "Refresh circles")}</button>
       {error && <p role="alert">{error}</p>}
       {loading ? (
         <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-secondary)' }}>
-          جاري تحميل الحلقات...
+          {tx("جاري تحميل الحلقات...", "Loading circles...")}
         </div>
       ) : groups.length === 0 ? (
         <div style={{ padding: '40px', textAlign: 'center', background: 'var(--bg-surface)', borderRadius: '18px', border: '1px solid var(--glass-border)' }}>
           <Layers size={40} color="var(--text-secondary)" style={{ margin: '0 auto 12px auto' }} />
-          <h4 style={{ margin: '0 0 6px 0', color: 'var(--text-primary)' }}>لا توجد حلقات مسجلة حالياً</h4>
+          <h4 style={{ margin: '0 0 6px 0', color: 'var(--text-primary)' }}>{tx("لا توجد حلقات مسجلة حالياً", "No circles registered yet")}</h4>
         </div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '16px' }}>
@@ -114,13 +114,13 @@ export const TeacherGroupsView = ({ onViewStudentsInGroup }) => {
                       {group.name}
                     </h3>
                     <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
-                      المعلمة: {group.teacherName}
+                      {tx("المعلمة:", "Teacher:")} {group.teacherName}
                     </span>
                   </div>
                 </div>
 
                 <span style={{ fontSize: '11px', fontWeight: 700, padding: '4px 10px', borderRadius: '10px', background: 'rgba(16, 185, 129, 0.12)', color: 'var(--primary)' }}>
-                  نشطة
+                  {tx("نشطة", "Active")}
                 </span>
               </div>
 
@@ -141,7 +141,7 @@ export const TeacherGroupsView = ({ onViewStudentsInGroup }) => {
                 justifyContent: 'space-between'
               }}>
                 <div>
-                  <span style={{ fontSize: '11px', color: 'var(--text-secondary)', display: 'block' }}>رمز دعوة الطالبات:</span>
+                  <span style={{ fontSize: '11px', color: 'var(--text-secondary)', display: 'block' }}>{tx("رمز دعوة الطالبات:", "Student invite code:")}</span>
                   <strong style={{ fontSize: '16px', color: 'var(--primary)', letterSpacing: '1px' }}>{group.code}</strong>
                 </div>
 
@@ -163,23 +163,23 @@ export const TeacherGroupsView = ({ onViewStudentsInGroup }) => {
                   }}
                 >
                   {copiedCode === group.code ? <Check size={14} /> : <Copy size={14} />}
-                  <span>{copiedCode === group.code ? 'تم النسخ!' : 'نسخ الرمز'}</span>
+                  <span>{copiedCode === group.code ? tx('تم النسخ!', "Copied!") : tx('نسخ الرمز', "Copy code")}</span>
                 </button>
               </div>
 
               {/* Group Stats */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', padding: '12px', borderRadius: '12px', background: 'var(--bg-color)' }}>
                 <div style={{ textAlign: 'center' }}>
-                  <span style={{ fontSize: '11px', color: 'var(--text-secondary)', display: 'block' }}>الطالبات</span>
+                  <span style={{ fontSize: '11px', color: 'var(--text-secondary)', display: 'block' }}>{tx("الطالبات", "Students")}</span>
                   <strong data-testid={`teacher-group-count-${group.id}`} style={{ fontSize: '14px', color: 'var(--text-primary)' }}>{group.studentsCount ?? 0}</strong>
                 </div>
                 <div style={{ textAlign: 'center' }}>
-                  <span style={{ fontSize: '11px', color: 'var(--text-secondary)', display: 'block' }}>المقرر</span>
-                  <strong style={{ fontSize: '13px', color: 'var(--text-primary)' }}>{group.targetJuz || 'غير محدد'}</strong>
+                  <span style={{ fontSize: '11px', color: 'var(--text-secondary)', display: 'block' }}>{tx("المقرر", "Scope")}</span>
+                  <strong style={{ fontSize: '13px', color: 'var(--text-primary)' }}>{group.targetJuz || tx('غير محدد', "Not set")}</strong>
                 </div>
                 <div style={{ textAlign: 'center' }}>
-                  <span style={{ fontSize: '11px', color: 'var(--text-secondary)', display: 'block' }}>الموعد</span>
-                  <strong style={{ fontSize: '12px', color: 'var(--text-primary)' }}>{group.schedule?.days || 'غير محدد'}</strong>
+                  <span style={{ fontSize: '11px', color: 'var(--text-secondary)', display: 'block' }}>{tx("الموعد", "Schedule")}</span>
+                  <strong style={{ fontSize: '12px', color: 'var(--text-primary)' }}>{group.schedule?.days || tx('غير محدد', "Not set")}</strong>
                 </div>
               </div>
 
@@ -202,7 +202,7 @@ export const TeacherGroupsView = ({ onViewStudentsInGroup }) => {
                 }}
               >
                 <Users size={16} />
-                <span>عرض طالبات هذه الحلقة</span>
+                <span>{tx("عرض طالبات هذه الحلقة", "View this circle's students")}</span>
               </button>
             </div>
           ))}

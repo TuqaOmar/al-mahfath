@@ -169,7 +169,8 @@ app.get('/api/user/fortress-plan/:uid', requireAuth, async (req, res) => {
   if (!ownsRequestedIdentity(req, res)) return;
   try {
     const snapshot = await planRef(req.user.uid).get();
-    if (!snapshot.exists) return res.status(404).json({ success: false, message: 'No saved plan' });
+    // No saved plan is a normal state for new users, not an error (MFT-110).
+    if (!snapshot.exists) return res.json({ success: true, persisted: false, plan: null });
     res.json({ success: true, persisted: true, plan: snapshot.data() });
   } catch {
     res.status(503).json({ success: false, message: 'Could not read the plan' });
@@ -398,36 +399,37 @@ app.post('/api/ai/recitation-check', optionalAuth, rateLimit({ name: 'recitation
     const fullExpected = trusted.expectedText;
     const trustedAyahs = trusted.ayahs;
 
-    // 1. If audio is provided, process through Whisper ASR with Gemini fallback
+    const compareSpokenText = () => {
+      const comparison = isFullPage && trustedAyahs.length > 0
+        ? comparePageRecitation(trustedAyahs, spokenText)
+        : compareRecitation(fullExpected, spokenText);
+      return { transcribedText: spokenText.trim(), ...comparison };
+    };
+    const hasSpokenText = typeof spokenText === 'string' && spokenText.trim().length > 0;
+
+    // 1. If audio is provided, process through Whisper ASR with Gemini fallback.
+    // If AI transcription is unavailable, fall back to the browser transcript sent with it (MFT-102).
     if (audioBase64) {
       const base64Data = audioBase64.includes(',') ? audioBase64.split(',')[1] : audioBase64;
       const audioBuffer = Buffer.from(base64Data, 'base64');
 
-      const analysis = await analyzeRecitation({
-        audioBuffer,
-        expectedText: fullExpected,
-        ayahs: trustedAyahs,
-        isFullPage: Boolean(isFullPage),
-        token
-      });
-
-      result = analysis;
-    } 
-    // 2. If spokenText is already provided (e.g. from Web Speech Recognition or typing)
-    else if (spokenText && spokenText.trim()) {
-      if (isFullPage && trustedAyahs.length > 0) {
-        const comparison = comparePageRecitation(trustedAyahs, spokenText);
-        result = {
-          transcribedText: spokenText.trim(),
-          ...comparison
-        };
-      } else {
-        const comparison = compareRecitation(fullExpected, spokenText);
-        result = {
-          transcribedText: spokenText.trim(),
-          ...comparison
-        };
+      try {
+        result = await analyzeRecitation({
+          audioBuffer,
+          expectedText: fullExpected,
+          ayahs: trustedAyahs,
+          isFullPage: Boolean(isFullPage),
+          token
+        });
+      } catch (audioErr) {
+        if (audioErr?.code !== 'TRANSCRIPTION_UNAVAILABLE' || !hasSpokenText) throw audioErr;
+        console.warn('[recitation-check] AI transcription unavailable; using browser transcript');
+        result = { ...compareSpokenText(), transcriptionSource: 'browser-speech', modelUsed: 'browser-speech-fallback' };
       }
+    }
+    // 2. If spokenText is already provided (e.g. from Web Speech Recognition or typing)
+    else if (hasSpokenText) {
+      result = compareSpokenText();
     } else {
       return res.status(400).json({ success: false, message: 'يرجى إرسال التسجيل الصوتي أو النص المنطوق' });
     }

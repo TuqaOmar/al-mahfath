@@ -21,6 +21,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { fetchWithAuth } from '../lib/api';
 import { getSurahNameForPage, getJuzForPage } from '../utils/quranData';
+import { arCount } from '../lib/arabicCount';
 
 const CATEGORIES = ['تثبيت وتدبر', 'متشابهات', 'تجويد', 'نصيحة للحفاظ', 'إنجاز الحصون'];
 const MAX_POST_LENGTH = 4000;
@@ -37,7 +38,7 @@ const formatPostTime = value => {
   const hours = Math.floor(minutes / 60);
   if (hours < 24) return `منذ ${hours} ساعة`;
   const days = Math.floor(hours / 24);
-  if (days < 7) return `منذ ${days} يوم`;
+  if (days < 7) return `منذ ${arCount(days, 'day')}`;
   return date.toLocaleDateString('ar-JO', { day: 'numeric', month: 'long', year: 'numeric' });
 };
 
@@ -544,7 +545,8 @@ export const Community = () => {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginTop: '12px', paddingTop: '8px', borderTop: '1px solid var(--glass-border)' }}>
                     <button
                       type="button"
-                      aria-label={`إعجاب بالمنشور ${post.id}`}
+                      aria-label={`إعجاب بمنشور ${post.isAnonymous ? 'عضو مجهول' : post.author}`}
+                      data-post-id={post.id}
                       aria-pressed={Boolean(post.isLiked)}
                       onClick={() => handleToggleLike(post)}
                       style={{ ...iconButton, fontSize: '13px', color: post.isLiked ? '#E11D48' : 'var(--text-secondary)' }}
@@ -596,7 +598,8 @@ export const Community = () => {
                     />
                     <button
                       type="button"
-                      aria-label={`إرسال تعليق على المنشور ${post.id}`}
+                      aria-label={`إرسال تعليق على منشور ${post.isAnonymous ? 'عضو مجهول' : post.author}`}
+                      data-post-id={post.id}
                       onClick={() => handleAddAnswer(post)}
                       disabled={!(commentInputs[post.id] || '').trim()}
                       style={{
@@ -655,7 +658,7 @@ export const Community = () => {
                     </div>
                     <div style={{ fontSize: '13px', fontWeight: 800, color: 'var(--primary)', marginTop: '2px' }}>{entry.xp.toLocaleString('en-US')} XP</div>
                     <div style={{ fontSize: '11.5px', color: 'var(--text-secondary)', marginTop: '2px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '3px' }}>
-                      <Flame size={12} color="#F59E0B" /> {entry.streak} يوم
+                      <Flame size={12} color="#F59E0B" /> {arCount(entry.streak, 'day')}
                     </div>
                   </div>
                 ))}
@@ -680,7 +683,7 @@ export const Community = () => {
                 <Avatar name={entry.name} photo={entry.photoURL} size={36} />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{entry.name}{entry.isMe && ' (أنت)'}</div>
-                  <div style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '3px' }}><Flame size={12} color="#F59E0B" /> {entry.streak} يوم</div>
+                  <div style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'flex', alignItems: 'center', gap: '3px' }}><Flame size={12} color="#F59E0B" /> {arCount(entry.streak, 'day')}</div>
                 </div>
                 <span style={{ fontSize: '14px', fontWeight: 800, color: 'var(--primary)', whiteSpace: 'nowrap' }}>{entry.xp.toLocaleString('en-US')} XP</span>
               </div>

@@ -2,21 +2,11 @@ import React from 'react';
 import { Check, Lock, Trophy } from 'lucide-react';
 import { declaredPages } from '../lib/memorization';
 import { badgeRule } from '../lib/badgeRules';
+import { arCount } from '../lib/arabicCount';
 
-// Arabic count agreement: 1 يوم، 3 أيام، 11 يومًا.
-const UNITS = {
-  streak: ['يوم', 'أيام', 'يومًا'],
-  pages: ['صفحة', 'صفحات', 'صفحة'],
-  fortresses: ['حصن', 'حصون', 'حصنًا'],
-  level: ['مستوى', 'مستويات', 'مستوى'],
-  xp: ['XP', 'XP', 'XP']
-};
-const withUnit = (n, unit) => {
-  const forms = UNITS[unit];
-  const value = n.toLocaleString('en-US');
-  if (!forms) return value;
-  return `${value} ${n >= 3 && n <= 10 ? forms[1] : n > 10 ? forms[2] : forms[0]}`;
-};
+// Arabic count agreement via the shared helper (MFT-112).
+const UNIT_KEYS = { streak: 'day', pages: 'page', fortresses: 'fortress', level: 'level' };
+const withUnit = (n, unit) => (unit === 'xp' ? `${n.toLocaleString('en-US')} XP` : UNIT_KEYS[unit] ? arCount(n, UNIT_KEYS[unit]) : n.toLocaleString('en-US'));
 
 const ProgressBar = ({ value, max }) => (
   <div style={{ height: '6px', borderRadius: '999px', background: 'var(--glass-border)', overflow: 'hidden' }}>

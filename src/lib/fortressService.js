@@ -140,6 +140,7 @@ export function currentFortressCompletion(plan) {
 }
 
 export async function saveFortressPlanToFirestore(userId, planData) {
+  planReads.clear();
   if (!userId) throw new Error('User ID is required');
   if (auth.currentUser?.uid !== userId) throw new Error('Authentication/plan ownership required');
   const { persistenceStatus, ...plan } = planData;
@@ -158,18 +159,34 @@ export async function saveFortressPlanToFirestore(userId, planData) {
 /**
  * Fetch the user's Five Fortresses Plan from Firestore
  */
-export async function getFortressPlanFromFirestore(userId, lastJuz = 1, currentPage = 1) {
-  if (!userId || auth.currentUser?.uid !== userId) throw new Error('Authentication/plan ownership required');
+// Several screens ask for the plan at once on page load; share one request (MFT-110).
+const planReads = new Map();
+const PLAN_READ_REUSE_MS = 2000;
+
+async function readFortressPlan(userId, lastJuz, currentPage) {
   const response = await fetchWithAuth(`/api/user/fortress-plan/${encodeURIComponent(userId)}`);
   const result = await response.json();
   if (auth.currentUser?.uid !== userId) throw new Error('Authentication changed while loading the plan');
-  if (response.status === 404 && result.success === false) {
+  const noSavedPlan = (response.ok && result.success === true && result.plan === null)
+    || (response.status === 404 && result.success === false);
+  if (noSavedPlan) {
     return { ...generateFiveFortressesPlan(lastJuz, currentPage), userId, persistenceStatus: 'draft' };
   }
   if (!response.ok || result.success !== true || result.plan?.userId !== userId) {
     throw new Error(result.message || 'Could not load the saved fortress plan');
   }
   return { ...result.plan, persistenceStatus: 'saved' };
+}
+
+export async function getFortressPlanFromFirestore(userId, lastJuz = 1, currentPage = 1) {
+  if (!userId || auth.currentUser?.uid !== userId) throw new Error('Authentication/plan ownership required');
+  const key = `${userId}|${lastJuz}|${currentPage}`;
+  const cached = planReads.get(key);
+  if (cached && Date.now() - cached.at < PLAN_READ_REUSE_MS) return cached.promise;
+  const promise = readFortressPlan(userId, lastJuz, currentPage);
+  planReads.set(key, { promise, at: Date.now() });
+  promise.catch(() => planReads.delete(key));
+  return promise;
 }
 
 /**

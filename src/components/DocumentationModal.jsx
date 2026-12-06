@@ -175,7 +175,7 @@ export const DocumentationModal = ({ isOpen, onClose }) => {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <h2 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: 'var(--text-primary)' }}>
-                  {isRTL ? 'دليل وتوثيق منصة محفظ AI' : 'Ma7fath AI Documentation & Guide'}
+                  {isRTL ? 'دليل وتوثيق منصة المحفظ' : 'Ma7fath AI Documentation & Guide'}
                 </h2>
                 <span style={{
                   padding: '2px 8px',
@@ -351,10 +351,10 @@ export const DocumentationModal = ({ isOpen, onClose }) => {
                   </span>
                 </div>
                 <h2 style={{ fontSize: '24px', fontWeight: 800, marginBottom: '14px' }}>
-                  مقدمة ورسالة منصة محفظ AI
+                  مقدمة ورسالة منصة المحفظ
                 </h2>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '15px', marginBottom: '20px' }}>
-                  <strong>محفظ AI</strong> هي منظومة رقمية تعليمية إيمانية متكاملة، صُممت خصيصاً لمرافقة حافظ القرآن الكريم في رحلته الإيمانية من البداية وحتى الختم والرسوخ التام. تجمع المنصة بين <strong>أصالة المنهجية التراثية المتقنة (منهجية الحصون الخمسة للدكتور سعيد أبو العلا حمزة)</strong>، وأحدث تقنيات العصر ممثلة في <strong>الذكاء الاصطناعي التوليدي التفاعلي (Google Gemini)</strong> والتعرف الصوتي المباشر.
+                  <strong>المحفظ</strong> هي منظومة رقمية تعليمية إيمانية متكاملة، صُممت خصيصاً لمرافقة حافظ القرآن الكريم في رحلته الإيمانية من البداية وحتى الختم والرسوخ التام. تجمع المنصة بين <strong>أصالة المنهجية التراثية المتقنة (منهجية الحصون الخمسة للدكتور سعيد أبو العلا حمزة)</strong>، وأحدث تقنيات العصر ممثلة في <strong>الذكاء الاصطناعي التوليدي التفاعلي (Google Gemini)</strong> والتعرف الصوتي المباشر.
                 </p>
 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '16px', margin: '24px 0' }}>

@@ -191,12 +191,12 @@ export const JoinGroupModal = ({ isOpen, onClose, onJoined }) => {
           </button>
 
           <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', background: 'rgba(255, 255, 255, 0.15)', padding: '4px 12px', borderRadius: '20px', fontSize: '12px', marginBottom: '8px' }}>
-            <Sparkles size={14} /> سَفَر للقرآن الكريم
+            <Sparkles size={14} /> المحفظ للقرآن الكريم
           </div>
           <h2 style={{ margin: '0 0 6px 0', fontSize: '22px', fontWeight: 800 }}>
             {isMember
               ? (lang === 'ar' ? 'حلقتك القرآنية 🌿' : 'Your Quran circle 🌿')
-              : (lang === 'ar' ? 'مرحباً بك في سَفَر 🌿' : 'Welcome to Safar 🌿')}
+              : (lang === 'ar' ? 'مرحباً بك في المحفظ 🌿' : 'Welcome to Ma7fath 🌿')}
           </h2>
           <p style={{ margin: 0, fontSize: '13.5px', color: '#D1FAE5', lineHeight: 1.5 }}>
             {isMember

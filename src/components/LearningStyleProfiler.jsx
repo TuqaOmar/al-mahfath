@@ -14,7 +14,7 @@ import {
   X
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tx } from '../context/LanguageContext';
 import { learningQuizQuestions, calculateLearningProfile } from '../utils/learningQuizData';
 import { saveLearningProfile } from '../lib/learningProfileService';
 
@@ -193,7 +193,7 @@ export const LearningStyleProfiler = () => {
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: '12px', marginBottom: '24px' }}>
         <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '12px' }}>
-            <span style={{ color: 'var(--text-secondary)' }}>🎧 سمعي (صوتي):</span>
+            <span style={{ color: 'var(--text-secondary)' }}>{tx("🎧 سمعي (صوتي):", "🎧 Auditory:")}</span>
             <strong style={{ color: 'var(--primary)' }}>{percentageLabel(percentages.auditory)}</strong>
           </div>
           <div style={{ width: '100%', height: '6px', background: 'var(--glass-border)', borderRadius: '3px', overflow: 'hidden' }}>
@@ -203,7 +203,7 @@ export const LearningStyleProfiler = () => {
 
         <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '12px' }}>
-            <span style={{ color: 'var(--text-secondary)' }}>👁️ بصري (مرئي):</span>
+            <span style={{ color: 'var(--text-secondary)' }}>{tx("👁️ بصري (مرئي):", "👁️ Visual:")}</span>
             <strong style={{ color: 'var(--primary)' }}>{percentageLabel(percentages.visual)}</strong>
           </div>
           <div style={{ width: '100%', height: '6px', background: 'var(--glass-border)', borderRadius: '3px', overflow: 'hidden' }}>
@@ -213,7 +213,7 @@ export const LearningStyleProfiler = () => {
 
         <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '12px' }}>
-            <span style={{ color: 'var(--text-secondary)' }}>✍️ حركي وكتابي:</span>
+            <span style={{ color: 'var(--text-secondary)' }}>{tx("✍️ حركي وكتابي:", "✍️ Kinesthetic & writing:")}</span>
             <strong style={{ color: 'var(--primary)' }}>{percentageLabel(percentages.kinesthetic)}</strong>
           </div>
           <div style={{ width: '100%', height: '6px', background: 'var(--glass-border)', borderRadius: '3px', overflow: 'hidden' }}>
@@ -223,7 +223,7 @@ export const LearningStyleProfiler = () => {
 
         <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
           <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px', fontSize: '12px' }}>
-            <span style={{ color: 'var(--text-secondary)' }}>📖 تحليلي وتدبري:</span>
+            <span style={{ color: 'var(--text-secondary)' }}>{tx("📖 تحليلي وتدبري:", "📖 Analytical & reflective:")}</span>
             <strong style={{ color: 'var(--primary)' }}>{percentageLabel(percentages.analytical)}</strong>
           </div>
           <div style={{ width: '100%', height: '6px', background: 'var(--glass-border)', borderRadius: '3px', overflow: 'hidden' }}>
@@ -234,32 +234,32 @@ export const LearningStyleProfiler = () => {
 
       {/* How the platform customizes the experience */}
       <h4 style={{ fontSize: '15px', color: 'var(--text-primary)', marginBottom: '12px' }}>
-        ⚙️ كيف تكيّف المنصة تجربتك بناءً على نمطك؟
+        {tx("⚙️ كيف تكيّف المنصة تجربتك بناءً على نمطك؟", "⚙️ How does the platform adapt to your style?")}
       </h4>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
         <div style={{ padding: '14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
-          <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#10B981', display: 'block', marginBottom: '4px' }}>🎧 للنمط الصوتي (السمعي):</span>
+          <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#10B981', display: 'block', marginBottom: '4px' }}>{tx("🎧 للنمط الصوتي (السمعي):", "🎧 For the auditory style:")}</span>
           <span style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-            تفعيل مشغل القارئ التلقائي، جلسات التسميع الصوتي المباشر، وتكرار الحدر.
+            {tx("تفعيل مشغل القارئ التلقائي، جلسات التسميع الصوتي المباشر، وتكرار الحدر.", "Auto-play reciter, live voice recitation sessions and repeated fast reading.")}
           </span>
         </div>
         <div style={{ padding: '14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
-          <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#3B82F6', display: 'block', marginBottom: '4px' }}>👁️ للنمط المرئي (البصري):</span>
+          <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#3B82F6', display: 'block', marginBottom: '4px' }}>{tx("👁️ للنمط المرئي (البصري):", "👁️ For the visual style:")}</span>
           <span style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-            إبراز مواضع الآيات في صفحة المصحف، خريطة القرآن التفاعلية، والخرائط الذهنية.
+            {tx("إبراز مواضع الآيات في صفحة المصحف، خريطة القرآن التفاعلية، والخرائط الذهنية.", "Highlighting ayah positions on the mushaf page, the interactive Quran map and mind maps.")}
           </span>
         </div>
         <div style={{ padding: '14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
-          <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#8B5CF6', display: 'block', marginBottom: '4px' }}>✍️ للنمط الحركي والكتابي:</span>
+          <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#8B5CF6', display: 'block', marginBottom: '4px' }}>{tx("✍️ للنمط الحركي والكتابي:", "✍️ For the kinesthetic & writing style:")}</span>
           <span style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-            تفعيل عداد التكرار باللمس والمسبحة، واختبارات سحب الكلمات وإكمال الفراغات.
+            {tx("تفعيل عداد التكرار باللمس والمسبحة، واختبارات سحب الكلمات وإكمال الفراغات.", "Tap repetition counter and tasbih, word-drag and fill-in-the-blank exercises.")}
           </span>
         </div>
         <div style={{ padding: '14px', borderRadius: '12px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
-          <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#F59E0B', display: 'block', marginBottom: '4px' }}>📖 للنمط التحليلي والتدبري:</span>
+          <span style={{ fontSize: '13px', fontWeight: 'bold', color: '#F59E0B', display: 'block', marginBottom: '4px' }}>{tx("📖 للنمط التحليلي والتدبري:", "📖 For the analytical & reflective style:")}</span>
           <span style={{ fontSize: '12px', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
-            عرض شجرة المتشابهات اللفظية، أسباب النزول، ولطائف التفسير قبل الحفظ.
+            {tx("عرض شجرة المتشابهات اللفظية، أسباب النزول، ولطائف التفسير قبل الحفظ.", "Similar-verses tree, reasons for revelation and tafsir notes before memorizing.")}
           </span>
         </div>
       </div>

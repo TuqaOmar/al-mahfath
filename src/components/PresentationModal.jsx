@@ -72,7 +72,7 @@ export const PresentationModal = ({ isOpen, onClose }) => {
         isRTL ? 'بيئة تفاعلية محفزة تجمع بين المصحف، التسميع الذكي، الخرائط الذهنية، ومجتمع الحفاظ.' : 'An integrated motivational space featuring Quran, AI recitation, mind maps, and community.'
       ],
       speakerNotes: isRTL 
-        ? 'ابدأ العرض بالترحيب، وأكد أن "المحفظة AI" ليست مجرد تطبيق لقراءة القرآن، بل منظومة تعليمية تربوية متكاملة تعالج جوهر مشكلة نسيان المحفوظ عبر تأصيل المنهجية العلمية رقمياً.'
+        ? 'ابدأ العرض بالترحيب، وأكد أن «المحفظ» ليست مجرد تطبيق لقراءة القرآن، بل منظومة تعليمية تربوية متكاملة تعالج جوهر مشكلة نسيان المحفوظ عبر تأصيل المنهجية العلمية رقمياً.'
         : 'Welcome the audience. Emphasize that Al-Mahfath AI is not just a Quran reader, but a complete learning ecosystem solving Quran retention challenges.'
     },
     {

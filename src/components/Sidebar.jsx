@@ -69,7 +69,7 @@ export const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, onOp
               <BookOpen size={18} />
             </div>
             <span style={{ fontSize: '17px', fontWeight: 800 }}>
-              سَفَر <span style={{ color: '#10B981', fontSize: '12px', fontWeight: 600 }}>Safar</span>
+              المحفظ <span style={{ color: '#10B981', fontSize: '12px', fontWeight: 600 }}>Ma7fath</span>
             </span>
           </div>
         )}
@@ -173,7 +173,7 @@ export const Sidebar = ({ activeTab, setActiveTab, collapsed, setCollapsed, onOp
         {!collapsed && (
           <span style={{ minWidth: 0 }}>
             <span style={{ display: 'block', fontSize: '13.5px', fontWeight: 700, color: '#F8FAFC', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-              {user?.name || 'مستخدم سَفَر'}
+              {user?.name || 'مستخدم المحفظ'}
             </span>
             <span style={{ fontSize: '11px', color: '#94A3B8' }}>{roleLabels[userRole]}</span>
           </span>

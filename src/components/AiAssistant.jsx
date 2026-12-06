@@ -43,7 +43,7 @@ const renderText = (text) => {
 
 const WELCOME_MSG = {
   id: 'welcome',
-  text: 'السلام عليكم ورحمة الله وبركاته! 🌿\n\nأنا **معلمك القرآني الذكي** في "محفظ AI". أنا متصل ومدرك لموقعك الدقيق في المصحف ونمط حفظك الدماغي.\n\nيمكنني مساعدتك في:\n\n**🏰 خطة الحصون الخمسة اليومية** — حساب أورادك وأوقاتها بدقة لليوم\n**📖 حفظ القرآن وإتقان التكرار** — قاعدة الـ 20 والـ 40 لتثبيت الآيات كالفاتحة\n**🔗 ضبط المتشابهات اللفظية** — الربط الموضوعي وفك تشابه الفواصل\n**🎧 استغلال نمط حفظك** — توجيهات خاصة لذاكرتك (السمعية أو البصرية)\n**📚 أحكام التجويد ومخارج الحروف** — تلاوة الورد بالحدر المتقن دون إسقاط للأحكام\n\nاختر أي سؤال سريع بالأسفل أو اسألني أي سؤال مباشرة!',
+  text: 'السلام عليكم ورحمة الله وبركاته! 🌿\n\nأنا **معلمك القرآني الذكي** في «المحفظ». أنا متصل ومدرك لموقعك الدقيق في المصحف ونمط حفظك الدماغي.\n\nيمكنني مساعدتك في:\n\n**🏰 خطة الحصون الخمسة اليومية** — حساب أورادك وأوقاتها بدقة لليوم\n**📖 حفظ القرآن وإتقان التكرار** — قاعدة الـ 20 والـ 40 لتثبيت الآيات كالفاتحة\n**🔗 ضبط المتشابهات اللفظية** — الربط الموضوعي وفك تشابه الفواصل\n**🎧 استغلال نمط حفظك** — توجيهات خاصة لذاكرتك (السمعية أو البصرية)\n**📚 أحكام التجويد ومخارج الحروف** — تلاوة الورد بالحدر المتقن دون إسقاط للأحكام\n\nاختر أي سؤال سريع بالأسفل أو اسألني أي سؤال مباشرة!',
   sender: 'ai',
 };
 
@@ -133,7 +133,7 @@ export const AiAssistant = ({ isFloating = false, onClose = null }) => {
       setKeySaveMessage(ar ? 'تم حفظ وتفعيل مفتاح Gemini بنجاح! ✨' : 'Gemini key saved and enabled! ✨');
     } else {
       localStorage.removeItem('ma7fath_gemini_api_key');
-      setKeySaveMessage(ar ? 'تم إزالة المفتاح والاعتماد على محرك محفظ AI الداخلي.' : 'Key removed; using the built-in Ma7fath engine.');
+      setKeySaveMessage(ar ? 'تم إزالة المفتاح والاعتماد على محرك المحفظ الداخلي.' : 'Key removed; using the built-in Ma7fath engine.');
     }
     setTimeout(() => {
       setKeySaveMessage('');
@@ -604,7 +604,7 @@ export const AiAssistant = ({ isFloating = false, onClose = null }) => {
             </div>
 
             <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.7, marginBottom: '16px' }}>
-              {ar ? <>يتميز تطبيق "محفظ AI" بمحرك قرآني داخلي ذكي مدمج يعمل تلقائياً. إذا أردت تفعيل قدرات نموذج <strong>Gemini</strong> الكاملة والإجابات المباشرة، يمكنك إدخال مفتاحك المجاني من Google:</> : <>Ma7fath AI has a built-in Quran engine that works automatically. To enable full <strong>Gemini</strong> answers, enter your free Google key:</>}
+              {ar ? <>يتميز تطبيق «المحفظ» بمحرك قرآني داخلي ذكي مدمج يعمل تلقائياً. إذا أردت تفعيل قدرات نموذج <strong>Gemini</strong> الكاملة والإجابات المباشرة، يمكنك إدخال مفتاحك المجاني من Google:</> : <>Ma7fath AI has a built-in Quran engine that works automatically. To enable full <strong>Gemini</strong> answers, enter your free Google key:</>}
             </p>
 
             {/* Input with Show/Hide toggle */}

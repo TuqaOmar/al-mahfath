@@ -375,10 +375,22 @@ function buildMistakesList(results) {
 }
 
 /**
+ * Puts combining marks in one fixed order before comparison.
+ * The reference text stores shadda before the vowel (لَّ = ل + ّ + َ), while keyboards and
+ * AI transcripts often send Unicode NFC order (ل + َ + ّ). Without this, identical text
+ * scored 81–89% (MFT-101).
+ */
+export function canonicalizeMarks(text) {
+  return String(text || '').normalize('NFC').replace(/([\u064B-\u0650\u0652])\u0651/g, '\u0651$1');
+}
+
+/**
  * Compares expected Quranic verse against spoken/transcribed text
  * using sequence matching (LCS) and detailed opcode analysis
  */
 export function compareRecitation(expectedText, spokenText) {
+  expectedText = canonicalizeMarks(expectedText);
+  spokenText = canonicalizeMarks(spokenText);
   // Pre-normalize spoken text for Muqatta'at (e.g. "ألف لام ميم" -> "الم")
   const processedSpoken = normalizeMuqattaatInText(cleanQuranText(spokenText));
 
@@ -532,6 +544,8 @@ export function compareRecitation(expectedText, spokenText) {
  * Returns both global page accuracy and per-ayah scores.
  */
 export function comparePageRecitation(ayahs, spokenText) {
+  ayahs = (ayahs || []).map(ayah => ({ ...ayah, text: canonicalizeMarks(ayah.text) }));
+  spokenText = canonicalizeMarks(spokenText);
   if (!ayahs || ayahs.length === 0) {
     return compareRecitation('', spokenText);
   }
@@ -1090,7 +1104,10 @@ export async function analyzeRecitation({ audioBuffer, expectedText, ayahs = [],
   }
 
   if (!transcribedText) {
-    throw new Error('تعذر تحويل الصوت إلى نص بدقة. يُرجى التحقق من نقاء ميكروفون جهازك والقراءة بترتيل واضح.');
+    const error = new Error('تعذر تحليل التسجيل الصوتي الآن: خدمة التصحيح الصوتي غير متاحة أو لم يُلتقط صوت واضح. أعيدي المحاولة بعد قليل أو استخدمي التسميع الكتابي.');
+    error.code = 'TRANSCRIPTION_UNAVAILABLE';
+    error.status = 503;
+    throw error;
   }
 
   // 3. Comparison mode: Full Page or Single Ayah

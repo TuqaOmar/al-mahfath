@@ -234,7 +234,7 @@ export const QuickSettingsMenu = ({
           {onOpenPresentation && (
             <button id="menu-presentation-btn" role="menuitem" style={rowStyle} onClick={run(onOpenPresentation)}>
               <Presentation size={18} color="var(--text-secondary)" />
-              <span>{ar ? 'عن المنصة' : 'About Safar'}</span>
+              <span>{ar ? 'عن المنصة' : 'About Ma7fath'}</span>
             </button>
           )}
 

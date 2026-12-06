@@ -67,7 +67,7 @@ const ar = {
   // ── Auth Modal ───────────────────────────────────────────
   auth_login_title: 'مرحباً بعودتك',
   auth_login_sub: 'سجّل دخولك لمتابعة رحلة حفظك',
-  auth_signup_title: 'انضم إلى محفظ AI',
+  auth_signup_title: 'انضم إلى المحفظ',
   auth_signup_sub: 'أنشئ حسابك مجاناً وابدأ رحلة الحفظ',
   auth_name: 'الاسم الكامل',
   auth_email: 'البريد الإلكتروني',

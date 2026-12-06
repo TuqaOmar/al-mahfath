@@ -6,6 +6,11 @@ const dictionaries = { ar, en };
 
 const LanguageContext = createContext(null);
 
+// Current language for inline bilingual text: tx('عربي', 'English').
+// Updated while the provider renders, so components rendered under it read the new value.
+let currentLang = (typeof localStorage !== 'undefined' && localStorage.getItem('ma7fath_lang')) || 'ar';
+export const tx = (arText, enText) => (currentLang === 'en' && enText != null ? enText : arText);
+
 export const LanguageProvider = ({ children }) => {
   const [lang, setLangState] = useState(() => {
     return localStorage.getItem('ma7fath_lang') || 'ar';
@@ -29,6 +34,7 @@ export const LanguageProvider = ({ children }) => {
   };
 
   const isRTL = lang === 'ar';
+  currentLang = lang;
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, t, isRTL }}>

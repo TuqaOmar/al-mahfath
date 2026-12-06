@@ -131,3 +131,15 @@ test('missing ffmpeg is reported as an error instead of crashing the server', as
     process.env.PATH = savedPath;
   }
 });
+
+test('MFT-101: correct text in Unicode NFC mark order scores ≥99 on every page', () => {
+  const low = [];
+  for (let p = 1; p <= 604; p++) {
+    const ayahs = Q.quranPageReference(p).ayahs;
+    const r = E.comparePageRecitation(ayahs, ayahs.map(pick).join(' ').normalize('NFC'));
+    const v = r.pageAccuracy ?? r.accuracy;
+    if (v < 99) low.push([p, v]);
+  }
+  assert.deepEqual(low, []);
+  assert.ok(sc(E.compareRecitation(fullText, fullText.normalize('NFC'))) >= 99);
+});

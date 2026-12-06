@@ -21,9 +21,10 @@ import {
   Share2
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage, tx } from '../../context/LanguageContext';
 import { useTeacherRefresh } from '../../hooks/useTeacherRefresh';
 import { fetchWithAuth } from '../../lib/api';
+import { arCount } from '../../lib/arabicCount';
 
 export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onShowAll, onOpenStudentProfile }) => {
   const { user } = useAuth();
@@ -71,7 +72,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
       if (version !== requestVersion.current) return;
       setStudents(data.students || []);
     } catch {
-      if (version === requestVersion.current) { setStudents([]); setLoadError('تعذر تحميل الطلاب أو انتهت صلاحية الوصول.'); }
+      if (version === requestVersion.current) { setStudents([]); setLoadError(tx('تعذر تحميل الطلاب أو انتهت صلاحية الوصول.', "Could not load students, or access has expired.")); }
     } finally { if (version === requestVersion.current) setLoading(false); }
   }, [user?.uid, sortBy, searchQuery, groupId]);
   useTeacherRefresh(fetchStudents);
@@ -117,7 +118,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
       if (!res.ok || !data.success) throw new Error('Students unavailable');
       setMovableStudents(data.students || []);
     } catch {
-      setAddFeedback({ type: 'error', text: 'تعذر تحميل طالبات حلقاتك' });
+      setAddFeedback({ type: 'error', text: tx('تعذر تحميل طالبات حلقاتك', "Could not load your circles' students") });
     } finally {
       setMovableLoading(false);
     }
@@ -142,7 +143,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
       });
       const data = await res.json();
       if (res.ok && data.success) {
-        setAddFeedback({ type: 'success', text: 'تم نقل الطالبة إلى الحلقة' });
+        setAddFeedback({ type: 'success', text: tx('تم نقل الطالبة إلى الحلقة', "Student moved to the circle") });
         setMoveForm(prev => ({ ...prev, studentUid: '' }));
         setTimeout(() => {
           setIsAddModalOpen(false);
@@ -150,10 +151,10 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
         }, 1500);
         fetchStudents();
       } else {
-        setAddFeedback({ type: 'error', text: data.message || 'فشل نقل الطالبة' });
+        setAddFeedback({ type: 'error', text: data.message || tx('فشل نقل الطالبة', "Could not move the student") });
       }
     } catch (err) {
-      setAddFeedback({ type: 'error', text: 'تعذر الاتصال بالخادم' });
+      setAddFeedback({ type: 'error', text: tx('تعذر الاتصال بالخادم', "Could not reach the server") });
     } finally {
       setAddLoading(false);
     }
@@ -162,10 +163,10 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
   // Status is derived on the server from the last practice day and streak (see studentActivityStatus).
   const visibleStudents = activeFilter === 'all' ? students : students.filter(s => s.status === activeFilter);
   const filterTabs = [
-    { id: 'all', label: 'الكل', count: students.length },
-    { id: 'excellent', label: 'متميزات 🟢', count: students.filter(s => s.status === 'excellent').length },
-    { id: 'needs_attention', label: 'بحاجة لمتابعة 🟡', count: students.filter(s => s.status === 'needs_attention').length },
-    { id: 'inactive', label: 'منقطعات 🔴', count: students.filter(s => s.status === 'inactive').length }
+    { id: 'all', label: tx('الكل', "All"), count: students.length },
+    { id: 'excellent', label: tx('متميزات 🟢', "Excelling 🟢"), count: students.filter(s => s.status === 'excellent').length },
+    { id: 'needs_attention', label: tx('بحاجة لمتابعة 🟡', "Needs follow-up 🟡"), count: students.filter(s => s.status === 'needs_attention').length },
+    { id: 'inactive', label: tx('منقطعات 🔴', "Inactive 🔴"), count: students.filter(s => s.status === 'inactive').length }
   ];
 
   return (
@@ -210,11 +211,11 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
             }}
           >
             <UserPlus size={16} />
-            <span>نقل طالبة من حلقاتي</span>
+            <span>{tx("نقل طالبة من حلقاتي", "Move a student from my circles")}</span>
           </button>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-            <label htmlFor="students-sort-select" style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>الترتيب:</label>
+            <label htmlFor="students-sort-select" style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>{tx("الترتيب:", "Sort:")}</label>
             <select id="students-sort-select"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
@@ -230,9 +231,9 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
                 cursor: 'pointer'
               }}
             >
-              <option value="name">الاسم أبجدياً</option>
-              <option value="consistency">نسبة الالتزام</option>
-              <option value="last_recitation">آخر موعد تسميع</option>
+              <option value="name">{tx("الاسم أبجدياً", "Name (A–Z)")}</option>
+              <option value="consistency">{tx("نسبة الالتزام", "Commitment rate")}</option>
+              <option value="last_recitation">{tx("آخر موعد تسميع", "Last recitation")}</option>
             </select>
           </div>
         </div>
@@ -265,7 +266,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
           </div>
           <div>
             <div style={{ fontSize: '13px', color: 'var(--text-secondary)', fontWeight: 600 }}>
-              رمز دعوة الطالبات المباشر للانضمام للمجموعة:
+              {tx("رمز دعوة الطالبات المباشر للانضمام للمجموعة:", "Direct student invite code for this group:")}
             </div>
             {groupCode ? (
               <div style={{ fontSize: '16px', fontWeight: 800, color: 'var(--primary)', letterSpacing: '1px', fontFamily: 'monospace' }}>
@@ -273,7 +274,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
               </div>
             ) : (
               <div data-testid="teacher-no-group-code" style={{ fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', lineHeight: 1.6 }}>
-                {groupCodeLoading ? 'جاري تحميل الرمز...' : 'لا توجد حلقة مرتبطة بحسابك بعد، فلا يوجد رمز دعوة. اطلبي من المشرفة إنشاء حلقة لكِ من لوحة الإدارة (التوزيع ← إنشاء حلقة).'}
+                {groupCodeLoading ? tx('جاري تحميل الرمز...', "Loading the code...") : tx('لا توجد حلقة مرتبطة بحسابك بعد، فلا يوجد رمز دعوة. اطلبي من المشرفة إنشاء حلقة لكِ من لوحة الإدارة (التوزيع ← إنشاء حلقة).', "No circle is linked to your account yet, so there is no invite code. Ask the admin to create a circle for you from the admin panel (Distribution → Create circle).")}
               </div>
             )}
           </div>
@@ -298,7 +299,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
           }}
         >
           {copiedCode ? <Check size={15} /> : <Copy size={15} />}
-          <span>{copiedCode ? 'تم نسخ الرمز!' : 'نسخ الرمز ومشاركته مع الطالبات'}</span>
+          <span>{copiedCode ? tx('تم نسخ الرمز!', "Code copied!") : tx('نسخ الرمز ومشاركته مع الطالبات', "Copy the code and share it with students")}</span>
         </button>
       </div>
 
@@ -372,7 +373,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
           })}
         </div>
         <p style={{ margin: '8px 0 0 0', fontSize: '11.5px', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-          متميزة: تدرّبت خلال آخر يومين و3 أيام متتالية أو أكثر • بحاجة لمتابعة: آخر تدريب قبل 3–7 أيام • منقطعة: لا تدريب منذ أكثر من 7 أيام
+          {tx("متميزة: تدرّبت خلال آخر يومين و3 أيام متتالية أو أكثر • بحاجة لمتابعة: آخر تدريب قبل 3–7 أيام • منقطعة: لا تدريب منذ أكثر من 7 أيام", "Excelling: practiced in the last 2 days with a 3+ day streak • Needs follow-up: last practice 3–7 days ago • Inactive: no practice for more than 7 days")}
         </p>
       </div>
 
@@ -394,19 +395,19 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
           cursor: loading ? 'wait' : 'pointer'
         }}
       >
-        {loading ? 'جاري التحديث...' : 'تحديث قائمة الطلاب'}
+        {loading ? tx('جاري التحديث...', "Refreshing...") : tx('تحديث قائمة الطلاب', "Refresh student list")}
       </button>
-      {groupId && <p data-testid="teacher-roster-group">القائمة مقيدة بالحلقة المحددة. <button data-testid="teacher-roster-all" onClick={onShowAll}>جميع طلاب حلقاتي</button></p>}
+      {groupId && <p data-testid="teacher-roster-group">{tx("القائمة مقيدة بالحلقة المحددة.", "The list is limited to the selected circle.")} <button data-testid="teacher-roster-all" onClick={onShowAll}>{tx("جميع طلاب حلقاتي", "All students in my circles")}</button></p>}
       {loadError && <p role="alert" data-testid="teacher-roster-error">{loadError}</p>}
       {loading && students.length === 0 ? (
         <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-secondary)' }}>
-          جاري تحميل بيانات الطالبات...
+          {tx("جاري تحميل بيانات الطالبات...", "Loading student data...")}
         </div>
       ) : visibleStudents.length === 0 ? (
         <div style={{ padding: '40px', textAlign: 'center', background: 'var(--bg-surface)', borderRadius: '18px', border: '1px solid var(--glass-border)' }}>
           <Users size={40} color="var(--text-secondary)" style={{ margin: '0 auto 12px auto' }} />
-          <h4 style={{ margin: '0 0 6px 0', color: 'var(--text-primary)' }}>لا توجد طالبات تطابق البحث أو التصنيف</h4>
-          <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-secondary)' }}>جربي تعديل خيارات البحث أو التصفية أعلاه.</p>
+          <h4 style={{ margin: '0 0 6px 0', color: 'var(--text-primary)' }}>{tx("لا توجد طالبات تطابق البحث أو التصنيف", "No students match the search or filter")}</h4>
+          <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-secondary)' }}>{tx("جربي تعديل خيارات البحث أو التصفية أعلاه.", "Try changing the search or filter options above.")}</p>
         </div>
       ) : (
         <div style={{
@@ -419,7 +420,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
             const isInactive = student.status === 'inactive';
             const isExcellent = student.status === 'excellent';
             const statusColor = isNeedAttention ? '#F59E0B' : (isInactive ? '#EF4444' : (isExcellent ? '#10B981' : '#3B82F6'));
-            const statusLabel = isNeedAttention ? 'بحاجة لمتابعة' : (isInactive ? 'منقطعة' : (isExcellent ? 'متميزة' : 'نشطة'));
+            const statusLabel = isNeedAttention ? tx('بحاجة لمتابعة', "Needs follow-up") : (isInactive ? tx('منقطعة', "Inactive") : (isExcellent ? tx('متميزة', "Excelling") : tx('نشطة', "Active")));
 
             return (
               <div
@@ -449,7 +450,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
                         src={student.photoURL}
                         alt={student.name}
                         style={{ width: '48px', height: '48px', borderRadius: '50%', objectFit: 'cover', border: `2px solid ${statusColor}` }}
-                      /> : <span style={{ width: '48px', height: '48px', borderRadius: '50%', border: `2px solid ${statusColor}`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: statusColor, fontWeight: 800 }}>{student.name?.slice(0, 1) || '؟'}</span>}
+                      /> : <span style={{ width: '48px', height: '48px', borderRadius: '50%', border: `2px solid ${statusColor}`, display: 'flex', alignItems: 'center', justifyContent: 'center', color: statusColor, fontWeight: 800 }}>{student.name?.slice(0, 1) || tx('؟', "?")}</span>}
                       <span style={{
                         position: 'absolute',
                         bottom: 0,
@@ -466,7 +467,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
                         {student.name}
                       </h4>
                       <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>
-                        {student.currentSurah ? `السورة الحالية: ${student.currentSurah}` : 'لم تبدأ التسميع بعد'}
+                        {student.currentSurah ? tx(`السورة الحالية: ${student.currentSurah}`, `Current surah: ${student.currentSurah}`) : student.lastRecitationDate ? tx('لم تُحدَّد سورة حالية بعد', "No current surah set yet") : tx('لم تبدأ التسميع بعد', "Has not started reciting yet")}
                       </span>
                     </div>
                   </div>
@@ -494,16 +495,16 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
                   background: 'var(--bg-color)'
                 }}>
                   <div style={{ textAlign: 'center' }}>
-                    <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>صفحات مصرّح بها ذاتيًا</span>
-                    <strong style={{ fontSize: '12.5px', color: 'var(--text-primary)' }}>{declaredPages(student).length} صفحة</strong>
+                    <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("صفحات مصرّح بها ذاتيًا", "Self-declared pages")}</span>
+                    <strong style={{ fontSize: '12.5px', color: 'var(--text-primary)' }}>{arCount(declaredPages(student).length, 'page')}</strong>
                   </div>
                   <div style={{ textAlign: 'center' }}>
-                    <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>أيام متتالية</span>
-                    <strong style={{ fontSize: '12.5px', color: 'var(--text-primary)' }}>{Number(student.streak) || 0} يوم</strong>
+                    <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("أيام متتالية", "Streak days")}</span>
+                    <strong style={{ fontSize: '12.5px', color: 'var(--text-primary)' }}>{arCount(Number(student.streak) || 0, 'day')}</strong>
                   </div>
                   <div style={{ textAlign: 'center' }}>
-                    <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>آخر تدريب</span>
-                    <strong style={{ fontSize: '11.5px', color: student.lastRecitationDate ? 'var(--text-primary)' : 'var(--text-secondary)' }}>{student.lastRecitationDate || 'لا يوجد'}</strong>
+                    <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("آخر تدريب", "Last practice")}</span>
+                    <strong style={{ fontSize: '11.5px', color: student.lastRecitationDate ? 'var(--text-primary)' : 'var(--text-secondary)' }}>{student.lastRecitationDate || tx('لا يوجد', "None")}</strong>
                   </div>
                 </div>
 
@@ -528,7 +529,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
                 {/* Action button */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '4px', borderTop: '1px solid var(--glass-border)' }}>
                   <span style={{ fontSize: '12px', color: 'var(--primary)', fontWeight: 700 }}>
-                    عرض تفاصيل الإنجاز والتسميع
+                    {tx("عرض تفاصيل الإنجاز والتسميع", "View progress and recitation details")}
                   </span>
                   <ChevronLeft size={16} color="var(--primary)" style={{ transform: isRTL ? 'none' : 'rotate(180deg)' }} />
                 </div>
@@ -580,10 +581,10 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
                 </div>
                 <div>
                   <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 800, color: 'var(--text-primary)' }}>
-                    نقل طالبة من حلقاتي
+                    {tx("نقل طالبة من حلقاتي", "Move a student from my circles")}
                   </h3>
                   <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
-                    نقل طالبة من حلقة أخرى لكِ إلى هذه الحلقة
+                    {tx("نقل طالبة من حلقة أخرى لكِ إلى هذه الحلقة", "Move a student from another of your circles into this circle")}
                   </span>
                 </div>
               </div>
@@ -620,7 +621,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
               {teacherGroups.length > 1 && (
                 <div>
                   <label htmlFor="move-target-group" style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '6px' }}>
-                    إلى الحلقة
+                    {tx("إلى الحلقة", "To circle")}
                   </label>
                   <select
                     id="move-target-group"
@@ -647,11 +648,11 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
               )}
 
               {movableLoading ? (
-                <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-secondary)' }}>جاري تحميل طالبات حلقاتك...</p>
+                <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-secondary)' }}>{tx("جاري تحميل طالبات حلقاتك...", "Loading your circles' students...")}</p>
               ) : moveCandidates.length > 0 ? (
                 <div>
                   <label htmlFor="move-student" style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '6px' }}>
-                    الطالبة *
+                    {tx("الطالبة *", "Student *")}
                   </label>
                   <select
                     id="move-student"
@@ -670,7 +671,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
                     boxSizing: 'border-box'
                   }}
                   >
-                    <option value="">اختاري طالبة من حلقاتك الأخرى</option>
+                    <option value="">{tx("اختاري طالبة من حلقاتك الأخرى", "Choose a student from your other circles")}</option>
                     {moveCandidates.map(student => (
                       <option key={student.uid} value={student.uid}>
                         {student.name || student.email} {student.groupName ? `(${student.groupName})` : ''}
@@ -680,13 +681,13 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
                 </div>
               ) : (
                 <p data-testid="move-student-empty" style={{ margin: 0, fontSize: '13px', lineHeight: 1.7, color: 'var(--text-secondary)' }}>
-                  لا توجد طالبات في حلقاتك الأخرى لنقلهن إلى هذه الحلقة.
+                  {tx("لا توجد طالبات في حلقاتك الأخرى لنقلهن إلى هذه الحلقة.", "There are no students in your other circles to move into this circle.")}
                 </p>
               )}
 
               <div style={{ padding: '12px 14px', borderRadius: '12px', background: 'rgba(16, 185, 129, 0.08)', border: '1px solid rgba(16, 185, 129, 0.25)', fontSize: '12.5px', lineHeight: 1.7, color: 'var(--text-secondary)' }}>
-                لإضافة طالبة جديدة: تسجّل الطالبة حسابها ثم تدخل رمز الدعوة من 'انضمام لحلقة'.
-                {groupCode && <> رمز حلقتك: <strong style={{ color: 'var(--text-primary)', letterSpacing: '1px' }}>{groupCode}</strong></>}
+                {tx("لإضافة طالبة جديدة: تسجّل الطالبة حسابها ثم تدخل رمز الدعوة من 'انضمام لحلقة'.", "To add a new student: she creates an account, then enters the invite code from 'Join a circle'.")}
+                {groupCode && <> {tx("رمز حلقتك:", "Your circle code:")} <strong style={{ color: 'var(--text-primary)', letterSpacing: '1px' }}>{groupCode}</strong></>}
               </div>
               <div style={{ display: 'flex', gap: '10px', marginTop: '10px' }}>
                 <button
@@ -703,7 +704,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
                     cursor: 'pointer'
                   }}
                 >
-                  إلغاء
+                  {tx("إلغاء", "Cancel")}
                 </button>
                 <button
                   type="submit"
@@ -721,7 +722,7 @@ export const TeacherStudentsView = ({ initialFilter = 'all', groupId = null, onS
                     boxShadow: '0 4px 12px rgba(16, 185, 129, 0.25)'
                   }}
                 >
-                  {addLoading ? 'جاري النقل...' : 'تأكيد النقل 🌿'}
+                  {addLoading ? tx('جاري النقل...', "Moving...") : tx('تأكيد النقل 🌿', "Confirm move 🌿")}
                 </button>
               </div>
             </form>

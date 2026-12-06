@@ -218,7 +218,7 @@ export const AuthModal = ({ isOpen, onClose, initialMode = 'login' }) => {
               </div>
 
               <h2 style={{ fontSize: '22px', color: 'var(--text-primary)', margin: '0 0 6px 0', fontWeight: 'bold' }}>
-                {isSignUp ? (isRTL ? 'إنشاء حساب جديد في محفظ AI' : 'Create a New Account') : (isRTL ? 'تسجيل الدخول إلى محفظ AI' : 'Sign in to Mahfath AI')}
+                {isSignUp ? (isRTL ? 'إنشاء حساب جديد في المحفظ' : 'Create a New Account') : (isRTL ? 'تسجيل الدخول إلى المحفظ' : 'Sign in to Mahfath AI')}
               </h2>
               <p style={{ color: 'var(--text-secondary)', fontSize: '13px', margin: 0 }}>
                 {isSignUp 

@@ -405,7 +405,7 @@ test('browser practice attempts persist once and show real teacher/admin counts,
   await student.getByRole('button', { name: 'فتح مركز الإشعارات', exact: true }).click();
   await student.getByRole('button', { name: 'ابدأ التسميع والقراءة الآن', exact: true }).click();
   await expect.poll(async () => (await db.doc(`users/${uids.applicant}/page_progress/2`).get()).data()?.totalAttempts).toBe(2);
-  await expect(student.getByText('(أعلى نتيجة: 100% • 2 محاولات مسجلة)', { exact: true })).toBeVisible();
+  await expect(student.getByText('(أعلى نتيجة: 100% • المحاولات: محاولتان)', { exact: true })).toBeVisible();
   await checkpoint(student, '12-practice-after-sign-in');
   evidence.practicePassed = true;
   evidence.streakPassed = true;
@@ -468,9 +468,9 @@ test('browser roles, Firestore community notifications, and Storage profile phot
   await expect(otherPost.getByRole('button', { name: 'تعديل المنشور' })).toHaveCount(0);
   assert.equal((await api('student', `/community/posts/${postId}`, { method: 'PUT', body: JSON.stringify({ content: 'تزوير' }) })).status, 403);
   assert.equal((await api('student', `/community/posts/${postId}`, { method: 'DELETE' })).status, 403);
-  await otherPost.getByRole('button', { name: `إعجاب بالمنشور ${postId}` }).click();
+  await otherPost.locator(`button[data-post-id="${postId}"][aria-label^="إعجاب بمنشور"]`).click();
   await otherPost.getByPlaceholder('اكتب تجربتك، إجابتك، أو دعاءك...').fill('تعليق تكامل حقيقي');
-  await otherPost.getByRole('button', { name: `إرسال تعليق على المنشور ${postId}` }).click();
+  await otherPost.locator(`button[data-post-id="${postId}"][aria-label^="إرسال تعليق"]`).click();
   await expect(otherPost).toContainText('تعليق تكامل حقيقي');
   await expect.poll(async () => (await db.collection(`users/${uids.applicant}/notifications`).get()).docs
     .filter(doc => String(doc.data().type).startsWith('community_')).length).toBe(2);
@@ -585,8 +585,10 @@ test('student plan and recorded ayah progress persist and reach teacher and admi
   await refresh(teacher);
   await teacherRoster(teacher);
   await teacher.getByText(names.applicant, { exact: true }).click();
-  await expect(teacher.getByTestId('teacher-plan-unit')).toHaveText('surahs');
-  await expect(teacher.getByTestId('teacher-plan-mode')).toHaveText('manual');
+  await expect(teacher.getByTestId('teacher-plan-unit')).toHaveAttribute('data-value', 'surahs');
+  await expect(teacher.getByTestId('teacher-plan-unit')).toHaveText('سور');
+  await expect(teacher.getByTestId('teacher-plan-mode')).toHaveAttribute('data-value', 'manual');
+  await expect(teacher.getByTestId('teacher-plan-mode')).toHaveText('يدوي');
   await expect(teacher.getByTestId('teacher-plan-target')).toHaveText('3 آيات');
   await expect(teacher.getByTestId('teacher-recorded-ayahs')).toHaveText('1');
   await checkpoint(teacher, '17-teacher-plan-ayah-progress');

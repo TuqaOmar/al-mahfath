@@ -25,6 +25,7 @@ import { useLanguage } from '../context/LanguageContext';
 import { fetchWithAuth } from '../lib/api';
 import { useDialogDismiss } from '../hooks/useDialogDismiss';
 import { fetchUserPortfolio, saveAyahToPortfolio, makeAyahKey } from '../lib/portfolioService';
+import { arCount } from '../lib/arabicCount';
 
 // Helper to construct initial 604 pages accurately based on user's portfolio
 const buildQuranPagesData = (user) => {
@@ -554,7 +555,7 @@ export const QuranMapPage = ({ onSelectPageForRecitation }) => {
                 textAlign: 'center'
               }}
             >
-              🎯 تعديل التصريح الذاتي: {activeMemorizedCount} صفحة ✏️
+              🎯 تعديل التصريح الذاتي: {arCount(activeMemorizedCount, 'page')} ✏️
             </button>
           </div>
 

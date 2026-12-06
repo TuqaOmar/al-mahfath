@@ -65,7 +65,7 @@ const OnboardingWizard = () => {
     // Unit Type choice: 'pages' | 'juzs' | 'surahs'
     unitType: 'juzs',
     // Current Memorization & Old Review
-    selectedJuzList: [1, 30],
+    selectedJuzList: [],
     juzsMemorized: lang === 'ar' ? 'الجزء 1، الجزء 30' : 'Juz 1, Juz 30',
     customPagesCount: '',
     selectedSurahRange: lang === 'ar' ? 'سورة البقرة وآل عمران' : 'Surah Al-Baqarah & Ali Imran',
@@ -341,7 +341,7 @@ const OnboardingWizard = () => {
                     <BookOpen size={32} />
                   </div>
                   <h2 style={{ fontSize: isMobile ? '22px' : '26px', color: 'var(--text-primary)', marginBottom: '8px' }}>
-                    {lang === 'ar' ? 'أهلاً بك في منصة سَفَر القرآنية 🌿' : 'Welcome to Safar Quran Platform 🌿'}
+                    {lang === 'ar' ? 'أهلاً بك في منصة المحفظ القرآنية 🌿' : 'Welcome to Ma7fath Quran Platform 🌿'}
                   </h2>
                   <p style={{ color: 'var(--text-secondary)', fontSize: '14.5px', lineHeight: 1.6, maxWidth: '540px', margin: '0 auto 20px' }}>
                     {lang === 'ar' 
@@ -494,7 +494,7 @@ const OnboardingWizard = () => {
                     textAlign: isRTL ? 'right' : 'left' 
                   }}>
                     <h3 style={{ fontSize: '14px', fontWeight: 800, color: 'var(--text-primary)', margin: '0 0 4px 0' }}>
-                      {lang === 'ar' ? 'اختر مسارك في سَفَر: هل لديك رمز حلقة من معلمتك؟' : 'Choose your path: Do you have a group code from your teacher?'}
+                      {lang === 'ar' ? 'اختر مسارك في المحفظ: هل لديك رمز حلقة من معلمتك؟' : 'Choose your path: Do you have a group code from your teacher?'}
                     </h3>
                     <p style={{ fontSize: '12px', color: 'var(--text-secondary)', margin: '0 0 14px 0' }}>
                       {lang === 'ar' 
@@ -961,7 +961,7 @@ const OnboardingWizard = () => {
                     {(formData.unitType === 'juzs' || formData.unitType === 'pages') && (
                       <div style={{ marginBottom: '16px' }}>
                         <JuzMultiSelector
-                          selectedJuzs={formData.selectedJuzList || [1, 30]}
+                          selectedJuzs={formData.selectedJuzList || []}
                           onChange={(newList) => {
                             const label = newList.length === 0 
                               ? 'لا يوجد أجزاء مسبقة' 

@@ -25,7 +25,7 @@ import {
   Award,
   Sliders
 } from 'lucide-react';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage, tx } from '../../context/LanguageContext';
 import { AdminPerformanceDashboard } from './AdminPerformanceDashboard';
 import { AdminDistributionView } from './AdminDistributionView';
 import { db, auth } from '../../lib/firebase';
@@ -34,6 +34,7 @@ import { AdminExperienceSettings } from './AdminExperienceSettings';
 import { AdminCommunityView } from './AdminCommunityView';
 import { doc, updateDoc } from 'firebase/firestore';
 import { defaultAvatar } from '../../lib/avatar';
+import { arCount } from '../../lib/arabicCount';
 export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) => {
   const { lang, isRTL } = useLanguage();
 
@@ -100,7 +101,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
       console.error('Error loading users page:', e);
       setUsers([]);
       setUsersPage(prev => ({ ...prev, total: 0, totalPages: 1 }));
-      setUsersError('تعذر تحميل المستخدمين، حاول مرة أخرى.');
+      setUsersError(tx('تعذر تحميل المستخدمين، حاول مرة أخرى.', "Could not load users, please try again."));
     } finally {
       if (requestId === usersRequestRef.current) setUsersLoading(false);
     }
@@ -146,7 +147,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
     if (action === 'remove_admin') {
       // adminCount comes from the server, so it counts admins on every page, not just this one.
       const blocked = user.uid === auth.currentUser?.uid
-        ? 'لا يمكنك إلغاء صلاحية الإدارة عن حسابك أنت؛ اطلب ذلك من مشرف آخر.'
+        ? tx('لا يمكنك إلغاء صلاحية الإدارة عن حسابك أنت؛ اطلب ذلك من مشرف آخر.', "You cannot remove admin rights from your own account; ask another admin.")
         : (usersPage.adminCount <= 1 ? 'لا يمكن إلغاء صلاحية آخر مشرف في المنصة؛ رقِّ مشرفًا آخر أولًا.' : '');
       if (blocked) {
         setActionFeedback({ type: 'error', text: blocked });
@@ -193,7 +194,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
           body: JSON.stringify({ uid: user.uid })
         });
         const result = await response.json();
-        if (!response.ok || !result.success) throw new Error(result.message || 'تعذر تحديث الدور');
+        if (!response.ok || !result.success) throw new Error(result.message || tx('تعذر تحديث الدور', "Could not update the role"));
       }
 
       setActionFeedback({ type: 'success', text: msg });
@@ -262,16 +263,16 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
       }}>
         <div style={{ display: 'flex', gap: '6px', overflowX: 'auto', paddingBottom: '2px' }}>
           {[
-            { id: 'dashboard', label: 'لوحة القيادة', icon: BarChart3 },
-            { id: 'performance', label: 'تحليلات الحفظ والإتقان 📊', icon: BookOpen },
-            { id: 'distribution', label: 'توزيع الطالبات والانتساب 🌿', icon: UserCheck },
-            { id: 'users', label: 'المستخدمون والأدوار', icon: Users },
-            { id: 'teachers', label: 'المعلمات', icon: GraduationCap },
-            { id: 'groups', label: 'المجموعات القرآنية', icon: Layers },
-            { id: 'analytics', label: 'التحليلات والنمو', icon: TrendingUp },
-            { id: 'community', label: 'إدارة المنتدى', icon: MessageSquare },
-            { id: 'badges', label: 'الأوسمة والمكافآت', icon: Award },
-            { id: 'experience', label: 'ظهور المجتمع والأوسمة', icon: Sliders }
+            { id: 'dashboard', label: tx('لوحة القيادة', "Dashboard"), icon: BarChart3 },
+            { id: 'performance', label: tx('تحليلات الحفظ والإتقان 📊', "Memorization & mastery analytics 📊"), icon: BookOpen },
+            { id: 'distribution', label: tx('توزيع الطالبات والانتساب 🌿', "Student distribution & enrollment 🌿"), icon: UserCheck },
+            { id: 'users', label: tx('المستخدمون والأدوار', "Users & roles"), icon: Users },
+            { id: 'teachers', label: tx('المعلمات', "Teachers"), icon: GraduationCap },
+            { id: 'groups', label: tx('المجموعات القرآنية', "Quran circles"), icon: Layers },
+            { id: 'analytics', label: tx('التحليلات والنمو', "Analytics & growth"), icon: TrendingUp },
+            { id: 'community', label: tx('إدارة المنتدى', "Forum moderation"), icon: MessageSquare },
+            { id: 'badges', label: tx('الأوسمة والمكافآت', "Badges & rewards"), icon: Award },
+            { id: 'experience', label: tx('ظهور المجتمع والأوسمة', "Community & badge visibility"), icon: Sliders }
           ].map((tab) => {
             const isActive = currentTab === tab.id;
             const Icon = tab.icon;
@@ -323,7 +324,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
           }}
         >
           <RefreshCw size={14} className={loading ? 'animate-spin' : ''} />
-          <span>تحديث الإحصائيات</span>
+          <span>{tx("تحديث الإحصائيات", "Refresh statistics")}</span>
         </button>
       </div>
 
@@ -354,13 +355,13 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
             border: '1px solid rgba(255, 255, 255, 0.1)'
           }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: 'rgba(255, 255, 255, 0.1)', padding: '4px 12px', borderRadius: '16px', fontSize: '12px', fontWeight: 600, marginBottom: '8px' }}>
-              <ShieldCheck size={14} color="#10B981" /> مركز إدارة منصة سَفَر القرآنية
+              <ShieldCheck size={14} color="#10B981" /> {tx("مركز إدارة منصة المحفظ القرآنية", "Ma7fath platform admin center")}
             </div>
             <h1 style={{ margin: '0 0 6px 0', fontSize: '24px', fontWeight: 800 }}>
-              نظرة عامة على المنصة والإحصائيات اللحظية 📊
+              {tx("نظرة عامة على المنصة والإحصائيات اللحظية 📊", "Platform overview and live statistics 📊")}
             </h1>
             <p style={{ margin: 0, fontSize: '14px', color: '#94A3B8', lineHeight: 1.5 }}>
-              بيانات موثوقة ومحدثة لحظياً تعكس النشاط الفعلي لجميع أعضاء المنصة والمجموعات.
+              {tx("بيانات موثوقة ومحدثة لحظياً تعكس النشاط الفعلي لجميع أعضاء المنصة والمجموعات.", "Reliable, live data reflecting real activity across all members and circles.")}
             </p>
           </div>
 
@@ -372,57 +373,57 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
           }}>
             <div style={{ padding: '20px', borderRadius: '20px', background: 'var(--bg-surface)', border: '1px solid var(--glass-border)', boxShadow: 'var(--shadow-soft)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)', fontWeight: 600 }}>إجمالي المسجلين</span>
+                <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)', fontWeight: 600 }}>{tx("إجمالي المسجلين", "Total registered")}</span>
                 <Users size={18} color="#3B82F6" />
               </div>
               <div style={{ fontSize: '28px', fontWeight: 800, color: 'var(--text-primary)' }}>
                 {stats.totalRegisteredUsers.toLocaleString()}
               </div>
-              <span style={{ fontSize: '11.5px', color: '#10B981', fontWeight: 600 }}>مستخدمين مسجلين بالمنصة</span>
+              <span style={{ fontSize: '11.5px', color: '#10B981', fontWeight: 600 }}>{tx("مستخدمين مسجلين بالمنصة", "Users registered on the platform")}</span>
             </div>
 
             <div style={{ padding: '20px', borderRadius: '20px', background: 'var(--bg-surface)', border: '1px solid var(--glass-border)', boxShadow: 'var(--shadow-soft)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)', fontWeight: 600 }}>أعضاء سَفَر (في المجموعات)</span>
+                <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)', fontWeight: 600 }}>{tx("أعضاء الحلقات", "Circle members")}</span>
                 <Sparkles size={18} color="#10B981" />
               </div>
               <div style={{ fontSize: '28px', fontWeight: 800, color: '#10B981' }}>
                 {stats.safarMembers.toLocaleString()}
               </div>
-              <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>منضمون لمجموعات رسمية</span>
+              <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>{tx("منضمون لمجموعات رسمية", "Enrolled in official circles")}</span>
             </div>
 
             <div style={{ padding: '20px', borderRadius: '20px', background: 'var(--bg-surface)', border: '1px solid var(--glass-border)', boxShadow: 'var(--shadow-soft)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)', fontWeight: 600 }}>المعلمات والكوادر</span>
+                <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)', fontWeight: 600 }}>{tx("المعلمات والكوادر", "Teachers & staff")}</span>
                 <GraduationCap size={18} color="#8B5CF6" />
               </div>
               <div style={{ fontSize: '28px', fontWeight: 800, color: '#8B5CF6' }}>
                 {stats.teachersCount.toLocaleString()}
               </div>
-              <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>معلمة معتمدة تشرف على المجموعات</span>
+              <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>{tx("معلمة معتمدة تشرف على المجموعات", "Approved teachers supervising circles")}</span>
             </div>
 
             <div style={{ padding: '20px', borderRadius: '20px', background: 'var(--bg-surface)', border: '1px solid var(--glass-border)', boxShadow: 'var(--shadow-soft)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)', fontWeight: 600 }}>الحفاظ المستقلون</span>
+                <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)', fontWeight: 600 }}>{tx("الحفاظ المستقلون", "Independent memorizers")}</span>
                 <BookOpen size={18} color="#F59E0B" />
               </div>
               <div style={{ fontSize: '28px', fontWeight: 800, color: '#F59E0B' }}>
                 {stats.independentUsers.toLocaleString()}
               </div>
-              <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>يحفظون دون التقيد بمجموعة</span>
+              <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>{tx("يحفظون دون التقيد بمجموعة", "Memorizing without a circle")}</span>
             </div>
 
             <div style={{ padding: '20px', borderRadius: '20px', background: 'var(--bg-surface)', border: '1px solid var(--glass-border)', boxShadow: 'var(--shadow-soft)' }}>
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)', fontWeight: 600 }}>المجموعات القرآنية</span>
+                <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)', fontWeight: 600 }}>{tx("المجموعات القرآنية", "Quran circles")}</span>
                 <Layers size={18} color="#06B6D4" />
               </div>
               <div style={{ fontSize: '28px', fontWeight: 800, color: '#06B6D4' }}>
                 {stats.groupsCount.toLocaleString()}
               </div>
-              <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>مجموعة نشطة برمز دعوة</span>
+              <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>{tx("مجموعة نشطة برمز دعوة", "Active circle with an invite code")}</span>
             </div>
           </div>
 
@@ -435,44 +436,44 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
             boxShadow: 'var(--shadow-soft)'
           }}>
             <h3 style={{ margin: '0 0 16px 0', fontSize: '17px', fontWeight: 800, color: 'var(--text-primary)' }}>
-              مؤشرات التفاعل والنشاط اللحظي (Engagement)
+              {tx("مؤشرات التفاعل والنشاط اللحظي (Engagement)", "Engagement indicators (live)")}
             </h3>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '12px' }}>
               <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
-                <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>النشطون اليوم</span>
+                <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("النشطون اليوم", "Active today")}</span>
                 <strong data-testid="admin-active-today" style={{ fontSize: '20px', color: '#10B981' }}>{realTime.activeToday.toLocaleString()}</strong>
-                <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>لديهم نشاط قرآني محفوظ اليوم بتوقيت عمّان</span>
+                <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("لديهم نشاط قرآني محفوظ اليوم بتوقيت عمّان", "Have saved Quran activity today (Amman time)")}</span>
               </div>
 
               <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
-                <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>النشطون هذا الأسبوع</span>
+                <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("النشطون هذا الأسبوع", "Active this week")}</span>
                 <strong data-testid="admin-active-week" style={{ fontSize: '20px', color: '#3B82F6' }}>{realTime.activeThisWeek.toLocaleString()}</strong>
-                <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>لديهم نشاط قرآني محفوظ خلال 7 أيام</span>
+                <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("لديهم نشاط قرآني محفوظ خلال 7 أيام", "Have saved Quran activity in the last 7 days")}</span>
               </div>
 
               <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
-                <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>تسجيلات جديدة (7 أيام)</span>
+                <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("تسجيلات جديدة (7 أيام)", "New sign-ups (7 days)")}</span>
                 <strong style={{ fontSize: '20px', color: '#8B5CF6' }}>+{realTime.newRegistrationsWeek}</strong>
-                <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>حساب جديد تم إنشاؤه</span>
+                <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("حساب جديد تم إنشاؤه", "New accounts created")}</span>
               </div>
 
               <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
-                <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>انضمام لحلقة (7 أيام)</span>
+                <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("انضمام لحلقة (7 أيام)", "Circle joins (7 days)")}</span>
                 <strong style={{ fontSize: '20px', color: 'var(--primary)' }}>+{realTime.newGroupJoinsWeek}</strong>
-                <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>عضويات نشطة أُنشئت أو نُقلت خلال 7 أيام</span>
+                <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("عضويات نشطة أُنشئت أو نُقلت خلال 7 أيام", "Active memberships created or moved in the last 7 days")}</span>
               </div>
 
               <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
-                <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>معلمات نشطات</span>
+                <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("معلمات نشطات", "Active teachers")}</span>
                 <strong style={{ fontSize: '20px', color: '#10B981' }}>{realTime.activeTeachers} / {stats.teachersCount}</strong>
-                <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>راجعن جلسة واحدة على الأقل خلال 7 أيام</span>
+                <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("راجعن جلسة واحدة على الأقل خلال 7 أيام", "Reviewed at least one session in the last 7 days")}</span>
               </div>
 
               <div style={{ padding: '14px', borderRadius: '14px', background: 'var(--bg-color)', border: '1px solid var(--glass-border)' }}>
-                <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>حلقات نشطة</span>
+                <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("حلقات نشطة", "Active circles")}</span>
                 <strong style={{ fontSize: '20px', color: '#06B6D4' }}>{realTime.activeGroups} / {stats.groupsCount}</strong>
-                <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>لها طالبة ذات نشاط قرآني خلال 7 أيام</span>
+                <span style={{ fontSize: '10.5px', color: 'var(--text-secondary)', display: 'block' }}>{tx("لها طالبة ذات نشاط قرآني خلال 7 أيام", "Have a student with Quran activity in the last 7 days")}</span>
               </div>
             </div>
           </div>
@@ -496,12 +497,12 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
             <div>
               <h2 style={{ margin: '0 0 4px 0', fontSize: '20px', fontWeight: 800, color: 'var(--text-primary)' }}>
-                {currentTab === 'teachers' ? 'سجل المعلمات المعتمدات' : 'إدارة المستخدمين والأدوار'}
+                {currentTab === 'teachers' ? tx('سجل المعلمات المعتمدات', "Approved teachers") : tx('إدارة المستخدمين والأدوار', "Users and roles")}
               </h2>
               <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-secondary)' }}>
                 {currentTab === 'teachers'
-                  ? 'عرض المعلمات والحلقات التابعة لهن وصلاحيات الإشراف'
-                  : 'البحث عن أي مستخدم بالاسم أو البريد الإلكتروني وإسناد أو تعديل الأدوار'}
+                  ? tx('عرض المعلمات والحلقات التابعة لهن وصلاحيات الإشراف', "Teachers, their circles and supervision rights")
+                  : tx('البحث عن أي مستخدم بالاسم أو البريد الإلكتروني وإسناد أو تعديل الأدوار', "Find any user by name or email and assign or change roles")}
               </p>
             </div>
           </div>
@@ -531,7 +532,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
               />
               <input
                 type="text"
-                placeholder="البحث بالاسم أو البريد الإلكتروني..."
+                placeholder={tx("البحث بالاسم أو البريد الإلكتروني...", "Search by name or email...")}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 style={{
@@ -552,12 +553,12 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
             {currentTab !== 'teachers' && (
               <div style={{ display: 'flex', gap: '8px', overflowX: 'auto', paddingBottom: '2px' }}>
                 {[
-                  { id: 'all', label: 'الكل' },
-                  { id: 'safar_member', label: 'أعضاء سَفَر 👥' },
-                  { id: 'independent', label: 'حفاظ مستقلون 📖' },
-                  { id: 'teacher', label: 'المعلمات 👩‍🏫' },
-                  { id: 'active', label: 'نشطون 🟢' },
-                  { id: 'inactive', label: 'غير نشطين 🔴' }
+                  { id: 'all', label: tx('الكل', "All") },
+                  { id: 'safar_member', label: tx('أعضاء الحلقات 👥', "Circle members 👥") },
+                  { id: 'independent', label: tx('حفاظ مستقلون 📖', "Independent memorizers 📖") },
+                  { id: 'teacher', label: tx('المعلمات 👩‍🏫', "Teachers 👩‍🏫") },
+                  { id: 'active', label: tx('نشطون 🟢', "Active 🟢") },
+                  { id: 'inactive', label: tx('غير نشطين 🔴', "Inactive 🔴") }
                 ].map((f) => {
                   const isActive = userFilter === f.id;
                   return (
@@ -587,7 +588,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
           {/* Users List Table / Cards */}
           {usersLoading && users.length === 0 ? (
             <div style={{ padding: '40px', textAlign: 'center', color: 'var(--text-secondary)' }}>
-              جاري جلب البيانات...
+              {tx("جاري جلب البيانات...", "Loading data...")}
             </div>
           ) : usersError ? (
             <div data-testid="admin-users-error" style={{ padding: '24px', textAlign: 'center', color: '#EF4444', background: 'var(--bg-surface)', borderRadius: '18px', border: '1px solid var(--glass-border)' }}>
@@ -596,8 +597,8 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
           ) : users.length === 0 ? (
             <div style={{ padding: '40px', textAlign: 'center', background: 'var(--bg-surface)', borderRadius: '18px', border: '1px solid var(--glass-border)' }}>
               <Users size={40} color="var(--text-secondary)" style={{ margin: '0 auto 12px auto' }} />
-              <h4 style={{ margin: '0 0 6px 0', color: 'var(--text-primary)' }}>لم يتم العثور على أي مستخدمين</h4>
-              <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-secondary)' }}>تأكد من صيغة البحث أو الفلتر المختار.</p>
+              <h4 style={{ margin: '0 0 6px 0', color: 'var(--text-primary)' }}>{tx("لم يتم العثور على أي مستخدمين", "No users found")}</h4>
+              <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-secondary)' }}>{tx("تأكد من صيغة البحث أو الفلتر المختار.", "Check the search text or the selected filter.")}</p>
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -642,7 +643,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                             background: isAdmin ? '#EF444415' : (isTeacher ? '#8B5CF618' : '#10B98118'),
                             color: isAdmin ? '#EF4444' : (isTeacher ? '#8B5CF6' : '#10B981')
                           }}>
-                            {isAdmin ? 'مدير المنصة 👑' : (isTeacher ? 'معلمة 👩‍🏫' : (isSafar ? 'عضوة في سَفَر 🌸' : 'حافظ مستقل 📖'))}
+                            {isAdmin ? tx('مدير المنصة 👑', "Platform admin 👑") : (isTeacher ? tx('معلمة 👩‍🏫', "Teacher 👩‍🏫") : (isSafar ? tx('عضوة في حلقة 🌸', "Circle member 🌸") : tx('حافظ مستقل 📖', "Independent memorizer 📖")))}
                           </span>
                         </div>
 
@@ -652,7 +653,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
 
                         {isSafar && u.groupName && (
                           <div style={{ fontSize: '11px', color: 'var(--primary)', marginTop: '2px', fontWeight: 600 }}>
-                            الحلقة: {u.groupName}
+                            {tx("الحلقة:", "Circle:")} {u.groupName}
                           </div>
                         )}
                       </div>
@@ -661,10 +662,10 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                     {/* Progress / Activity */}
                     <div style={{ display: 'flex', alignItems: 'center', gap: '16px', fontSize: '12.5px', color: 'var(--text-secondary)' }}>
                       <div>
-                        تصريح ذاتي: <strong style={{ color: 'var(--text-primary)' }}>{declaredPages(u).length} صفحة</strong>
+                        {tx("تصريح ذاتي:", "Self-declared:")} <strong style={{ color: 'var(--text-primary)' }}>{arCount(declaredPages(u).length, 'page')}</strong>
                       </div>
                       <div>
-                        الحالة: <span style={{ color: u.status === 'active' ? '#10B981' : '#F59E0B', fontWeight: 600 }}>{u.status === 'active' ? 'نشط 🟢' : 'غير نشط هذا الأسبوع 🟡'}</span>
+                        {tx("الحالة:", "Status:")} <span style={{ color: u.status === 'active' ? '#10B981' : '#F59E0B', fontWeight: 600 }}>{u.status === 'active' ? tx('نشط 🟢', "Active 🟢") : tx('غير نشط هذا الأسبوع 🟡', "Inactive this week 🟡")}</span>
                       </div>
                     </div>
 
@@ -687,7 +688,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                         }}
                       >
                         <Eye size={14} />
-                        <span>الملف</span>
+                        <span>{tx("الملف", "Profile")}</span>
                       </button>
 
                       {/* Assign Admin Button */}
@@ -709,7 +710,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                           }}
                         >
                           <ShieldCheck size={14} />
-                          <span>ترقية لمدير</span>
+                          <span>{tx("ترقية لمدير", "Make admin")}</span>
                         </button>
                       ) : (
                         <button
@@ -729,7 +730,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                           }}
                         >
                           <UserX size={14} />
-                          <span>سحب الإدارة</span>
+                          <span>{tx("سحب الإدارة", "Remove admin")}</span>
                         </button>
                       )}
 
@@ -753,7 +754,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                             }}
                           >
                             <UserX size={14} />
-                            <span>إلغاء صفة معلمة</span>
+                            <span>{tx("إلغاء صفة معلمة", "Remove teacher role")}</span>
                           </button>
                         ) : (
                           <button
@@ -773,7 +774,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                             }}
                           >
                             <GraduationCap size={14} />
-                            <span>تعيين كمعلمة</span>
+                            <span>{tx("تعيين كمعلمة", "Make teacher")}</span>
                           </button>
                         )
                       )}
@@ -788,16 +789,16 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
           {!usersError && usersPage.total > 0 && (
             <div data-testid="admin-users-pagination" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px', fontSize: '13px', color: 'var(--text-secondary)' }}>
               <span data-testid="admin-users-total">
-                عرض {(usersPage.page - 1) * usersPage.pageSize + 1}–{Math.min(usersPage.page * usersPage.pageSize, usersPage.total)} من أصل <strong style={{ color: 'var(--text-primary)' }}>{usersPage.total}</strong> مستخدم
+                {tx("عرض", "Showing")} {(usersPage.page - 1) * usersPage.pageSize + 1}–{Math.min(usersPage.page * usersPage.pageSize, usersPage.total)} {tx("من أصل", "of")} <strong style={{ color: 'var(--text-primary)' }}>{usersPage.total}</strong> {tx("مستخدم", "User")}
               </span>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 {[
-                  { id: 'prev', label: 'السابق', target: usersPage.page - 1, disabled: usersPage.page <= 1 },
-                  { id: 'next', label: 'التالي', target: usersPage.page + 1, disabled: usersPage.page >= usersPage.totalPages }
+                  { id: 'prev', label: tx('السابق', "Previous"), target: usersPage.page - 1, disabled: usersPage.page <= 1 },
+                  { id: 'next', label: tx('التالي', "Next"), target: usersPage.page + 1, disabled: usersPage.page >= usersPage.totalPages }
                 ].map(button => (
                   <React.Fragment key={button.id}>
                     {button.id === 'next' && (
-                      <span>صفحة {usersPage.page} من {usersPage.totalPages}</span>
+                      <span>{tx("صفحة", "Page")} {usersPage.page} {tx("من", "of")} {usersPage.totalPages}</span>
                     )}
                     <button
                       data-testid={`admin-users-${button.id}`}
@@ -832,10 +833,10 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px' }}>
             <div>
               <h2 style={{ margin: '0 0 4px 0', fontSize: '20px', fontWeight: 800, color: 'var(--text-primary)' }}>
-                إدارة الحلقات والمجموعات ({groups.length} حلقة)
+                {tx("إدارة الحلقات والمجموعات (", "Circles and groups (")}{groups.length} {tx("حلقة)", "circles)")}
               </h2>
               <p style={{ margin: 0, fontSize: '13px', color: 'var(--text-secondary)' }}>
-                قائمة الحلقات المسجلة في منصة سَفَر ورموز الانضمام والمعلمات المشرفات عليها
+                {tx("قائمة الحلقات المسجلة في منصة المحفظ ورموز الانضمام والمعلمات المشرفات عليها", "Circles registered on Ma7fath, their join codes and supervising teachers")}
               </p>
             </div>
             {/* Group creation lives in the distribution tab; admins look for it here first. */}
@@ -861,13 +862,13 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
               }}
             >
               <Layers size={16} />
-              <span>إنشاء حلقة جديدة</span>
+              <span>{tx("إنشاء حلقة جديدة", "Create a new circle")}</span>
             </button>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
             {groups.length === 0 ? (
-              <div style={{ color: 'var(--text-secondary)' }}>لا توجد مجموعات حالياً.</div>
+              <div style={{ color: 'var(--text-secondary)' }}>{tx("لا توجد مجموعات حالياً.", "No groups yet.")}</div>
             ) : (
               groups.map((grp) => (
                 <div
@@ -884,24 +885,24 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <h4 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: 'var(--text-primary)' }}>{grp.name || 'بدون اسم'}</h4>
+                    <h4 style={{ margin: 0, fontSize: '16px', fontWeight: 800, color: 'var(--text-primary)' }}>{grp.name || tx('بدون اسم', "Untitled")}</h4>
                     <span style={{ fontSize: '11px', fontWeight: 700, padding: '3px 8px', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.12)', color: 'var(--primary)' }}>
-                      نشطة
+                      {tx("نشطة", "Active")}
                     </span>
                   </div>
 
                   <div style={{ fontSize: '12.5px', color: 'var(--text-secondary)' }}>
-                    المعلمة: <strong style={{ color: 'var(--text-primary)' }}>{grp.teacherName || 'غير محدد'}</strong>
+                    {tx("المعلمة:", "Teacher:")} <strong style={{ color: 'var(--text-primary)' }}>{grp.teacherName || tx('غير محدد', "Not set")}</strong>
                   </div>
 
                   <div style={{ padding: '8px 12px', borderRadius: '10px', background: 'var(--bg-color)', border: '1px dashed var(--primary)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>رمز الحلقة:</span>
-                    <strong style={{ fontSize: '14px', color: 'var(--primary)' }} data-testid="group-code">{grp.code || 'غير متاح'}</strong>
+                    <span style={{ fontSize: '11.5px', color: 'var(--text-secondary)' }}>{tx("رمز الحلقة:", "Circle code:")}</span>
+                    <strong style={{ fontSize: '14px', color: 'var(--primary)' }} data-testid="group-code">{grp.code || tx('غير متاح', "N/A")}</strong>
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px', color: 'var(--text-secondary)' }}>
-                    <span data-testid={`admin-group-count-${grp.id}`}>عدد الطالبات: {grp.studentsCount ?? 0}</span>
-                    <span>المقرر: {grp.targetJuz || 'غير محدد'}</span>
+                    <span data-testid={`admin-group-count-${grp.id}`}>{tx("عدد الطالبات:", "Students:")} {grp.studentsCount ?? 0}</span>
+                    <span>{tx("المقرر:", "Scope:")} {grp.targetJuz || tx('غير محدد', "Not set")}</span>
                   </div>
                 </div>
               ))
@@ -915,22 +916,22 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
         <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div style={{ padding: '24px', borderRadius: '22px', background: 'var(--bg-surface)', border: '1px solid var(--glass-border)' }}>
             <h3 style={{ margin: '0 0 12px 0', fontSize: '18px', fontWeight: 800, color: 'var(--text-primary)' }}>
-              تحليلات النمو والانتظام عبر المنصة
+              {tx("تحليلات النمو والانتظام عبر المنصة", "Growth and consistency analytics")}
             </h3>
             <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', lineHeight: 1.6, margin: '0 0 20px 0' }}>
-              معدل نمو المشتركين والتزام الحلقات بتسميع الأوراد اليومية باستخدام محرك الذكاء الاصطناعي الصوتي.
+              {tx("معدل نمو المشتركين والتزام الحلقات بتسميع الأوراد اليومية باستخدام محرك الذكاء الاصطناعي الصوتي.", "Subscriber growth and how consistently circles recite their daily wird with the AI voice engine.")}
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }}>
               <div style={{ padding: '16px', borderRadius: '16px', background: 'var(--bg-color)' }}>
-                <span style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block' }}>معدل إكمال الأوراد الأسبوعية</span>
-                <strong style={{ fontSize: '24px', color: '#10B981', display: 'block', margin: '4px 0' }}>غير متاح</strong>
-                <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>لا يوجد سجل موحد للأوراد المكتملة حاليًا</span>
+                <span style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block' }}>{tx("معدل إكمال الأوراد الأسبوعية", "Weekly wird completion rate")}</span>
+                <strong style={{ fontSize: '24px', color: '#10B981', display: 'block', margin: '4px 0' }}>{tx("غير متاح", "N/A")}</strong>
+                <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>{tx("لا يوجد سجل موحد للأوراد المكتملة حاليًا", "There is no unified record of completed wirds yet")}</span>
               </div>
               <div style={{ padding: '16px', borderRadius: '16px', background: 'var(--bg-color)' }}>
-                <span style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block' }}>جلسات التسميع الصوتي شهرياً</span>
+                <span style={{ fontSize: '12px', color: 'var(--text-secondary)', display: 'block' }}>{tx("جلسات التسميع الصوتي شهرياً", "Monthly voice recitation sessions")}</span>
                 <strong data-testid="admin-monthly-activities" style={{ fontSize: '24px', color: '#3B82F6', display: 'block', margin: '4px 0' }}>{realTime.monthlyActivities.toLocaleString()}</strong>
-                <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>محاولة تسميع محفوظة خلال آخر 30 يومًا</span>
+                <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>{tx("محاولة تسميع محفوظة خلال آخر 30 يومًا", "Saved recitation attempts in the last 30 days")}</span>
               </div>
             </div>
           </div>
@@ -982,20 +983,20 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
             </div>
 
             <h3 style={{ fontSize: '18px', fontWeight: 800, color: 'var(--text-primary)', textAlign: 'center', margin: '0 0 8px 0' }}>
-              {confirmTeacherModal.action === 'assign_admin' ? 'ترقية إلى مدير' 
-                : confirmTeacherModal.action === 'remove_admin' ? 'إلغاء صفة الإدارة'
-                : confirmTeacherModal.action === 'assign' ? 'إسناد صفة معلمة' 
-                : 'إلغاء صفة معلمة'}
+              {confirmTeacherModal.action === 'assign_admin' ? tx('ترقية إلى مدير', "Make admin") 
+                : confirmTeacherModal.action === 'remove_admin' ? tx('إلغاء صفة الإدارة', "Remove admin role")
+                : confirmTeacherModal.action === 'assign' ? tx('إسناد صفة معلمة', "Assign teacher role") 
+                : tx('إلغاء صفة معلمة', "Remove teacher role")}
             </h3>
 
             <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', textAlign: 'center', lineHeight: 1.6, margin: '0 0 20px 0' }}>
               {confirmTeacherModal.action === 'assign_admin'
-                ? `هل أنت متأكد من ترقية "${confirmTeacherModal.user.name}" إلى مدير؟ سيملك كامل الصلاحيات.`
+                ? tx(`هل أنت متأكد من ترقية "${confirmTeacherModal.user.name}" إلى مدير؟ سيملك كامل الصلاحيات.`, `Are you sure you want to make "${confirmTeacherModal.user.name}" an admin? They will have full permissions.`)
                 : confirmTeacherModal.action === 'remove_admin'
-                ? `هل أنت متأكد من سحب صلاحيات الإدارة من "${confirmTeacherModal.user.name}"؟`
+                ? tx(`هل أنت متأكد من سحب صلاحيات الإدارة من "${confirmTeacherModal.user.name}"؟`, `Are you sure you want to remove admin rights from "${confirmTeacherModal.user.name}"?`)
                 : confirmTeacherModal.action === 'assign'
-                ? `هل أنت متأكد من تعيين "${confirmTeacherModal.user.name}" كمعلمة؟ ستتمكن المعلمة من إنشاء الحلقات، متابعة الطالبات، وإصدار التقارير.`
-                : `هل أنت متأكد من إلغاء صفة معلمة عن "${confirmTeacherModal.user.name}"؟ سيعود الحساب إلى طالب/حافظ مستقل.`}
+                ? tx(`هل أنت متأكد من تعيين "${confirmTeacherModal.user.name}" كمعلمة؟ ستتمكن المعلمة من إنشاء الحلقات، متابعة الطالبات، وإصدار التقارير.`, `Are you sure you want to make "${confirmTeacherModal.user.name}" a teacher? Teachers can create circles, follow students and issue reports.`)
+                : tx(`هل أنت متأكد من إلغاء صفة معلمة عن "${confirmTeacherModal.user.name}"؟ سيعود الحساب إلى طالب/حافظ مستقل.`, `Are you sure you want to remove the teacher role from "${confirmTeacherModal.user.name}"? The account goes back to an independent student.`)}
             </p>
 
             <div style={{ display: 'flex', gap: '10px' }}>
@@ -1013,7 +1014,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                   cursor: 'pointer'
                 }}
               >
-                إلغاء
+                {tx("إلغاء", "Cancel")}
               </button>
 
               <button
@@ -1030,7 +1031,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                   cursor: 'pointer'
                 }}
               >
-                تأكيد العملية
+                {tx("تأكيد العملية", "Confirm")}
               </button>
             </div>
           </div>
@@ -1061,7 +1062,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
             padding: '24px'
           }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: 'var(--text-primary)' }}>ملف المستخدم</h3>
+              <h3 style={{ margin: 0, fontSize: '18px', fontWeight: 800, color: 'var(--text-primary)' }}>{tx("ملف المستخدم", "User profile")}</h3>
               <button
                 onClick={() => setSelectedUserForProfile(null)}
                 style={{ background: 'none', border: 'none', color: 'var(--text-secondary)', cursor: 'pointer' }}
@@ -1082,22 +1083,22 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                 </h4>
                 <div style={{ fontSize: '12.5px', color: 'var(--text-secondary)' }}>{selectedUserForProfile.email}</div>
                 <div style={{ fontSize: '11.5px', color: 'var(--primary)', fontWeight: 600, marginTop: '2px' }}>
-                  الدور: {selectedUserForProfile.role}
+                  {tx("الدور:", "Role:")} {selectedUserForProfile.role}
                 </div>
               </div>
             </div>
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '20px' }}>
               <div style={{ padding: '12px', borderRadius: '12px', background: 'var(--bg-color)' }}>
-                <span style={{ fontSize: '11px', color: 'var(--text-secondary)', display: 'block' }}>عضوية سَفَر:</span>
+                <span style={{ fontSize: '11px', color: 'var(--text-secondary)', display: 'block' }}>{tx("عضوية الحلقات:", "Circle membership:")}</span>
                 <strong style={{ fontSize: '13.5px', color: 'var(--text-primary)' }}>
-                  {selectedUserForProfile.isSafarMember ? 'نعم (في حلقة)' : 'حافظ مستقل'}
+                  {selectedUserForProfile.isSafarMember ? tx('نعم (في حلقة)', "Yes (in a circle)") : tx('حافظ مستقل', "Independent memorizer")}
                 </strong>
               </div>
               <div style={{ padding: '12px', borderRadius: '12px', background: 'var(--bg-color)' }}>
-                <span style={{ fontSize: '11px', color: 'var(--text-secondary)', display: 'block' }}>الحلقة التابعة:</span>
+                <span style={{ fontSize: '11px', color: 'var(--text-secondary)', display: 'block' }}>{tx("الحلقة التابعة:", "Circle:")}</span>
                 <strong style={{ fontSize: '13.5px', color: 'var(--text-primary)' }}>
-                  {selectedUserForProfile.groupName || 'لا يوجد'}
+                  {selectedUserForProfile.groupName || tx('لا يوجد', "None")}
                 </strong>
               </div>
             </div>
@@ -1116,7 +1117,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                 cursor: 'pointer'
               }}
             >
-              إغلاق
+              {tx("إغلاق", "Close")}
             </button>
           </div>
         </div>

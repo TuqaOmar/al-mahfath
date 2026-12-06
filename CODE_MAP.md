@@ -1,7 +1,7 @@
 # CODE_MAP — خريطة كود محفظ AI
 
 > مولّدة آليًا (AST) + شرح يدوي. اقرأ هذا الملف **قبل** فتح الكود: يكفي غالبًا لمعرفة أين تعدّل.
-> الأسهم حقيقية من الكود (imports / re_exports / calls_api). آخر تحديث: 2026-11-15. إن تغيّر الكود كثيرًا أعد توليدها.
+> الأسهم حقيقية من الكود (imports / re_exports / calls_api). آخر تحديث: 2026-12-06. إن تغيّر الكود كثيرًا أعد توليدها.
 
 ## ملخص المعمارية
 - **العميل**: React 19 + Vite في `src/`. الدخول `src/main.jsx` → `App.jsx` → صفحات/تبويبات. الحالة عبر Contexts (`AuthContext`, `LanguageContext`, `ThemeContext`, `NotificationContext`).
@@ -11,6 +11,7 @@
 
 ## العيوب المكتشفة
 ### 🐞 خلل (0)
+- أُغلقت في 2026-12-06 (فحص 5 ديسمبر، MFT-101..114): المحرك لا يوحّد ترتيب الشدة والحركة (النص الصحيح بصيغة NFC كان 81–89%)، الصوت يفشل كليًا عند تعطّل Gemini/Whisper مع وجود نص المتصفح، «لم تبدأ التسميع بعد» مع وجود تدريب، خيار «بدون معلمة» في إنشاء حلقة يرجع 400، ملف الطالبة عند المعلمة بلا dialog/Escape وتبويباته تنضغط، قائمة التوزيع تضم المعلمات، الاسم غير موحّد (سَفَر/محفظ AI ← المحفظ)، المعالج يحدد الجزء 1 و30 افتراضيًا، طلب الخطة يرجع 404 ويتكرر، التفسير يقرأ الرد دون res.ok، صيغ الأعداد، معرّف المنشور في اسم زر الإعجاب، أصفار الرسم فوق التواريخ.
 - أُغلقت في 2026-12-02 (فحصا 26 و29 نوفمبر): خطأ الدخول يغلق النافذة (AuthContext)، قراءة رموز الحلقات لأي حساب (firestore.rules)، أصفار وهمية في لوحة المشرف، صفحة بيضاء لأي رابط غير موجود (NotFound)، خانة رقم الصفحة ترفض الأرقام العربية وتتجاهل خارج المدى، حد «غير نشطة» عند اليوم 7، og:image نسبي، صورة dicebear الخارجية، تباين الأزرار الخضراء، إطار التركيز المخفي، نافذة الملف الشخصي بلا dialog، قوائم select بلا اسم.
 
 ### ⧉ تكرار (0)
@@ -20,7 +21,7 @@
 - حُذفت في 2026-11-15 كل الملفات الميتة (16 ملفًا + AdminPanel + NotificationManager + `server/db.json` و`safar_data.json` وسكربت حصر العضويات القديم + `public/mock-google-login.html`).
 
 ### 🌐 غير مترجم (معروف)
-- بوابتا المعلمة والمشرف (`src/components/admin/*`, `src/components/teacher/*`) عربية في معظمها؛ شاشات الطالب والصفحات العامة مترجمة.
+- تُرجمت في 2026-12-06 بوابتا المعلمة والمشرف وMyPlanManager وFiveFortressesPlan وLearningStyleProfiler عبر tx('عربي', 'English'). يبقى عربيًا عمدًا: الأسماء والبيانات المخزنة (قيم الخيارات، أوصاف الأوسمة، نص طلب المساعد) وأسماء الأجزاء والسور. أي نص عربي جديد في الواجهة يُكتب داخل tx().
 
 ## خريطة طلبات API (عميل → ملف الخادم)
 - `src/components/AiAssistant.jsx` → `server/index.js`
@@ -99,7 +100,7 @@ _سياقات، Firebase، api، ترجمة، عناصر UI عامة — يست�
 - **لماذا:** التطبيق ثنائي اللغة وعربي أولًا؛ اتجاه RTL يجب أن يُضبط على مستوى المستند لا المكوّن.
 - **متى:** عند الإقلاع وعند كل تغيير لغة.
 - **إن تعطّل:** useLanguage ترمي خطأ خارج المزوّد → تنهار أي شاشة تستخدمه.
-- **انتبه:** معظم المكوّنات تكتب نصوصها العربية مباشرة ولا تستخدم t()، فتغيير اللغة لا يترجم كل شيء.
+- **انتبه:** يصدّر tx(ar, en) للنص الثنائي داخل المكوّنات؛ يقرأ متغيرًا يُحدَّث أثناء رسم المزوّد، فلا تستدعه على مستوى الوحدة (ثابت خارج الدوال) لأنه يُقيَّم مرة واحدة باللغة الأولى. | بعض المكوّنات ما زالت تكتب ternary (isRTL ? 'عربي' : 'English') — كلاهما صحيح.
 - **يستخدم:** ar.js, en.js
 - **يستخدمه:** AppUpdatePrompt.jsx, AuthModal.jsx, BottomNavBar.jsx, CelebrationOverlay.jsx, DocumentationModal.jsx, FiveFortressesPlan.jsx, FiveFortressesVisualMap.jsx, JuzMultiSelector.jsx, LearningStyleProfiler.jsx, MindMapsView.jsx, MoreToolsModal.jsx, MyPlanManager.jsx, NotificationCenter.jsx, PresentationModal.jsx, PullToRefresh.jsx, QuickSettingsMenu.jsx, QuranInteractiveView.jsx, QuranMapPage.jsx, ReviewReminderAlert.jsx, RoleSwitcherMenu.jsx, Sidebar.jsx, ThemeToggle.jsx, UserProfileModal.jsx, AdminDashboard.jsx, AdminDistributionView.jsx, AdminPerformanceDashboard.jsx, LandingFAQ.jsx, LandingFeatures.jsx, LandingFooter.jsx, LandingHero.jsx, LandingNavbar.jsx, LandingScreens.jsx, JoinGroupModal.jsx, TeacherDashboard.jsx, TeacherGroupsView.jsx, TeacherReportsView.jsx, TeacherStudentProfileModal.jsx, TeacherStudentsView.jsx, main.jsx, Dashboard.jsx, OnboardingWizard.jsx
 
@@ -161,6 +162,11 @@ _سياقات، Firebase، api، ترجمة، عناصر UI عامة — يست�
 - **يفعل:** defaultAvatar(name) يرجع data URL لصورة SVG محلية: أول حرف من الاسم على لون محسوب من الاسم.
 - **لماذا:** بديل api.dicebear.com (صورة واحدة للجميع، وتنكسر بدون نت أو إن انحجب الموقع).
 - **يستخدمه:** Sidebar.jsx, Dashboard.jsx, UserProfileModal.jsx, AdminDashboard.jsx, AdminDistributionView.jsx
+
+### `src/lib/arabicCount.js`
+- **يفعل:** arCount(n, unit) يصوغ العدد مع المعدود بالعربية: 0 يوم، يوم واحد، يومان، 3 أيام، 11 يومًا (الوحدات: day, page, juz, fortress, level, attempt).
+- **لماذا:** كانت الواجهة تعرض «1 أجزاء» و«5 يوم» و«0 أيام» (MFT-112).
+- **يستخدمه:** AchievementsView.jsx, Community.jsx, JuzMultiSelector.jsx, QuranMapPage.jsx, QuranInteractiveView.jsx, Dashboard.jsx, AdminDashboard.jsx, AdminDistributionView.jsx, TeacherStudentsView.jsx, TeacherStudentProfileModal.jsx
 
 ### `src/lib/planDefaults.js`
 - **يفعل:** DEFAULT_DAILY_TARGET وDEFAULT_OLD_REVIEW_TARGET.
@@ -401,7 +407,7 @@ _نقطة الدخول، التوجيه، الصفحات، التنقل، الن
 - **لماذا:** قاعدة isSafeOnboardingUpdate في Firestore تسمح بقلب hasCompletedWizard من false إلى true مرة واحدة فقط مع حقول الملف — لذلك كل شيء يُحفظ في كتابة واحدة. الانضمام للحلقة لاحقًا عبر الخادم لأن العضويات ممنوعة على العميل.
 - **متى:** مرة واحدة لكل مستخدم جديد، يفرضها ProtectedRoute.
 - **إن تعطّل:** المستخدم الجديد عالق — لا يصل للوحة أبدًا.
-- **انتبه:** رفع الصورة يكتب في avatars/{uid}/{time}.{ext} ويتحقق من النوع والحجم (≤ 2MB) قبل الرفع، مطابقًا لـ storage.rules وUserProfileModal؛ يحتاج تفعيل Firebase Storage (انظر UserProfileModal). | الإنهاء: فشل حفظ الملف يعرض رسالة داخل المعالج ويسمح بإعادة المحاولة (الزر معطّل أثناء الحفظ)؛ بعد نجاحه لا يُعاد (profileSavedRef، لأن قاعدة isSafeOnboardingUpdate تسمح بقلب hasCompletedWizard مرة واحدة)؛ فشل الانضمام للحلقة لا يمنع الدخول بل يظهر toast (يُرسم في NotificationCenter داخل اللوحة) والطالب ينضم لاحقًا. | الأجزاء الافتراضية [1, 30] = 40 صفحة مصرّح بها إن لم يغيّرها المستخدم. | خطوة 'التحليل بالذكاء الاصطناعي' مجرد مؤقت 2.5 ثانية. | منطق lookup/join مكرر مع JoinGroupModal.
+- **انتبه:** رفع الصورة يكتب في avatars/{uid}/{time}.{ext} ويتحقق من النوع والحجم (≤ 2MB) قبل الرفع، مطابقًا لـ storage.rules وUserProfileModal؛ يحتاج تفعيل Firebase Storage (انظر UserProfileModal). | الإنهاء: فشل حفظ الملف يعرض رسالة داخل المعالج ويسمح بإعادة المحاولة (الزر معطّل أثناء الحفظ)؛ بعد نجاحه لا يُعاد (profileSavedRef، لأن قاعدة isSafeOnboardingUpdate تسمح بقلب hasCompletedWizard مرة واحدة)؛ فشل الانضمام للحلقة لا يمنع الدخول بل يظهر toast (يُرسم في NotificationCenter داخل اللوحة) والطالب ينضم لاحقًا. | لا أجزاء محددة افتراضيًا (selectedJuzList: [])؛ المحفوظ القديم = ما تختاره الطالبة فقط. | خطوة 'التحليل بالذكاء الاصطناعي' مجرد مؤقت 2.5 ثانية. | منطق lookup/join مكرر مع JoinGroupModal.
 - **يستخدم:** AuthContext.jsx, LanguageContext.jsx, NotificationContext.jsx, Button.jsx, Card.jsx, Logo.jsx, JuzMultiSelector.jsx, quranData.js, learningQuizData.js, firebase.js, api.js, groups.js
 - **يستخدمه:** App.jsx
 
@@ -494,7 +500,7 @@ _المصحف والتسميع، الحصون الخمسة، الخريطة، ا
 - **لماذا:** تحفيز عاطفي عند الإنجاز.
 - **متى:** بعد notifyAndCelebrate/triggerCelebration (إتمام محور خريطة ذهنية، آية، إلخ) أو النقر على إشعار إنجاز.
 - **إن تعطّل:** لا احتفال (لا يؤثر على البيانات).
-- **انتبه:** يعرض '+XP' لكن لا شيء يُضاف فعليًا للحساب — الخادم يرفض منح XP (rewardedXp=0) والعميل لا يستطيع كتابة xp.
+- **انتبه:** يعرض '+XP' لكن لا شيء يُضاف فعليًا للحساب — الخادم يرفض منح XP (rewardedXp=0) والعميل لا يستطيع كتابة xp. | أزرار الإعجاب والتعليق اسمها يذكر الكاتب (لا معرّف المنشور)؛ المعرّف في data-post-id لاختبارات المتصفح.
 - **يستخدم:** NotificationContext.jsx, LanguageContext.jsx
 - **يستخدمه:** Dashboard.jsx
 
@@ -592,7 +598,7 @@ _المصحف والتسميع، الحصون الخمسة، الخريطة، ا
 - **لماذا:** التسميع يرسل userId فيصبح autoSave=true فيحفظ الخادم المحاولة (idempotent بـ sessionId). أمثلة جاهزة للصفحة 2 (صحيحة وبخطأ 'للمتقون') لعرض كشف اللحن الجلي.
 - **متى:** تبويب daily-session/mushaf، أو من الخريطة والخرائط الذهنية والمتشابهات عبر onSelectPageForRecitation.
 - **إن تعطّل:** الميزة الأساسية للتطبيق تتوقف.
-- **انتبه:** الآيات المعلّمة 'تم التسميع' يدويًا (recitedAyahs) محلية فقط وتضيع عند التنقل. | شارة دقة كل آية تُبنى من السجل بمفتاح ayahNumber — محاولات الصفحة الكاملة لها ayahNumber=null فلا تظهر على الآيات. | يعتمد على خدمات خارجية: التفسير والصوت بلا بديل عند تعطلها، وشكل الصفحة من quran.com (له بديل نصي). | activeAyahNum يبدأ بـ 8 قبل تحميل الصفحة. | المتصفح يطلق pause قبل ended؛ onPause يتجاهله إن كان audio.ended وإلا يتوقف التشغيل بعد آية واحدة. | خانة رقم الصفحة type=text مع inputMode=numeric وrole=spinbutton: submitPageInput يحوّل الأرقام العربية ٠-٩ والفارسية، ويعرض «رقم الصفحة من 1 إلى 604» ويعيد الخانة للصفحة الحالية عند قيمة خارج المدى. | أزرار التكرار 44px مع aria-label وaria-pressed. | قوائم السورة/الجزء/القارئ مربوطة بـ label (ids: quran-surah-select, quran-juz-select, quran-reciter-select).
+- **انتبه:** الآيات المعلّمة 'تم التسميع' يدويًا (recitedAyahs) محلية فقط وتضيع عند التنقل. | شارة دقة كل آية تُبنى من السجل بمفتاح ayahNumber — محاولات الصفحة الكاملة لها ayahNumber=null فلا تظهر على الآيات. | يعتمد على خدمات خارجية: التفسير والصوت بلا بديل عند تعطلها (رد التفسير غير الناجح يُعامل «غير موجود» دون خطأ console)، وشكل الصفحة من quran.com (له بديل نصي). | activeAyahNum يبدأ بـ 8 قبل تحميل الصفحة. | المتصفح يطلق pause قبل ended؛ onPause يتجاهله إن كان audio.ended وإلا يتوقف التشغيل بعد آية واحدة. | خانة رقم الصفحة type=text مع inputMode=numeric وrole=spinbutton: submitPageInput يحوّل الأرقام العربية ٠-٩ والفارسية، ويعرض «رقم الصفحة من 1 إلى 604» ويعيد الخانة للصفحة الحالية عند قيمة خارج المدى. | أزرار التكرار 44px مع aria-label وaria-pressed. | قوائم السورة/الجزء/القارئ مربوطة بـ label (ids: quran-surah-select, quran-juz-select, quran-reciter-select).
 - **يستخدم:** LanguageContext.jsx, AuthContext.jsx, useRecitationRecorder.js, api.js, quranData.js, MushafPage.jsx, server/index.js
 - **يستخدمه:** Dashboard.jsx
 
@@ -632,7 +638,7 @@ _المصحف والتسميع، الحصون الخمسة، الخريطة، ا
 - **يستخدمه:** FiveFortressesPlan.jsx
 
 ### `src/components/VisualProgressTracker.jsx`
-- **يفعل:** أعمدة محاولات التدريب لآخر 7 أيام (بتوقيت عمّان) من analytics.practice.dailyPractice، مع عدد الآيات المصرّح بها ومراجعات المعلم.
+- **يفعل:** أعمدة محاولات التدريب لآخر 7 أيام (بتوقيت عمّان) من analytics.practice.dailyPractice، مع عدد الآيات المصرّح بها ومراجعات المعلم. العدد فوق العمود (لا داخله) والأيام الصفرية خط رمادي، حتى لا يغطي الصفر التاريخ.
 - **لماذا:** عرض صادق: محاولات تدريب لا صفحات حفظ معتمدة.
 - **متى:** داخل AnalyticsView.
 - **إن تعطّل:** الرسم يختفي.
@@ -674,7 +680,7 @@ _لوحات المعلم والإدارة_
 - **لماذا:** المشرف يتحكم بتوزيع الطلاب على الحلقات؛ الخادم يضمن عضوية واحدة وعدادات صحيحة.
 - **متى:** تبويب admin-distribution.
 - **إن تعطّل:** لا توزيع للطلاب ولا إنشاء حلقات.
-- **انتبه:** لا يوجد في الواجهة الحالية أي مكان يرسل طلب انتساب (/api/safar/enrollment-request) — قائمة الطلبات ستبقى فارغة إلا من بيانات قديمة. | قائمة 'الطالبات' تشمل المعلمين أيضًا (تستثني المشرفين فقط).
+- **انتبه:** لا يوجد في الواجهة الحالية أي مكان يرسل طلب انتساب (/api/safar/enrollment-request) — قائمة الطلبات ستبقى فارغة إلا من بيانات قديمة. | قائمة 'الطالبات' تستثني المشرفين والمعلمات. | إنشاء حلقة يتطلب اختيار معلمة (الخادم يرفض بدونها)؛ لا يوجد خيار «بدون معلمة».
 - **يستخدم:** memorization.js, LanguageContext.jsx, api.js, groups.js
 - **يستخدمه:** AdminDashboard.jsx
 
@@ -741,7 +747,7 @@ _لوحات المعلم والإدارة_
 - **لماذا:** المعلم يراجع جلسات التدريب المرسلة له؛ القبول لا يعتمد الحفظ ولا يمنح XP.
 - **متى:** عند النقر على طالب من اللوحة أو القائمة.
 - **إن تعطّل:** لا مراجعة للجلسات ولا ملاحظات.
-- **انتبه:** فشل المراجعة أو الملاحظة بـ 403/404 (فقدت المعلمة الوصول، مثل نقل الطالبة) يمسح بيانات الطالب من النافذة — تعتمد عليه اختبارات المتصفح؛ أي فشل آخر يبقي البيانات ونص الملاحظة لإعادة المحاولة. | أزرار القبول/الرفض ونموذج الملاحظة يظهران فقط إن أعاد الخادم student.canManage (المعلمة نفسها بدور teacher وعضوية فعّالة في حلقتها — لا يُعتمد على users.teacherId لأنه قد يكون ناقصًا أو قديمًا)؛ المشرف يرى رسالة توضيحية. | نسبة إنجاز الهدف والهدف الحالي لا يرسلها الخادم فتظهر '—' دائمًا. | تاريخ الانضمام = joinedDate من الخادم (memberships.joinedAt، وللعضويات القديمة updatedAt ثم createdAt للحساب).
+- **انتبه:** فشل المراجعة أو الملاحظة بـ 403/404 (فقدت المعلمة الوصول، مثل نقل الطالبة) يمسح بيانات الطالب من النافذة — تعتمد عليه اختبارات المتصفح؛ أي فشل آخر يبقي البيانات ونص الملاحظة لإعادة المحاولة. | أزرار القبول/الرفض ونموذج الملاحظة يظهران فقط إن أعاد الخادم student.canManage (المعلمة نفسها بدور teacher وعضوية فعّالة في حلقتها — لا يُعتمد على users.teacherId لأنه قد يكون ناقصًا أو قديمًا)؛ المشرف يرى رسالة توضيحية. | role=dialog مع useDialogFocus وEscape يغلق (زر الرجوع تتولاه Dashboard)؛ شريط التبويبات role=tablist وflexShrink:0 — بدونه يضغطه العمود القابل للتمرير وتنقص العناوين. | الوحدة والنمط معروضان مترجمين، والقيمة الخام في data-value (يستخدمها اختبار المتصفح). | نسبة إنجاز الهدف والهدف الحالي لا يرسلها الخادم فتظهر '—' دائمًا. | تاريخ الانضمام = joinedDate من الخادم (memberships.joinedAt، وللعضويات القديمة updatedAt ثم createdAt للحساب).
 - **يستخدم:** memorization.js, LanguageContext.jsx, AuthContext.jsx, useTeacherRefresh.js, api.js, groups.js
 - **يستخدمه:** Dashboard.jsx
 
@@ -750,7 +756,7 @@ _لوحات المعلم والإدارة_
 - **لماذا:** المعلم يرى فقط من له عضوية نشطة في حلقاته (الخادم يفرض ذلك).
 - **متى:** تبويب teacher-students، أو من 'عرض طالبات الحلقة'.
 - **إن تعطّل:** لا قائمة طلاب.
-- **انتبه:** يجلب القائمة كاملة (filter=all) ويفلتر محليًا حتى تبقى أعداد التبويبات صحيحة؛ الحالة مشتقة في الخادم من آخر يوم تدريب والـ streak (شرحها تحت الفلاتر). البطاقة تعرض الصفحات المصرّح بها، الأيام المتتالية، وآخر تدريب. | المعلمة لا تستطيع إضافة طالبة جديدة مباشرة — setMembership يسمح لها فقط بنقل طالبة لها عضوية نشطة في حلقاتها (حماية للخصوصية)؛ الطالبة الجديدة تنضم برمز الدعوة. | كل حرف في البحث يعيد طلبين للخادم. | إن لم تكن للمعلمة حلقة (الإنشاء للمشرف فقط) يعرض رسالة بدل رمز فارغ ويعطّل زر النسخ (data-testid=teacher-no-group-code). | رمز الدعوة يُحمَّل بطلب مستقل عن قائمة الطالبات (مهلة 20 ثانية لكل طلب)، والتحديث كل 30 ثانية يُبقي البيانات المعروضة ولا يمسحها إلا عند رفض الخادم.
+- **انتبه:** يجلب القائمة كاملة (filter=all) ويفلتر محليًا حتى تبقى أعداد التبويبات صحيحة؛ الحالة مشتقة في الخادم من آخر يوم تدريب والـ streak (شرحها تحت الفلاتر). البطاقة تعرض الصفحات المصرّح بها، الأيام المتتالية، وآخر تدريب؛ السطر تحت الاسم: السورة الحالية، وإلا «لم تُحدَّد سورة حالية بعد» إن وُجد نشاط، وإلا «لم تبدأ التسميع بعد». | المعلمة لا تستطيع إضافة طالبة جديدة مباشرة — setMembership يسمح لها فقط بنقل طالبة لها عضوية نشطة في حلقاتها (حماية للخصوصية)؛ الطالبة الجديدة تنضم برمز الدعوة. | كل حرف في البحث يعيد طلبين للخادم. | إن لم تكن للمعلمة حلقة (الإنشاء للمشرف فقط) يعرض رسالة بدل رمز فارغ ويعطّل زر النسخ (data-testid=teacher-no-group-code). | رمز الدعوة يُحمَّل بطلب مستقل عن قائمة الطالبات (مهلة 20 ثانية لكل طلب)، والتحديث كل 30 ثانية يُبقي البيانات المعروضة ولا يمسحها إلا عند رفض الخادم.
 - **يستخدم:** memorization.js, AuthContext.jsx, LanguageContext.jsx, useTeacherRefresh.js, api.js, groups.js
 - **يستخدمه:** Dashboard.jsx
 
@@ -785,7 +791,7 @@ _lib/*Service، محرك الذكاء، بيانات القرآن_
 - **لماذا:** قواعد Firestore تمنع العميل من كتابة الخطة مباشرة (write: false) لأن الخطة وحالة اللوحة يجب أن تُحفظا معًا في الخادم؛ القراءة الحية مسموحة للمالك. كل دالة تتحقق أن المستخدم لم يتغير أثناء الطلب.
 - **متى:** عند فتح خطة الحصون أو لوحة اليوم، وعند تعليم حصن كمنجز.
 - **إن تعطّل:** FiveFortressesPlan وSimplifiedFortressPlan وDashboard وMyPlanManager.
-- **انتبه:** المفاتيح النصية (khatmah...) والرقمية (1..5) كلاهما مستخدم؛ normalizeFortressCompletion يقبل الاثنين — لا تضف شكلًا ثالثًا. | منطق 'يوم عمّان' مكرر هنا وفي server/quranActivityStreak.js.
+- **انتبه:** المفاتيح النصية (khatmah...) والرقمية (1..5) كلاهما مستخدم؛ normalizeFortressCompletion يقبل الاثنين — لا تضف شكلًا ثالثًا. | منطق 'يوم عمّان' مكرر هنا وفي server/quranActivityStreak.js. | getFortressPlanFromFirestore يشارك طلبًا واحدًا لمدة ثانيتين بين الشاشات (Dashboard والحصون والخريطة)، وsaveFortressPlanToFirestore يمسح هذا التخزين؛ plan:null (أو 404 القديم) = مسودة مولّدة.
 - **يستخدم:** firebase.js, api.js, quranData.js, server/index.js
 - **يستخدمه:** FiveFortressesPlan.jsx, FiveFortressesVisualMap.jsx, SimplifiedFortressPlan.jsx, Dashboard.jsx
 
@@ -884,7 +890,7 @@ _Express index، routes، middleware، صلاحيات_
 - **لماذا:** خادم واحد يخدم الواجهة والـ API معًا. كل ما يتطلب ثقة (حساب دقة التسميع، نص المصحف المرجعي، الكتابة في Firestore بصلاحيات Admin) يحدث هنا لا في المتصفح.
 - **متى:** يعمل طوال الوقت؛ كل طلب /api يمر عبر logger ثم requireAuth حسب المسار.
 - **إن تعطّل:** كل حواف calls_api (22 حافة) تنقطع.
-- **انتبه:** مسارات المحفظة تتحقق من الملكية (403) قبل 410؛ المحفظة الحقيقية في Firestore users/{uid}/ayah_progress عبر portfolioService. | POST /api/ai/chat يقبل apiKey من جسم الطلب ويفضّله على مفتاح الخادم. | /api/ai/recitation-check يقبل token لـ HuggingFace من العميل. | قائمة نماذج Gemini من GEMINI_MODELS في recitationEngine.js. | /api/ai/chat و/api/ai/recitation-check عليهما rateLimit (20 و15 طلبًا/دقيقة لكل مستخدم أو IP). | /api/ai/chat يرجع fallback وfallbackReason عندما لم يجب أي نموذج. | DELETE /api/user/me يحذف حساب المتصل بالكامل (accountDeletion.js). | review القديم (/api/quran/pages/:n/review) يرجع 410 عمدًا. | Vite يُحمَّل بـ import() داخل startServer فقط (devDependency) — استيراده في أعلى الملف أسقط دالة Vercel كلها (FUNCTION_INVOCATION_FAILED لكل /api). | package.json يثبّت jwks-rsa على ^3 عبر overrides: الإصدار 4 (اعتماد firebase-admin) يعمل require() لـ jose 6 (ESM فقط) ومحمّل Vercel لا يدعمه فيسقط الخادم بـ ERR_REQUIRE_ESM — لا تحذف الـ override. | على Vercel يجب ضبط FIREBASE_SERVICE_ACCOUNT_JSON، وإلا تفشل كل قراءات Firestore في الخادم (503). | /api/ai/recitation-check: الصوت (audioBase64) يتطلب تسجيل الدخول (401 للضيف) لأنه يستهلك مفاتيح Whisper/Gemini؛ النص المكتوب يبقى متاحًا للضيف.
+- **انتبه:** مسارات المحفظة تتحقق من الملكية (403) قبل 410؛ المحفظة الحقيقية في Firestore users/{uid}/ayah_progress عبر portfolioService. | POST /api/ai/chat يقبل apiKey من جسم الطلب ويفضّله على مفتاح الخادم. | /api/ai/recitation-check يقبل token لـ HuggingFace من العميل. | قائمة نماذج Gemini من GEMINI_MODELS في recitationEngine.js. | /api/ai/chat و/api/ai/recitation-check عليهما rateLimit (20 و15 طلبًا/دقيقة لكل مستخدم أو IP). | /api/ai/chat يرجع fallback وfallbackReason عندما لم يجب أي نموذج. | DELETE /api/user/me يحذف حساب المتصل بالكامل (accountDeletion.js). | review القديم (/api/quran/pages/:n/review) يرجع 410 عمدًا. | Vite يُحمَّل بـ import() داخل startServer فقط (devDependency) — استيراده في أعلى الملف أسقط دالة Vercel كلها (FUNCTION_INVOCATION_FAILED لكل /api). | package.json يثبّت jwks-rsa على ^3 عبر overrides: الإصدار 4 (اعتماد firebase-admin) يعمل require() لـ jose 6 (ESM فقط) ومحمّل Vercel لا يدعمه فيسقط الخادم بـ ERR_REQUIRE_ESM — لا تحذف الـ override. | على Vercel يجب ضبط FIREBASE_SERVICE_ACCOUNT_JSON، وإلا تفشل كل قراءات Firestore في الخادم (503). | /api/ai/recitation-check: الصوت (audioBase64) يتطلب تسجيل الدخول (401 للضيف) لأنه يستهلك مفاتيح Whisper/Gemini؛ النص المكتوب يبقى متاحًا للضيف. | عند TRANSCRIPTION_UNAVAILABLE ومع spokenText (نص المتصفح المرسل مع الصوت) يقارن النص بدل الفشل ويعيد transcriptionSource='browser-speech'. | GET /api/user/fortress-plan/:uid يرجع 200 مع plan:null حين لا توجد خطة (كان 404).
 - **يستخدم:** recitationEngine.js, firestoreRecitation.js, quranReference.js, auth.js, rateLimit.js, accountDeletion.js, groups.js, community.js, privateUserData.js, fortressPlanPersistence.js
 - **يستخدمه:** api/index.js, AiAssistant.jsx, FiveFortressesPlan.jsx, QuranInteractiveView.jsx, SimilaritiesView.jsx, AdminPerformanceDashboard.jsx, useRecitationRecorder.js, fortressService.js, learningProfileService.js
 
@@ -1005,7 +1011,7 @@ _safarEcosystem، database، Firestore، محرك التسميع_
 - **لماذا:** قلب ميزة التسميع: كشف اللحن الجلي (المؤمنون/المؤمنين) لا مجرد تطابق نصي. البسملة لا تُحتسب ناقصة إن لم يقرأها. العقوبات: كلمة خاطئة/ناقصة/لحن = 1، تشكيل = 0.4، زيادة = 0.3.
 - **متى:** عند كل طلب /api/ai/recitation-check (صوت أو نص).
 - **إن تعطّل:** التسميع كله.
-- **انتبه:** في المسار الأول (Gemini مباشر) الدرجة المعروضة من الخوارزمية نفسها التي تلوّن الكلمات؛ تقدير النموذج في modelAccuracy للمرجع فقط. | البسملة تُتجاوز إن لم تُقرأ إلا في الفاتحة (هي الآية 1) — compareRecitation وcomparePageRecitation. | قوائم النماذج GEMINI_MODELS وWHISPER_MODELS مصدر واحد يستخدمه index.js أيضًا. | اختبارات: tests/recitation-engine.test.js (npm run test:engine). | عتبات التقييم (95/85/70) مكررة 3 مرات: getRatingColor وcompareRecitation وcomparePageRecitation. | convertTo16kHzWav يحتاج ffmpeg؛ إن غاب يرفض الـ Promise (معالجات error على العملية وstdin) ويُرسل الصوت الخام — قبل 2026-11-15 كان غيابه يُسقط الخادم كله. | مهلة HuggingFace 6 ثوانٍ لكل نموذج.
+- **انتبه:** في المسار الأول (Gemini مباشر) الدرجة المعروضة من الخوارزمية نفسها التي تلوّن الكلمات؛ تقدير النموذج في modelAccuracy للمرجع فقط. | البسملة تُتجاوز إن لم تُقرأ إلا في الفاتحة (هي الآية 1) — compareRecitation وcomparePageRecitation. | قوائم النماذج GEMINI_MODELS وWHISPER_MODELS مصدر واحد يستخدمه index.js أيضًا. | اختبارات: tests/recitation-engine.test.js (npm run test:engine). | عتبات التقييم (95/85/70) مكررة 3 مرات: getRatingColor وcompareRecitation وcomparePageRecitation. | compareRecitation وcomparePageRecitation يمرّران النصين على canonicalizeMarks (NFC ثم الشدة قبل الحركة كما في المرجع) — بدونه كان النص الصحيح المكتوب بترتيب يونيكود القياسي يأخذ 81–89%؛ NFC وحده يكسر مطابقة المقطّعات. | analyzeRecitation يرمي خطأ code=TRANSCRIPTION_UNAVAILABLE (status 503) عندما لا ينجح أي نموذج تفريغ. | convertTo16kHzWav يحتاج ffmpeg؛ إن غاب يرفض الـ Promise (معالجات error على العملية وstdin) ويُرسل الصوت الخام — قبل 2026-11-15 كان غيابه يُسقط الخادم كله. | مهلة HuggingFace 6 ثوانٍ لكل نموذج.
 - **يستخدمه:** server/index.js
 
 ### `server/recitationStats.js`

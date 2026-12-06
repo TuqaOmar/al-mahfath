@@ -35,6 +35,7 @@ import { useRecitationRecorder } from '../hooks/useRecitationRecorder';
 import { fetchWithAuth } from '../lib/api';
 import { surahs, getJuzForPage, getJuzStartPage } from '../utils/quranData';
 import { MushafPage } from './MushafPage';
+import { arCount } from '../lib/arabicCount';
 
 const recitersList = [
   { id: 'ar.dossari', name: 'ياسر الدوسري', sub: 'إمام الحرم المكي (تلاوة خاشعة مميزة)' },
@@ -332,9 +333,9 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
     if (!activeAyahNum) return;
     setTafsirLoading(true);
     fetch(`https://api.alquran.cloud/v1/ayah/${activeAyahNum}/ar.muyassar`)
-      .then(res => res.json())
+      .then(res => (res.ok ? res.json() : null)) // a failed or non-JSON reply is "not found", not a crash (MFT-111)
       .then(data => {
-        if (data.code === 200 && data.data) {
+        if (data?.code === 200 && data.data) {
           setActiveTafsir(data.data.text);
         } else {
           setActiveTafsir(isRTL ? 'لم نتمكن من العثور على التفسير الميسّر لهذه الآية حالياً.' : 'The simplified tafsir for this ayah could not be found right now.');
@@ -342,7 +343,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
         setTafsirLoading(false);
       })
       .catch(err => {
-        console.error('Error fetching Tafsir:', err);
+        console.warn('Tafsir service unavailable:', err?.message || err);
         setActiveTafsir(isRTL ? 'عذراً، تعذر الاتصال بخادم التفسير حالياً.' : 'Sorry, the tafsir service could not be reached right now.');
         setTafsirLoading(false);
       });
@@ -989,7 +990,7 @@ export const QuranInteractiveView = ({ initialPageNumber = 2, onPageChange }) =>
                   <span style={{ color: 'var(--primary, #10B981)', fontSize: '16px' }}>{pageRecitationStats.averageAccuracy}%</span>
                 </span>
                 <span style={{ fontSize: '12px', color: 'var(--text-secondary)', marginRight: '8px' }}>
-                  (أعلى نتيجة: {pageRecitationStats.bestAccuracy}% • {pageRecitationStats.totalAttempts} محاولات مسجلة)
+                  (أعلى نتيجة: {pageRecitationStats.bestAccuracy}% • المحاولات: {arCount(pageRecitationStats.totalAttempts, 'attempt')})
                 </span>
               </div>
             </div>

@@ -971,8 +971,8 @@ test('fortress drafts do not write; plan save and completion atomically persist 
   const profileRef = db.doc(`users/${uid}`);
   const currentPlanRef = db.doc(`users/${uid}/five_fortresses_plans/current`);
   const initialProfile = (await profileRef.get()).data();
-  await api(uid, `/api/user/fortress-plan/${uid}`, 404);
-  await api(uid, `/api/user/fortress-plan/${uid}`, 404);
+  assert.equal((await api(uid, `/api/user/fortress-plan/${uid}`, 200)).plan, null);
+  assert.equal((await api(uid, `/api/user/fortress-plan/${uid}`, 200)).plan, null);
   assert.equal((await currentPlanRef.get()).exists, false, 'reading a generated draft must not persist a plan');
   assert.deepEqual((await profileRef.get()).data(), initialProfile);
 

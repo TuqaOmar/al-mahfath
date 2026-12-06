@@ -1,7 +1,7 @@
 import { DEFAULT_DAILY_TARGET, DEFAULT_OLD_REVIEW_TARGET } from '../lib/planDefaults';
 import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { useLanguage } from '../context/LanguageContext';
+import { useLanguage, tx } from '../context/LanguageContext';
 import { LearningStyleProfiler } from './LearningStyleProfiler';
 import { JuzMultiSelector } from './JuzMultiSelector';
 import { declaredPages } from '../lib/memorization';
@@ -45,7 +45,7 @@ export const MyPlanManager = () => {
     });
   });
 
-  const juzLabel = list => list.length === 0 ? 'لا يوجد أجزاء مسبقة' : list.map(n => `الجزء ${n}`).join('، ');
+  const juzLabel = list => list.length === 0 ? tx('لا يوجد أجزاء مسبقة', "No previously memorized juz") : list.map(n => tx(`الجزء ${n}`, `Juz ${n}`)).join(tx('، ', ", "));
   const [juzsMemorized, setJuzsMemorized] = useState(() => preferences.juzsMemorized || juzLabel(selectedJuzList));
   const [planCreatorMode, setPlanCreatorMode] = useState(preferences.planCreatorMode || 'ai'); // 'ai' | 'manual'
   const [dailyTarget, setDailyTarget] = useState(preferences.dailyTarget || DEFAULT_DAILY_TARGET);
@@ -225,7 +225,7 @@ export const MyPlanManager = () => {
                 type="text"
                 value={selectedSurahRange}
                 onChange={(e) => setSelectedSurahRange(e.target.value)}
-                placeholder="مثل: سورة البقرة، آل عمران، جزء عم"
+                placeholder={tx("مثل: سورة البقرة، آل عمران، جزء عم", "e.g. Al-Baqarah, Al Imran, Juz Amma")}
                 style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid var(--glass-border)', background: 'var(--bg-color)', color: 'var(--text-primary)', outline: 'none' }}
               />
             ) : (
@@ -320,7 +320,7 @@ export const MyPlanManager = () => {
                 {lang === 'ar' ? 'مستهدف الحفظ الجديد اليومي (يدوياً):' : 'Manual Daily New Target:'}
               </label>
               <input
-                aria-label="مستهدف الحفظ الجديد اليومي"
+                aria-label={tx("مستهدف الحفظ الجديد اليومي", "Daily new memorization target")}
                 type="text"
                 value={manualNewTarget}
                 onChange={(e) => setManualNewTarget(e.target.value)}
@@ -332,7 +332,7 @@ export const MyPlanManager = () => {
                 {lang === 'ar' ? 'مستهدف المراجعة القديمة اليومي (يدوياً):' : 'Manual Daily Old Review Target:'}
               </label>
               <input
-                aria-label="مستهدف المراجعة القديمة اليومي"
+                aria-label={tx("مستهدف المراجعة القديمة اليومي", "Daily old-revision target")}
                 type="text"
                 value={manualOldReviewTarget}
                 onChange={(e) => setManualOldReviewTarget(e.target.value)}

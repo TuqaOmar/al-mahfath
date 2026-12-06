@@ -18,9 +18,10 @@ import {
   Sparkles,
   Check
 } from 'lucide-react';
-import { useLanguage } from '../../context/LanguageContext';
+import { useLanguage, tx } from '../../context/LanguageContext';
 import { fetchWithAuth } from '../../lib/api';
 import { defaultAvatar } from '../../lib/avatar';
+import { arCount } from '../../lib/arabicCount';
 
 export const AdminDistributionView = () => {
   const { lang, isRTL } = useLanguage();
@@ -60,7 +61,7 @@ export const AdminDistributionView = () => {
       const grpData = await groupsRes.json();
       const usrData = await usersRes.json();
       if (!reqRes.ok || !groupsRes.ok || !usersRes.ok || !reqData.success || !grpData.success || !usrData.success) {
-        throw new Error(reqData.message || grpData.message || usrData.message || 'تعذر تحميل بيانات التوزيع');
+        throw new Error(reqData.message || grpData.message || usrData.message || tx('تعذر تحميل بيانات التوزيع', "Could not load distribution data"));
       }
 
       if (reqData.success) setRequests(reqData.requests || []);
@@ -71,7 +72,7 @@ export const AdminDistributionView = () => {
         }
       }
       if (usrData.success) {
-        setStudents(usrData.users?.filter(u => u.role !== 'admin' && !u.roles?.admin) || []);
+        setStudents(usrData.users?.filter(u => u.role !== 'admin' && !u.roles?.admin && u.role !== 'teacher' && !u.roles?.teacher) || []);
         setTeachers(usrData.users?.filter(u => u.role === 'teacher' || u.roles?.teacher) || []);
       }
     } catch (e) {
@@ -104,10 +105,10 @@ export const AdminDistributionView = () => {
         setSelectedRequest(null);
         fetchAllData();
       } else {
-        setFeedback({ type: 'error', text: data.message || 'فشلت عملية التعيين' });
+        setFeedback({ type: 'error', text: data.message || tx('فشلت عملية التعيين', "Assignment failed") });
       }
     } catch (err) {
-      setFeedback({ type: 'error', text: 'تعذر الاتصال بالخادم' });
+      setFeedback({ type: 'error', text: tx('تعذر الاتصال بالخادم', "Could not reach the server") });
     } finally {
       setIsSubmitting(false);
     }
@@ -135,10 +136,10 @@ export const AdminDistributionView = () => {
         setSelectedStudentToMove(null);
         fetchAllData();
       } else {
-        setFeedback({ type: 'error', text: data.message || 'فشل نقل الطالبة' });
+        setFeedback({ type: 'error', text: data.message || tx('فشل نقل الطالبة', "Could not move the student") });
       }
     } catch (err) {
-      setFeedback({ type: 'error', text: 'تعذر الاتصال بالخادم' });
+      setFeedback({ type: 'error', text: tx('تعذر الاتصال بالخادم', "Could not reach the server") });
     } finally {
       setIsSubmitting(false);
     }
@@ -147,7 +148,11 @@ export const AdminDistributionView = () => {
   const handleCreateGroup = async (e) => {
     e.preventDefault();
     if (!newGroupData.name) {
-      setFeedback({ type: 'error', text: 'اسم الحلقة مطلوب' });
+      setFeedback({ type: 'error', text: tx('اسم الحلقة مطلوب', "Circle name is required") });
+      return;
+    }
+    if (!newGroupData.teacherId) {
+      setFeedback({ type: 'error', text: tx('اختاري المعلمة المشرفة على الحلقة', "Choose the supervising teacher for the circle") });
       return;
     }
     setIsSubmitting(true);
@@ -167,7 +172,7 @@ export const AdminDistributionView = () => {
         setFeedback({ type: 'error', text: data.message });
       }
     } catch (err) {
-      setFeedback({ type: 'error', text: 'تعذر الاتصال بالخادم' });
+      setFeedback({ type: 'error', text: tx('تعذر الاتصال بالخادم', "Could not reach the server") });
     } finally {
       setIsSubmitting(false);
     }
@@ -186,10 +191,10 @@ export const AdminDistributionView = () => {
       }}>
         <div>
           <h2 style={{ margin: '0 0 4px 0', fontSize: '22px', fontWeight: 900, color: 'var(--text-primary)' }}>
-            إدارة وتوزيع الطالبات وطلبات الانتساب 🌿
+            {tx("إدارة وتوزيع الطالبات وطلبات الانتساب 🌿", "Student distribution and enrollment requests 🌿")}
           </h2>
           <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--text-secondary)' }}>
-            توزيع الطالبات على المجموعات والمعلمات حسب المستوى والورد اليومي والمفاضلة الذكية
+            {tx("توزيع الطالبات على المجموعات والمعلمات حسب المستوى والورد اليومي والمفاضلة الذكية", "Assign students to groups and teachers by level and daily wird")}
           </p>
         </div>
 
@@ -210,7 +215,7 @@ export const AdminDistributionView = () => {
           }}
         >
           <RefreshCw size={15} />
-          <span>تحديث القوائم</span>
+          <span>{tx("تحديث القوائم", "Refresh lists")}</span>
         </button>
       </div>
 
@@ -247,13 +252,13 @@ export const AdminDistributionView = () => {
               <Layers size={18} />
             </div>
             <div>
-              <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 800, color: 'var(--text-primary)' }}>إنشاء حلقة جديدة</h3>
-              <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)' }}>تأسيس مجموعة للحفظ وتعيين معلمة لها</span>
+              <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 800, color: 'var(--text-primary)' }}>{tx("إنشاء حلقة جديدة", "Create a new circle")}</h3>
+              <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)' }}>{tx("تأسيس مجموعة للحفظ وتعيين معلمة لها", "Create a memorization group and assign a teacher")}</span>
             </div>
           </div>
           <button onClick={() => setShowCreateGroup(!showCreateGroup)} style={{ padding: '8px 14px', borderRadius: '10px', background: 'var(--primary-strong)', color: '#fff', border: 'none', fontWeight: 700, fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '6px' }}>
             {showCreateGroup ? <Check size={16} /> : <Users size={16} />}
-            <span>{showCreateGroup ? 'إلغاء' : 'إنشاء حلقة'}</span>
+            <span>{showCreateGroup ? tx('إلغاء', "Cancel") : tx('إنشاء حلقة', "Create circle")}</span>
           </button>
         </div>
 
@@ -261,27 +266,27 @@ export const AdminDistributionView = () => {
           <form onSubmit={handleCreateGroup} style={{ display: 'grid', gap: '16px', background: 'var(--bg-color)', padding: '16px', borderRadius: '16px', border: '1px solid var(--glass-border)' }}>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '16px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>اسم الحلقة *</label>
-                <input type="text" value={newGroupData.name} onChange={e => setNewGroupData({...newGroupData, name: e.target.value})} style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid var(--glass-border)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }} placeholder="مثال: حلقة النور" required />
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>{tx("اسم الحلقة *", "Circle name *")}</label>
+                <input type="text" value={newGroupData.name} onChange={e => setNewGroupData({...newGroupData, name: e.target.value})} style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid var(--glass-border)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }} placeholder={tx("مثال: حلقة النور", "e.g. Al-Noor circle")} required />
               </div>
               <div>
-                <label htmlFor="create-group-teacher" style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>المعلمة المشرفة</label>
-                <select id="create-group-teacher" value={newGroupData.teacherId} onChange={e => setNewGroupData({...newGroupData, teacherId: e.target.value})} style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid var(--glass-border)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }}>
-                  <option value="">بدون معلمة حالياً</option>
+                <label htmlFor="create-group-teacher" style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>{tx("المعلمة المشرفة *", "Supervising teacher *")}</label>
+                <select id="create-group-teacher" value={newGroupData.teacherId} onChange={e => setNewGroupData({...newGroupData, teacherId: e.target.value})} style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid var(--glass-border)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }} required>
+                  <option value="" disabled>{teachers.length ? tx('اختاري المعلمة', "Choose a teacher") : tx('لا توجد معلمات بعد: عيّني معلمة من «المستخدمون والأدوار»', "No teachers yet: assign one under \"Users & roles\"")}</option>
                   {teachers.map(t => <option key={t.uid} value={t.uid}>{t.name}</option>)}
                 </select>
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>نطاق الحفظ (مثال: الجزء 30)</label>
-                <input type="text" value={newGroupData.targetJuz} onChange={e => setNewGroupData({...newGroupData, targetJuz: e.target.value})} style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid var(--glass-border)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }} placeholder="مثال: الأجزاء 1-5" />
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>{tx("نطاق الحفظ (مثال: الجزء 30)", "Memorization scope (e.g. Juz 30)")}</label>
+                <input type="text" value={newGroupData.targetJuz} onChange={e => setNewGroupData({...newGroupData, targetJuz: e.target.value})} style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid var(--glass-border)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }} placeholder={tx("مثال: الأجزاء 1-5", "e.g. Juz 1–5")} />
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>وصف الحلقة</label>
-                <input type="text" value={newGroupData.description} onChange={e => setNewGroupData({...newGroupData, description: e.target.value})} style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid var(--glass-border)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }} placeholder="وصف قصير للحلقة" />
+                <label style={{ display: 'block', fontSize: '12px', fontWeight: 700, color: 'var(--text-secondary)', marginBottom: '6px' }}>{tx("وصف الحلقة", "Circle description")}</label>
+                <input type="text" value={newGroupData.description} onChange={e => setNewGroupData({...newGroupData, description: e.target.value})} style={{ width: '100%', padding: '10px 14px', borderRadius: '10px', border: '1px solid var(--glass-border)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }} placeholder={tx("وصف قصير للحلقة", "Short circle description")} />
               </div>
             </div>
             <button type="submit" disabled={isSubmitting} style={{ padding: '10px', borderRadius: '10px', background: 'var(--primary-strong)', color: '#fff', border: 'none', fontWeight: 700, cursor: isSubmitting ? 'wait' : 'pointer' }}>
-              {isSubmitting ? 'جاري الإنشاء...' : 'حفظ وإنشاء الحلقة'}
+              {isSubmitting ? tx('جاري الإنشاء...', "Creating...") : tx('حفظ وإنشاء الحلقة', "Save and create circle")}
             </button>
           </form>
         )}
@@ -314,10 +319,10 @@ export const AdminDistributionView = () => {
             </div>
             <div>
               <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 800, color: 'var(--text-primary)' }}>
-                طلبات الانتساب الجديدة بانتظار التوزيع ({requests.filter(r => r.status === 'pending').length})
+                {tx("طلبات الانتساب الجديدة بانتظار التوزيع (", "New enrollment requests awaiting distribution (")}{requests.filter(r => r.status === 'pending').length})
               </h3>
               <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)' }}>
-                طالبات قدّمن للانضمام إلى مشروع سَفَر وبانتظار موافقة وتعيين المشرف العام
+                {tx("طالبات قدّمن للانضمام إلى منصة المحفظ وبانتظار موافقة وتعيين المشرف العام", "Students who applied to join Ma7fath and are waiting for approval and assignment")}
               </span>
             </div>
           </div>
@@ -325,7 +330,7 @@ export const AdminDistributionView = () => {
 
         {requests.length === 0 ? (
           <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-secondary)' }}>
-            لا توجد طلبات انتساب جديدة حالياً
+            {tx("لا توجد طلبات انتساب جديدة حالياً", "No new enrollment requests")}
           </div>
         ) : (
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '14px' }}>
@@ -363,17 +368,17 @@ export const AdminDistributionView = () => {
                       background: isPending ? 'rgba(245, 158, 11, 0.15)' : 'rgba(16, 185, 129, 0.15)',
                       color: isPending ? '#D97706' : '#10B981'
                     }}>
-                      {isPending ? 'بانتظار التوزيع' : 'تم التعيين ✅'}
+                      {isPending ? tx('بانتظار التوزيع', "Awaiting distribution") : tx('تم التعيين ✅', "Assigned ✅")}
                     </span>
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', fontSize: '12px' }}>
                     <div style={{ padding: '6px 8px', borderRadius: '8px', background: 'var(--bg-surface)' }}>
-                      <span style={{ color: 'var(--text-secondary)', display: 'block' }}>المحفوظ:</span>
-                      <strong style={{ color: 'var(--text-primary)' }}>{req.memorizedJuz} أجزاء مصرّح بها في الطلب</strong>
+                      <span style={{ color: 'var(--text-secondary)', display: 'block' }}>{tx("المحفوظ:", "Memorized:")}</span>
+                      <strong style={{ color: 'var(--text-primary)' }}>{arCount(req.memorizedJuz, 'juz')} {tx("مصرّح بها في الطلب", "declared in the request")}</strong>
                     </div>
                     <div style={{ padding: '6px 8px', borderRadius: '8px', background: 'var(--bg-surface)' }}>
-                      <span style={{ color: 'var(--text-secondary)', display: 'block' }}>الورد المطلوب:</span>
+                      <span style={{ color: 'var(--text-secondary)', display: 'block' }}>{tx("الورد المطلوب:", "Requested wird:")}</span>
                       <strong style={{ color: 'var(--text-primary)' }}>{req.dailyGoal}</strong>
                     </div>
                   </div>
@@ -404,11 +409,11 @@ export const AdminDistributionView = () => {
                       }}
                     >
                       <UserCheck size={16} />
-                      <span>توزيع وتعيين الطالبة الآن 🎯</span>
+                      <span>{tx("توزيع وتعيين الطالبة الآن 🎯", "Assign the student now 🎯")}</span>
                     </button>
                   ) : (
                     <div style={{ fontSize: '12px', color: 'var(--primary)', fontWeight: 700 }}>
-                      عضوة في {groups.find(group => group.id === req.groupId)?.name || 'حلقة غير متاحة'} (المعلمة: {groups.find(group => group.id === req.groupId)?.teacherName || 'غير محددة'})
+                      {tx("عضوة في", "Member of")} {groups.find(group => group.id === req.groupId)?.name || tx('حلقة غير متاحة', "Circle unavailable")} {tx("(المعلمة:", "(Teacher:")} {groups.find(group => group.id === req.groupId)?.teacherName || tx('غير محددة', "Not set")})
                     </div>
                   )}
                 </div>
@@ -445,10 +450,10 @@ export const AdminDistributionView = () => {
             </div>
             <div>
               <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 800, color: 'var(--text-primary)' }}>
-                توزيع الطالبات المسجلات في المنصة ({students.length})
+                {tx("توزيع الطالبات المسجلات في المنصة (", "Distribute registered students (")}{students.length})
               </h3>
               <span style={{ fontSize: '12.5px', color: 'var(--text-secondary)' }}>
-                نقل أي طالبة بين المجموعات أو إلحاق الطالبات المستقلات بمجموعة سفر
+                {tx("نقل أي طالبة بين المجموعات أو إلحاق الطالبات المستقلات بمجموعة في المحفظ", "Move any student between groups, or add independent students to a Ma7fath group")}
               </span>
             </div>
           </div>
@@ -482,7 +487,7 @@ export const AdminDistributionView = () => {
                     {st.name}
                   </div>
                   <div style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
-                    {st.email} • {declaredPages(st).length} صفحة مصرّح بها ذاتيًا
+                    {st.email} • {arCount(declaredPages(st).length, 'page')} {tx("مصرّح بها ذاتيًا", "self-declared")}
                   </div>
                 </div>
               </div>
@@ -490,11 +495,11 @@ export const AdminDistributionView = () => {
               <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
                 <div style={{ textAlign: isRTL ? 'left' : 'right' }}>
                   <div style={{ fontSize: '12.5px', fontWeight: 700, color: st.groupName ? 'var(--primary)' : 'var(--text-secondary)' }}>
-                    {st.groupName ? st.groupName : 'مستخدمة مستقلة (غير منضمة)'}
+                    {st.groupName ? st.groupName : tx('مستخدمة مستقلة (غير منضمة)', "Independent user (not in a circle)")}
                   </div>
                   {st.teacherName && (
                     <div style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>
-                      المعلمة: {st.teacherName}
+                      {tx("المعلمة:", "Teacher:")} {st.teacherName}
                     </div>
                   )}
                 </div>
@@ -515,7 +520,7 @@ export const AdminDistributionView = () => {
                     gap: '6px'
                   }}
                 >
-                  <span>{st.groupName ? 'نقل لمجموعة أخرى' : 'إلحاق بمجموعة'}</span>
+                  <span>{st.groupName ? tx('نقل لمجموعة أخرى', "Move to another group") : tx('إلحاق بمجموعة', "Add to a group")}</span>
                   <ArrowRight size={14} style={{ transform: isRTL ? 'rotate(180deg)' : 'none' }} />
                 </button>
               </div>
@@ -551,16 +556,16 @@ export const AdminDistributionView = () => {
             direction: isRTL ? 'rtl' : 'ltr'
           }}>
             <h3 style={{ margin: '0 0 6px 0', fontSize: '18px', fontWeight: 800, color: 'var(--text-primary)' }}>
-              {selectedRequest ? 'توزيع طلب الانتساب على مجموعة' : 'نقل وتوزيع الطالبة'}
+              {selectedRequest ? tx('توزيع طلب الانتساب على مجموعة', "Assign enrollment request to a group") : tx('نقل وتوزيع الطالبة', "Move and assign student")}
             </h3>
             <p style={{ margin: '0 0 16px 0', fontSize: '13px', color: 'var(--text-secondary)' }}>
-              الطالبة: <strong>{selectedRequest?.name || selectedStudentToMove?.name}</strong>
+              {tx("الطالبة:", "Student:")} <strong>{selectedRequest?.name || selectedStudentToMove?.name}</strong>
             </p>
 
             <form onSubmit={selectedRequest ? handleApproveRequest : handleDistributeStudent} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
                 <label htmlFor="distribution-target-group" style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '6px' }}>
-                  اختر المجموعة المستهدفة:
+                  {tx("اختر المجموعة المستهدفة:", "Choose the target group:")}
                 </label>
                 <select
                   id="distribution-target-group"
@@ -580,7 +585,7 @@ export const AdminDistributionView = () => {
                 >
                   {groups.map((g) => (
                     <option key={g.id} value={g.id}>
-                      {g.name} ({g.teacherName || 'معلمة معتمدة'}) - {g.studentsCount ?? 0} طالبة
+                      {g.name} ({g.teacherName || tx('معلمة معتمدة', "Approved teacher")}) - {g.studentsCount ?? 0} {tx("طالبة", "Student")}
                     </option>
                   ))}
                 </select>
@@ -588,7 +593,7 @@ export const AdminDistributionView = () => {
 
               <div>
                 <label style={{ display: 'block', fontSize: '13px', fontWeight: 700, color: 'var(--text-primary)', marginBottom: '6px' }}>
-                  المعلمة المشرفة (اختياري، يتبع المجموعة افتراضياً):
+                  {tx("المعلمة المشرفة (اختياري، يتبع المجموعة افتراضياً):", "Supervising teacher (optional, follows the group by default):")}
                 </label>
                 <select
                   value={targetTeacherId}
@@ -605,7 +610,7 @@ export const AdminDistributionView = () => {
                     boxSizing: 'border-box'
                   }}
                 >
-                  <option value="">نفس معلمة المجموعة الافتراضية</option>
+                  <option value="">{tx("نفس معلمة المجموعة الافتراضية", "Same as the group's teacher")}</option>
                   {teachers.map((t) => (
                     <option key={t.uid} value={t.uid}>
                       {t.name} ({t.email})
@@ -632,7 +637,7 @@ export const AdminDistributionView = () => {
                     cursor: 'pointer'
                   }}
                 >
-                  إلغاء
+                  {tx("إلغاء", "Cancel")}
                 </button>
                 <button
                   type="submit"
@@ -649,7 +654,7 @@ export const AdminDistributionView = () => {
                     boxShadow: '0 4px 12px rgba(16, 185, 129, 0.25)'
                   }}
                 >
-                  {isSubmitting ? 'جاري التوزيع...' : 'تأكيد التوزيع والحفظ 🌿'}
+                  {isSubmitting ? tx('جاري التوزيع...', "Assigning...") : tx('تأكيد التوزيع والحفظ 🌿', "Confirm and save 🌿")}
                 </button>
               </div>
             </form>

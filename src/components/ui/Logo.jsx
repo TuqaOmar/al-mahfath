@@ -86,10 +86,10 @@ export const Logo = ({ size = 32, className = '', showText = true }) => {
       {showText && (
         <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1 }}>
           <span style={{ fontSize: size * 0.55, fontWeight: 800, fontFamily: 'var(--font-heading)', letterSpacing: '-0.5px' }}>
-            المحفظ <span className="text-gradient">الذكي</span>
+            المحفظ <span className="text-gradient">الإلكتروني</span>
           </span>
           <span style={{ fontSize: size * 0.22, color: 'var(--text-secondary)', letterSpacing: '1px', fontWeight: 600, marginTop: '2px' }}>
-            المحفظ الإلكتروني
+            Ma7fath AI
           </span>
         </div>
       )}

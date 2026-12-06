@@ -1,6 +1,7 @@
 import React from 'react';
 import { Check, Sparkles, Layers, RefreshCw } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { arCount } from '../lib/arabicCount';
 
 const JUZ_NAMES_AR = [
   'الجزء 1 (آلم - البقرة)',
@@ -144,7 +145,7 @@ export const JuzMultiSelector = ({ selectedJuzs = [1, 30], onChange }) => {
           <Layers size={18} color="var(--primary)" />
           <span style={{ fontSize: '13px', fontWeight: 'bold', color: 'var(--text-primary)' }}>
             {lang === 'ar' 
-              ? `المحفوظ المحدد: ${currentArray.length} أجزاء (${currentArray.length === 0 ? 'لا يوجد أجزاء مسبقة' : currentArray.map(n => `جزء ${n}`).join('، ')})`
+              ? `المحفوظ المحدد: ${currentArray.length === 0 ? 'لا شيء' : arCount(currentArray.length, 'juz')} (${currentArray.length === 0 ? 'لا يوجد أجزاء مسبقة' : currentArray.map(n => `جزء ${n}`).join('، ')})`
               : `Selected: ${currentArray.length} Juzs (${currentArray.map(n => `Juz ${n}`).join(', ')})`
             }
           </span>

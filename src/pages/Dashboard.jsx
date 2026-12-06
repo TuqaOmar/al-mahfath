@@ -80,6 +80,7 @@ import { useBackHandler } from '../hooks/useBackHandler';
 import { useSoftKeyboard } from '../hooks/useSoftKeyboard';
 import { getFortressPlanFromFirestore, saveFortressPlanToFirestore, currentFortressCompletion, numericFortressCompletion, fortressKeys } from '../lib/fortressService';
 import { defaultAvatar } from '../lib/avatar';
+import { arCount } from '../lib/arabicCount';
 
 // Heavy views load on first open: MindMapsView pulls the 2.6MB mind-map JSON. (QA MFT-006)
 const SimilaritiesView = lazy(() => import('../components/SimilaritiesView').then(m => ({ default: m.SimilaritiesView })));
@@ -445,7 +446,7 @@ const Dashboard = () => {
                   </div>
                   <div>
                     <h4 style={{ margin: '0 0 2px 0', fontSize: '14px', fontWeight: 700, color: 'var(--text-primary)' }}>
-                      هل لديكِ رمز دعوة من معلمة حلقة في سَفَر؟ 👥
+                      هل لديكِ رمز دعوة من معلمة حلقة في المحفظ؟ 👥
                     </h4>
                     <p style={{ margin: 0, fontSize: '12px', color: 'var(--text-secondary)' }}>
                       انضمي لحلقتكِ بسهولة أو تابعي مسيرتكِ كحافظ مستقل دون أي إلزام.
@@ -1007,7 +1008,7 @@ const Dashboard = () => {
                 {isMobile ? (user?.name || (isRTL ? 'يا حافظ القرآن' : 'Learner')) : `${isRTL ? 'مرحباً،' : 'Welcome,'} ${user?.name || (isRTL ? 'يا حافظ القرآن' : 'Learner')}`}
               </span>
               <span className="mobile-profile-streak" style={{ fontSize: '12px', color: '#D97706', fontWeight: 600, whiteSpace: 'nowrap' }}>
-                🔥 {user?.streak ?? 0} {isRTL ? 'أيام صحبة القرآن' : 'day streak'}
+                🔥 {isRTL ? `صحبة القرآن: ${arCount(user?.streak ?? 0, 'day')}` : `${user?.streak ?? 0} day streak`}
               </span>
             </span>
           </button>
