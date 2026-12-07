@@ -1,5 +1,5 @@
 // Service Worker for Al-Mahfath AI PWA
-const CACHE_NAME = 'almahfath-cache-v1';
+const CACHE_NAME = 'almahfath-cache-v2';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
@@ -34,7 +34,8 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
   // Do not cache backend API requests or non-GET requests
-  if (event.request.method !== 'GET' || url.pathname.startsWith('/api/')) {
+  // Firebase sign-in pages (/__/auth/*, proxied by vercel.json) must never come from cache.
+  if (event.request.method !== 'GET' || url.pathname.startsWith('/api/') || url.pathname.startsWith('/__/')) {
     return;
   }
 

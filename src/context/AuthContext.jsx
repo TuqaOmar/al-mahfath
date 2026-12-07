@@ -6,7 +6,8 @@ import {
   signOut, 
   onAuthStateChanged,
   updateProfile,
-  signInAnonymously
+  signInAnonymously,
+  getRedirectResult
 } from 'firebase/auth';
 import { fetchWithAuth } from '../lib/api';
 import { doc, getDoc, getDocFromServer, setDoc, updateDoc, onSnapshot } from 'firebase/firestore';
@@ -123,6 +124,13 @@ export const AuthProvider = ({ children }) => {
         setActiveRoleState('user');
         setLoading(false);
       }
+    });
+
+    // Installed PWA signs in with Google by redirect (AuthModal). Success arrives through
+    // onAuthStateChanged; keep a failure so AuthModal can show its code.
+    getRedirectResult(auth).catch((error) => {
+      console.error('Google redirect sign-in failed:', error?.code, error?.message);
+      if (error?.code) sessionStorage.setItem('ma7fath_google_redirect_error', error.code);
     });
 
     return () => unsubscribe();
