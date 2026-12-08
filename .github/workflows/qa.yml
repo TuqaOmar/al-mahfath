@@ -32,6 +32,8 @@ jobs:
         run: |
           node qa/scripts/health.mjs
           cat qa/reports/health.md >> "$GITHUB_STEP_SUMMARY"
+          # Print this run's raw results so they can be copied into qa/results/ without the artifact.
+          for f in qa/results/*-github-actions.json; do echo "::group::$f"; echo "QA_RESULT_BEGIN"; cat "$f"; echo "QA_RESULT_END"; echo "::endgroup::"; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

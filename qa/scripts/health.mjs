@@ -14,12 +14,15 @@ const runs = existsSync(dir)
       .sort((a, b) => a.executedAt.localeCompare(b.executedAt))
   : [];
 
-// Latest outcome per (file, test name); later runs overwrite earlier ones.
-const latest = new Map();
-for (const run of runs) for (const r of run.results) for (const t of r.tests) {
-  latest.set(`${r.file}\u0000${t.name}`, { file: r.file, name: t.name, status: t.status, reason: t.reason || r.blockedBy || null, executedAt: run.executedAt, environment: run.environment, commit: run.commit });
-}
-const outcomes = [...latest.values()];
+// Each test file counts from its most recent run only: a later run of a file replaces
+// every earlier outcome of that file (so a file that was blocked and later ran fully
+// keeps no stale "blocked" entry).
+const latestByFile = new Map();
+for (const run of runs) for (const r of run.results) latestByFile.set(r.file, { run, r });
+const outcomes = [...latestByFile.values()].flatMap(({ run, r }) => r.tests.map((t) => ({
+  file: r.file, name: t.name, status: t.status, reason: t.reason || r.blockedBy || null,
+  executedAt: run.executedAt, environment: run.environment, commit: run.commit
+})));
 
 function matchRef(ref) {
   // A file that failed to load is recorded under its own name and stands for all its tests.

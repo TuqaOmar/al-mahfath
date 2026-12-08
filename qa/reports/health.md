@@ -1,6 +1,6 @@
 # Ma7fath QA — feature health
 
-Generated 2026-12-08T18:01:35.274Z from 1 run(s). Only executed tests count; nothing is estimated.
+Generated 2026-12-08T18:06:06.309Z from 1 run(s). Only executed tests count; nothing is estimated.
 
 Features: 36 · ⛔ blocked 10 · ⚫ untested 8 · ⚪ not-run 15 · 🟢 passing 1 · 🟡 partial 2
 Executed tests: 7 passed, 0 failed, 5 blocked · Open bugs: 11
