@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة فحص المحفظ</title>
+<meta name="claude:search" content="A QA dashboard for a Quran memorization web app. It shows feature health from real test runs as a map of coloured tiles, open bugs by severity, test execution history and which test layers are wired. Filter features by role, health, risk, test type, environment and date, and open a detail page per feature. Like a CI health board or a quality inspection report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an inspection report for the person who owns the app
+   IDEA the app's own Quran map: features as coloured squares, like pages on the memorization map
+   PICTURE a grid of 36 feature tiles grouped by area, coloured by health, ringed by risk
+   COLOUR white ground, Mahfath green #047857 leads, coral #d9480f for failures and critical bugs
+   TYPE IBM Plex Sans Arabic 700 + 400
+   LAYOUT finding + figures on top, the map full width under it; filters, table, runs, bugs below; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#14211d,#e6efe9);--mute:light-dark(#55665f,#9fb2a9);--line:light-dark(#dbe5e0,#24342e);--panel:light-dark(#f2f7f4,#13211c);--green:light-dark(#047857,#34d399);--amber:light-dark(#b45309,#fbbf24);--coral:light-dark(#c2410c,#fb923c);--slate:light-dark(#64748b,#94a3b8);--pale:light-dark(#e2e8e5,#2a3a34)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:0 0 6px;text-wrap:balance;font-weight:700}
+h2{font-size:24px;margin:0 0 14px;line-height:1.25}
+h3{font-size:17px;margin:0 0 8px}
+.mute{color:var(--mute)}.small{font-size:13.5px}
+a{color:var(--green)}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:13.5px}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;font-size:13.5px}
+.dot{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.h-passing{background:var(--green)}.h-partial{background:var(--amber)}.h-failing{background:var(--coral)}.h-blocked{background:var(--slate)}.h-not-run{background:var(--pale);border:1px solid var(--slate)}.h-untested{background:transparent;border:1.5px dashed var(--slate)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute)}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;border-top:2px solid var(--ink)}
+.fig1{padding:12px 0 6px;border-bottom:1px solid var(--line)}
+.fig1 b{display:block;font-size:clamp(26px,3vw,34px);line-height:1.1;font-variant-numeric:tabular-nums}
+.fig1 span{font-size:13.5px;color:var(--mute)}
+.fig1.bad b{color:var(--coral)}.fig1.good b{color:var(--green)}
+</style>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1 id="finding">لوحة فحص المحفظ</h1>
+    <p class="mute" id="sub" style="margin:0">من نتائج تشغيل حقيقية فقط.</p>
+  </div>
+  <div class="figs" id="figs"></div>
+</div></header>
+
+<style>
+.mapband{background:var(--panel)}
+.maphead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:end;margin-bottom:14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(13.5em,1fr));gap:18px 22px}
+.area h3{font-size:14px;color:var(--mute);font-weight:500;margin:0 0 6px}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{width:62px;height:62px;border-radius:8px;display:flex;flex-direction:column;justify-content:space-between;padding:6px;text-decoration:none;color:#fff;font-size:12.5px;font-weight:700;direction:ltr;position:relative}
+.tile small{font-weight:400;font-size:11px;opacity:.9}
+.tile.h-not-run,.tile.h-untested{color:var(--ink)}
+.tile.r-critical{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--coral)}
+.tile.r-high{box-shadow:0 0 0 3px var(--bg),0 0 0 4px var(--amber)}
+.tile:hover{transform:translateY(-2px)}
+.tile{transition:transform .15s}
+</style>
+<section class="band mapband" id="map-sec"><div class="wrap">
+  <div class="maphead">
+    <div><h2 style="margin:0">خريطة الميزات</h2><p class="mute small" style="margin:2px 0 0">كل مربع ميزة، لونه من نتائج اختباراتها، والإطار أسوأ مشكلة مفتوحة عليها. اضغطي على المربع للتفاصيل.</p></div>
+    <div class="legend" id="legend"></div>
+  </div>
+  <div class="areas" id="areas"></div>
+</div></section>
+
+<style>
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:10px;margin-bottom:14px}
+.filters label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--mute)}
+.count{margin:0 0 8px}
+tr.row{cursor:pointer}tr.row:hover td{background:var(--panel)}
+.cov{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:26px;margin-top:8px}
+.bar{display:flex;height:12px;border-radius:4px;overflow:hidden;background:var(--pale)}
+.bar i{display:block;height:100%}
+.covrow{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+</style>
+<section class="band" id="features-sec"><div class="wrap">
+  <h2>الميزات</h2>
+  <div class="filters">
+    <label for="f-q">بحث<input id="f-q" type="search" placeholder="اسم أو معرّف"></label>
+    <label for="f-role">الدور<select id="f-role"></select></label>
+    <label for="f-health">الصحة<select id="f-health"></select></label>
+    <label for="f-risk">الخطورة<select id="f-risk"></select></label>
+    <label for="f-type">نوع الاختبار<select id="f-type"></select></label>
+    <label for="f-env">البيئة<select id="f-env"></select></label>
+    <label for="f-date">آخر تشغيل منذ<input id="f-date" type="date"></label>
+  </div>
+  <p class="mute small count" id="fcount"></p>
+  <div class="scroll"><table class="stack" id="ftable"><thead><tr><th>المعرّف</th><th>الميزة</th><th>الأولوية</th><th>الصحة</th><th>الخطورة</th><th class="n">نجح</th><th class="n">فشل</th><th class="n">محجوب</th><th class="n">لم يُشغَّل</th><th>آخر تشغيل</th></tr></thead><tbody></tbody></table></div>
+  <h3 style="margin-top:28px">التغطية حسب الدور</h3>
+  <p class="mute small" style="margin:0">نسبة الميزات التي يشملها الدور ولكل اختباراتها نتائج ناجحة.</p>
+  <div class="cov" id="cov"></div>
+</div></section>
+
+<style>
+.runs{display:grid;gap:10px}
+.run{display:grid;grid-template-columns:minmax(9em,auto) minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.run .bar{height:16px}
+@media(max-width:600px){.run{grid-template-columns:minmax(0,1fr)}}
+.layers{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:8px}
+.layer{padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px}
+.layer b{display:block;font-weight:500;direction:ltr;text-align:start}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,26em),1fr));gap:32px}
+</style>
+<section class="band mapband"><div class="wrap two">
+  <div>
+    <h2>آخر التشغيلات</h2>
+    <div class="runs" id="runs"></div>
+  </div>
+  <div>
+    <h2>طبقات الاختبار</h2>
+    <p class="mute small" style="margin-top:-6px">مُفعّلة = لها تشغيل مسجَّل. الباقي لم يُربط بعد، ولا يُعرض له أي رقم.</p>
+    <div class="layers" id="layers"></div>
+    <h3 style="margin-top:22px">اختبار الجوال</h3>
+    <div id="mobile"></div>
+    <h3 style="margin-top:22px">نشاط الوكلاء الذكيين</h3>
+    <p class="mute small" id="agents"></p>
+  </div>
+</div></section>
+
+<style>
+.bug{border-top:1px solid var(--line);padding:12px 0}
+.bug summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline;list-style:none;min-height:44px}
+.bug summary::-webkit-details-marker{display:none}
+.sev{font-size:13px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.sev-critical{background:var(--coral);color:#fff}.sev-high{background:var(--amber);color:#fff}.sev-medium{background:var(--pale)}.sev-low{border:1px solid var(--line)}
+dl.kv{display:grid;grid-template-columns:9em minmax(0,1fr);gap:6px 14px;margin:10px 0 0;font-size:15px}
+dl.kv dt{color:var(--mute)}dl.kv dd{margin:0}
+@media(max-width:600px){dl.kv{grid-template-columns:minmax(0,1fr)}dl.kv dd{margin-bottom:6px}}
+code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;font-size:13.5px}
+</style>
+<section class="band" id="bugs-sec"><div class="wrap">
+  <h2>المشاكل المفتوحة</h2>
+  <div id="bugs"></div>
+</div></section>
+
+<style>
+#detail{position:fixed;inset:0;background:var(--bg);overflow-y:auto;z-index:5}
+#detail[hidden]{display:none}
+.dhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:start}
+.tags{display:flex;flex-wrap:wrap;gap:8px 18px;margin:10px 0 0}
+ul.plain{margin:6px 0 0;padding-inline-start:20px}
+</style>
+<section id="detail" hidden aria-labelledby="d-title" role="region"><div class="band"><div class="wrap" id="dbody"></div></div></section>
+
+<footer class="band mute small" style="border-top:1px solid var(--line)"><div class="wrap" id="foot"></div></footer>
+
+<script id="qa-data" type="application/json">null</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('qa-data').textContent);
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const HL = { passing: 'ناجحة', partial: 'جزئية', failing: 'فاشلة', blocked: 'محجوبة', 'not-run': 'لم تُشغَّل', untested: 'بلا اختبارات' };
+const HORDER = ['failing', 'blocked', 'partial', 'not-run', 'untested', 'passing'];
+const SEV = { critical: 'حرجة', high: 'عالية', medium: 'متوسطة', low: 'منخفضة', none: 'لا شيء' };
+const PRI = { critical: 'حرجة', high: 'عالية', medium: 'متوسطة', low: 'منخفضة' };
+const ROLE = { guest: 'زائر', student: 'طالبة', teacher: 'معلمة', admin: 'مشرفة' };
+const AREA = { AUTH: 'الحساب والدخول', QURAN: 'المصحف', REC: 'التسميع', MAP: 'خريطة القرآن', PLAN: 'الخطط', STUDY: 'أدوات الدراسة', AI: 'المساعد الذكي', PROG: 'التقدم', COMM: 'المجتمع', NOTIF: 'الإشعارات', PROF: 'الملف الشخصي', GRP: 'الحلقات', TCH: 'المعلمة', ADM: 'المشرفة', PUB: 'الصفحة العامة', X: 'عام', SEC: 'الأمان' };
+const ENV = { 'github-actions': 'GitHub Actions', 'claude-sandbox': 'بيئة Claude', local: 'محلي' };
+const fmt = (iso) => iso ? new Date(iso).toLocaleString('ar-JO-u-nu-latn', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Amman' }) : '—';
+const day = (iso) => iso ? new Date(iso).toLocaleDateString('ar-JO-u-nu-latn', { dateStyle: 'medium', timeZone: 'Asia/Amman' }) : '—';
+const chip = (h) => `<span class="chip"><span class="dot h-${esc(h)}"></span>${esc(HL[h] || h)}</span>`;
+const F = D.features;
+const S = D.summary;
+
+// Header: finding and figures, all from the summary.
+const passed = S.executedTests.passed, failed = S.executedTests.failed, blocked = S.executedTests.blocked;
+const fullyPassing = F.filter((f) => f.health === 'passing').length;
+const noRun = F.filter((f) => ['not-run', 'untested'].includes(f.health)).length;
+$('#finding').textContent = failed
+  ? `${failed} اختبار فشل في آخر تشغيل، و${fullyPassing} من ${F.length} ميزة ناجحة بالكامل`
+  : `لا فشل في ${passed} اختبارًا شُغِّل، لكن ${noRun} من ${F.length} ميزة لم يُشغَّل لها أي اختبار`;
+const last = D.runs[0];
+$('#sub').textContent = last ? `آخر تشغيل: ${fmt(last.executedAt)} على ${ENV[last.environment] || last.environment} (commit ${last.commit || '—'}). أرقام من تشغيلات حقيقية فقط.` : 'لا توجد تشغيلات مسجلة بعد.';
+const openBugs = D.bugs.filter((b) => ['open', 'in-progress'].includes(b.status));
+const crit = openBugs.filter((b) => ['critical', 'high'].includes(b.severity)).length;
+const covered = F.filter((f) => f.tests.length).length;
+const figs = [
+  { v: F.length, l: 'ميزة في السجل' },
+  { v: `${covered}`, l: `لها اختبارات (${Math.round(covered / F.length * 100)}%)` },
+  { v: passed, l: 'اختبار نجح', c: 'good' },
+  { v: failed, l: 'اختبار فشل', c: failed ? 'bad' : '' },
+  { v: blocked, l: 'محجوب (لم يبدأ)' },
+  { v: crit, l: 'مشكلة حرجة أو عالية', c: crit ? 'bad' : '' }
+];
+$('#figs').innerHTML = figs.map((x) => `<div class="fig1 ${x.c || ''}"><b>${esc(x.v)}</b><span>${esc(x.l)}</span></div>`).join('');
+
+// Feature map.
+$('#legend').innerHTML = HORDER.slice().reverse().map((h) => `${chip(h)}`).join('') + '<span class="chip"><span class="dot" style="box-shadow:0 0 0 2px var(--coral)"></span>إطار = مشكلة حرجة</span>';
+const areas = {};
+for (const f of F) (areas[f.id.split('-')[0]] ||= []).push(f);
+$('#areas').innerHTML = Object.entries(areas).map(([k, list]) => `<div class="area"><h3>${esc(AREA[k] || k)}</h3><div class="tiles">${list.map((f) =>
+  `<a class="tile h-${esc(f.health)} r-${esc(f.risk)}" href="#f-${esc(f.id)}" title="${esc(f.nameAr || f.name)} · ${esc(HL[f.health])}"><span>${esc(f.id)}</span><small>${esc(f.counts.passed)}✓ ${f.counts.failed ? esc(f.counts.failed) + '✗' : ''}</small></a>`).join('')}</div></div>`).join('');
+
+// Filters.
+const opts = (id, all, entries) => { $(id).innerHTML = `<option value="">${all}</option>` + entries.map(([v, l]) => `<option value="${esc(v)}">${esc(l)}</option>`).join(''); };
+opts('#f-role', 'كل الأدوار', Object.entries(ROLE));
+opts('#f-health', 'كل الحالات', HORDER.map((h) => [h, HL[h]]));
+opts('#f-risk', 'أي خطورة', Object.entries(SEV));
+opts('#f-type', 'كل الأنواع', [...new Set(F.flatMap((f) => f.testTypes))].map((t) => [t, t]));
+opts('#f-env', 'كل البيئات', [...new Set(F.flatMap((f) => f.environments))].map((e) => [e, ENV[e] || e]));
+const PR = ['critical', 'high', 'medium', 'low'];
+const drawTable = () => {
+  const q = $('#f-q').value.trim().toLowerCase(), role = $('#f-role').value, h = $('#f-health').value, risk = $('#f-risk').value, type = $('#f-type').value, env = $('#f-env').value, date = $('#f-date').value;
+  const rows = F.filter((f) => (!q || (f.id + ' ' + f.name + ' ' + (f.nameAr || '')).toLowerCase().includes(q))
+    && (!role || f.roles.includes(role)) && (!h || f.health === h) && (!risk || f.risk === risk)
+    && (!type || f.testTypes.includes(type)) && (!env || f.environments.includes(env))
+    && (!date || (f.lastExecuted && f.lastExecuted.slice(0, 10) >= date)))
+    .sort((a, b) => HORDER.indexOf(a.health) - HORDER.indexOf(b.health) || PR.indexOf(a.priority) - PR.indexOf(b.priority));
+  $('#fcount').textContent = `${rows.length} من ${F.length} ميزة`;
+  $('#ftable tbody').innerHTML = rows.map((f) => `<tr class="row" data-id="${esc(f.id)}" tabindex="0"><td data-l="المعرّف"><code>${esc(f.id)}</code></td><td data-l="الميزة">${esc(f.nameAr || f.name)}</td><td data-l="الأولوية">${esc(PRI[f.priority])}</td><td data-l="الصحة">${chip(f.health)}</td><td data-l="الخطورة">${f.risk === 'none' ? '—' : `<span class="sev sev-${esc(f.risk)}">${esc(SEV[f.risk])}</span>`}</td><td class="n" data-l="نجح">${esc(f.counts.passed)}</td><td class="n" data-l="فشل">${esc(f.counts.failed)}</td><td class="n" data-l="محجوب">${esc(f.counts.blocked)}</td><td class="n" data-l="لم يُشغَّل">${esc(f.counts.notRun)}</td><td data-l="آخر تشغيل">${esc(day(f.lastExecuted))}</td></tr>`).join('') || '<tr><td colspan="10" class="mute">لا ميزات تطابق هذه الفلاتر.</td></tr>';
+};
+for (const id of ['#f-q', '#f-role', '#f-health', '#f-risk', '#f-type', '#f-env', '#f-date']) $(id).addEventListener('input', drawTable);
+$('#ftable').addEventListener('click', (e) => { const r = e.target.closest('tr.row'); if (r) location.hash = 'f-' + r.dataset.id; });
+$('#ftable').addEventListener('keydown', (e) => { const r = e.target.closest('tr.row'); if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); location.hash = 'f-' + r.dataset.id; } });
+drawTable();
+
+// Role coverage.
+$('#cov').innerHTML = `<div>${Object.entries(ROLE).map(([r, label]) => {
+  const list = F.filter((f) => f.roles.includes(r));
+  const ok = list.filter((f) => f.health === 'passing').length, part = list.filter((f) => f.health === 'partial').length;
+  return `<div class="covrow"><span>${esc(label)}</span><span class="bar" title="${ok} ناجحة، ${part} جزئية من ${list.length}"><i class="h-passing" style="width:${list.length ? ok / list.length * 100 : 0}%"></i><i class="h-partial" style="width:${list.length ? part / list.length * 100 : 0}%"></i></span><span class="small mute" style="white-space:nowrap">${ok}/${list.length}</span></div>`;
+}).join('')}</div><div class="small mute">${chip('passing')} كل اختباراتها نجحت &nbsp; ${chip('partial')} نجح جزء منها</div>`;
+
+// Runs.
+$('#runs').innerHTML = D.runs.length ? D.runs.slice(0, 8).map((r) => {
+  const t = r.suites.reduce((a, s) => ({ p: a.p + s.passed, f: a.f + s.failed, b: a.b + s.blocked }), { p: 0, f: 0, b: 0 });
+  const n = t.p + t.f + t.b || 1;
+  return `<div class="run"><div><b style="font-weight:500">${esc(fmt(r.executedAt))}</b><div class="small mute">${esc(ENV[r.environment] || r.environment)} · <code>${esc(r.commit || '—')}</code></div></div><span class="bar"><i class="h-passing" style="width:${t.p / n * 100}%"></i><i class="h-failing" style="width:${t.f / n * 100}%"></i><i class="h-blocked" style="width:${t.b / n * 100}%"></i></span><span class="small" style="white-space:nowrap">${t.p} نجح · ${t.f} فشل · ${t.b} محجوب</span></div>`;
+}).join('') : '<p class="mute">لا تشغيلات بعد.</p>';
+
+// Test layers: wired only if a run used that runner.
+const used = new Set(D.runs.flatMap((r) => r.suites.map((s) => s.runner)));
+$('#layers').innerHTML = D.runners.map((k) => `<div class="layer"><b>${esc(k)}</b><span class="chip"><span class="dot ${used.has(k) ? 'h-passing' : 'h-untested'}"></span>${used.has(k) ? 'مُفعّلة' : 'لم تُربط بعد'}</span></div>`).join('');
+const mobile = F.filter((f) => ['X-02', 'X-03', 'X-04', 'AUTH-02'].includes(f.id));
+$('#mobile').innerHTML = mobile.map((f) => `<div class="covrow" style="grid-template-columns:minmax(0,1fr) auto"><a href="#f-${esc(f.id)}">${esc(f.nameAr || f.name)}</a>${chip(f.health)}</div>`).join('') + `<p class="small mute">Maestro (أندرويد وiOS) ${used.has('maestro') ? 'مُفعّل' : 'لم يُربط بعد'}.</p>`;
+$('#agents').textContent = D.agents.length ? '' : 'لا نشاط بعد: الوكلاء في المرحلة 8، ولن يظهر هنا إلا ما يسجّلونه فعلًا.';
+
+// Bugs.
+const bugHtml = (b) => `<details class="bug"><summary><span class="sev sev-${esc(b.severity)}">${esc(SEV[b.severity])}</span><code>${esc(b.id)}</code><b style="font-weight:500">${esc(b.titleAr || b.title)}</b><span class="small mute">${esc(b.priority)} · ${b.features.map((x) => `<a href="#f-${esc(x)}">${esc(x)}</a>`).join('، ')}</span></summary>
+<dl class="kv"><dt>الحالة</dt><dd>${esc(b.status)} · وُجدت ${esc(b.foundAt)} (${esc(b.foundBy)})</dd><dt>البيئة</dt><dd>${esc(b.environment || '—')}</dd>
+<dt>خطوات الإعادة</dt><dd><ol class="plain">${b.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></dd>
+<dt>المتوقع</dt><dd>${esc(b.expected)}</dd><dt>الفعلي</dt><dd>${esc(b.actual)}</dd>
+<dt>السبب المحتمل</dt><dd>${esc(b.suspectedRootCause)}</dd><dt>الحل المقترح</dt><dd>${esc(b.suggestedFix)}</dd>
+<dt>الأدلة</dt><dd>${b.evidence.length ? b.evidence.map((e) => /^https?:/.test(e) ? `<a href="${esc(e)}">${esc(e)}</a>` : `<code>${esc(e)}</code>`).join('<br>') : 'لا لقطات أو سجلات مرفقة بعد'}</dd>
+<dt>التحقق</dt><dd>${esc(b.verification.status)}${b.verification.date ? ' · ' + esc(b.verification.date) : ''}</dd></dl></details>`;
+const SO = ['critical', 'high', 'medium', 'low'];
+$('#bugs').innerHTML = openBugs.length ? openBugs.slice().sort((a, b) => SO.indexOf(a.severity) - SO.indexOf(b.severity)).map(bugHtml).join('') : '<p class="mute">لا مشاكل مفتوحة.</p>';
+
+// Feature detail view (#f-ID).
+const detail = (id) => {
+  const f = F.find((x) => x.id === id);
+  if (!f) { $('#detail').hidden = true; return; }
+  const list = (a) => a.length ? `<ul class="plain">${a.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : '<span class="mute">—</span>';
+  const codes = (a) => a.length ? a.map((x) => `<code>${esc(x)}</code>`).join('<br>') : '<span class="mute">—</span>';
+  const bugs = D.bugs.filter((b) => f.openBugs.includes(b.id));
+  $('#dbody').innerHTML = `<div class="dhead"><div><p class="small mute" style="margin:0"><code>${esc(f.id)}</code> · ${esc(f.name)}</p><h1 id="d-title" style="font-size:clamp(26px,3.5vw,38px)">${esc(f.nameAr || f.name)}</h1></div><a href="#" id="back" class="chip" style="min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink)">← رجوع للوحة</a></div>
+<p style="max-width:70ch">${esc(f.description)}</p>
+<div class="tags">${chip(f.health)}<span class="chip">الخطورة: ${f.risk === 'none' ? 'لا مشاكل مفتوحة' : `<span class="sev sev-${esc(f.risk)}">${esc(SEV[f.risk])}</span>`}</span><span class="chip">الأولوية: ${esc(PRI[f.priority])}</span><span class="chip">الأدوار: ${f.roles.map((r) => esc(ROLE[r])).join('، ')}</span><span class="chip">آخر تشغيل: ${esc(fmt(f.lastExecuted))}</span></div>
+<div class="two" style="margin-top:26px"><div>
+<h2>الاختبارات</h2>${f.tests.length ? `<div class="scroll"><table class="stack"><thead><tr><th>الملف</th><th>النوع</th><th>الاختبار</th><th>آخر نتيجة</th></tr></thead><tbody>${f.tests.flatMap((t) => (t.outcomes.length ? t.outcomes : [{ name: t.match || '(كل الملف)', status: 'not-run' }]).map((o) => `<tr><td data-l="الملف"><code>${esc(t.file)}</code></td><td data-l="النوع"><code>${esc(t.type)}</code></td><td data-l="الاختبار">${esc(o.name)}${o.reason ? `<div class="small mute">${esc(o.reason)}</div>` : ''}</td><td data-l="آخر نتيجة">${chip(o.status === 'passed' ? 'passing' : o.status === 'failed' ? 'failing' : o.status === 'blocked' ? 'blocked' : 'not-run')}</td></tr>`)).join('')}</tbody></table></div>` : '<p class="mute">لا يوجد اختبار آلي لهذه الميزة بعد.</p>'}
+<h2 style="margin-top:26px">سجل التشغيل</h2>${f.history.length ? `<div class="scroll"><table class="stack"><thead><tr><th>التاريخ</th><th>البيئة</th><th>commit</th><th class="n">نجح</th><th class="n">فشل</th><th class="n">محجوب</th></tr></thead><tbody>${f.history.map((h) => `<tr><td data-l="التاريخ">${esc(fmt(h.executedAt))}</td><td data-l="البيئة">${esc(ENV[h.environment] || h.environment)}</td><td data-l="commit"><code>${esc(h.commit || '—')}</code></td><td class="n" data-l="نجح">${esc(h.passed)}</td><td class="n" data-l="فشل">${esc(h.failed)}</td><td class="n" data-l="محجوب">${esc(h.blocked)}</td></tr>`).join('')}</tbody></table></div>` : '<p class="mute">لم تُشغَّل اختبارات هذه الميزة في أي تشغيل مسجَّل.</p>'}
+<h2 style="margin-top:26px">المشاكل المفتوحة</h2>${bugs.length ? bugs.map(bugHtml).join('') : '<p class="mute">لا شيء.</p>'}
+<h2 style="margin-top:26px">لقطات وتقارير</h2><p class="mute">لا لقطات أو تتبّعات Playwright مسجلة لهذه الميزة بعد (تبدأ مع المرحلة 6).</p>
+</div><div>
+<h2>السيناريوهات</h2>${list(f.scenarios)}
+<h2 style="margin-top:26px">أين في الكود</h2><dl class="kv"><dt>المسارات</dt><dd>${codes(f.routes)}</dd><dt>التبويبات</dt><dd>${codes(f.tabs)}</dd><dt>الملفات</dt><dd>${codes(f.components)}</dd><dt>نقاط API</dt><dd>${codes(f.endpoints)}</dd><dt>يعتمد على</dt><dd>${list(f.dependencies)}</dd></dl>
+</div></div>`;
+  $('#detail').hidden = false;
+  $('#detail').scrollTop = 0;
+  $('#back').focus();
+};
+const route = () => { const m = location.hash.match(/^#f-([A-Z]+-\d+)$/); if (m) detail(m[1]); else $('#detail').hidden = true; };
+window.addEventListener('hashchange', route);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('#detail').hidden) location.hash = ''; });
+route();
+
+$('#foot').textContent = `بُنيت في ${fmt(D.builtAt)} من qa/registry وqa/bugs وqa/results (${D.runs.length} تشغيلات). اللوحة تعرض البيانات فقط ولا تحسب أرقامًا من عندها. لإعادة البناء: node qa/scripts/health.mjs ثم node qa/scripts/build-dashboard.mjs`;
+}
+</script>
+</body>
+</html>

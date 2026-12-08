@@ -1053,8 +1053,12 @@ _safarEcosystem، database، Firestore، محرك التسميع_
 ### `qa/scripts/health.mjs`
 - **يفعل:** يجمع السجل مع آخر تشغيل لكل ملف اختبار ويحسب صحة كل ميزة، والخطر (أسوأ مشكلة مفتوحة) بجانبها (passing/partial/failing/blocked/not-run/untested) → `qa/reports/health.json` و`health.md`.
 
+### `qa/dashboard/template.html` و`qa/scripts/build-dashboard.mjs`
+- **يفعل:** يبني `qa/dashboard/index.html` صفحة واحدة مستقلة (RTL، فاتح وداكن) تضمّ البيانات من registry وbugs وhealth.json وresults: العنوان من النتيجة، أرقام رئيسية، خريطة مربعات الميزات (اللون=الصحة، الإطار=الخطر)، جدول بفلاتر (دور، صحة، خطورة، نوع اختبار، بيئة، تاريخ)، تغطية الأدوار، آخر التشغيلات، طبقات الاختبار، الجوال، الوكلاء، المشاكل، وصفحة لكل ميزة عبر #f-ID.
+- **انتبه:** الصفحة لا تحسب أي رقم بنفسها؛ أي رقم جديد يُحسب في health.mjs أو build-dashboard.mjs. شغّل health.mjs قبل build-dashboard. القيم تُدرج عبر esc() دائمًا.
+
 ### `.github/workflows/qa.yml`
-- **يفعل:** على كل PR: npm install (لأن package-lock غير متزامن، BUG-002) ثم validate وcheck-registry والاختبارات وhealth ورفع `qa/results` و`qa/reports` كـ artifact وعرض جدول الصحة في ملخص التشغيل. لا يمنع الدمج حاليًا.
+- **يفعل:** على كل PR: npm install (لأن package-lock غير متزامن، BUG-002) ثم validate وcheck-registry والاختبارات وhealth وbuild-dashboard ورفع `qa/results` و`qa/reports` كـ artifact وعرض جدول الصحة في ملخص التشغيل. لا يمنع الدمج حاليًا.
 
 ## طبقة: النشر و Service Workers
 _Vercel، PWA، إشعارات الخلفية_
