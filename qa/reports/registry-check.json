@@ -1,0 +1,21 @@
+{
+  "checkedAt": "2026-12-08T17:57:46.733Z",
+  "features": 36,
+  "errors": [],
+  "warnings": [
+    "AUTH-01: POST /api/auth/login is registered dynamically (matched \"login\")",
+    "AUTH-01: POST /api/auth/signup is registered dynamically (matched \"signup\")",
+    "AUTH-02: no automated tests",
+    "AUTH-03: no automated tests",
+    "AUTH-04: POST /api/admin/assign-teacher is registered dynamically (matched \"assign-teacher\")",
+    "AUTH-04: POST /api/admin/remove-teacher is registered dynamically (matched \"remove-teacher\")",
+    "STUDY-01: no automated tests",
+    "STUDY-02: no automated tests",
+    "TCH-01: POST /api/teacher/:teacherId/add-student is registered dynamically (matched \"add-student\")",
+    "TCH-01: POST /api/teacher/:teacherId/enroll-student is registered dynamically (matched \"enroll-student\")",
+    "ADM-05: no automated tests",
+    "X-01: no automated tests",
+    "X-03: no automated tests",
+    "X-04: no automated tests"
+  ]
+}

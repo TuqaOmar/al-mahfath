@@ -1,0 +1,39 @@
+name: QA (phase 1)
+
+# Runs the registry check and the node:test suites on a clean machine with npm,
+# and uploads the real results. Informational only for now: it does not block merging
+# (blocking checks come in the CI phase).
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Registry matches the code
+        run: node qa/scripts/check-registry.mjs
+      - name: Run node:test suites
+        run: node qa/scripts/run-node-tests.mjs --env github-actions
+      - name: Feature health
+        if: always()
+        run: |
+          node qa/scripts/health.mjs
+          cat qa/reports/health.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qa-results
+          path: |
+            qa/results/
+            qa/reports/
