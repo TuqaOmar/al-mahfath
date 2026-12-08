@@ -46,21 +46,21 @@ No script needs any extra package, and no feature is hard-coded in the scripts.
 - A registry of 36 features covering every role, with 49 links to existing tests. `check-registry` passes with 0 errors.
 - A test runner and a health calculator that store only real results, plus a GitHub workflow that runs them.
 
-**Actual execution results (Claude's environment, commit 41046b9)**
+**Actual execution results**
 
-npm doesn't work in this environment, so only the tests that need no packages could run:
+| Environment | Passed | Failed | Couldn't start | Note |
+| --- | --- | --- | --- | --- |
+| GitHub Actions (PR #21) | 42 | 0 | 0 | Every `node:test` suite ran fully: recitation-engine 18, security 9, api-security 5, emulator-safety 3, page-map 4, account-deletion 2, rate-limit 1 |
+| Claude's environment (no npm) | 7 | 0 | 5 files | Missing packages: `@google/genai`, `firebase-admin`, `express` |
 
-- 7 tests passed: page-map (4), rate-limit (1), emulator-safety (2).
-- 0 tests failed.
-- 5 test files couldn't start for missing packages (`@google/genai`, `firebase-admin`, `express`): recitation-engine, security, api-security, account-deletion, and one emulator-safety test.
-- Not run: the Firebase Emulator, browser, and Playwright tests.
+Not run anywhere yet: the Firebase Emulator tests (27 in `firebase-emulator`, 14 in `firebase-browser`) and the 12 Playwright tests.
 
-Feature health: 1 passing · 2 partial · 10 blocked · 15 not-run · 8 untested. The 8 untested features: Google sign-in, the onboarding wizard, mind maps, similar verses, the tajweed lab, localization, the PWA, and the Capacitor apps.
+Feature health after the GitHub run: 5 passing · 8 partial · 15 not-run · 8 untested. The 8 untested features: Google sign-in, the onboarding wizard, mind maps, similar verses, the tajweed lab, localization, the PWA, and the Capacitor apps.
 
 **Not done in this phase**
 
 - The dashboard (phase 3), the database schema (phase 2), and every later phase.
-- No actual run on GitHub yet: the workflow runs when the PR opens.
+- The Emulator and Playwright tests aren't wired into the workflow yet (phases 5 and 6).
 
 **Notable issues found during discovery**
 

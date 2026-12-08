@@ -1,0 +1,239 @@
+{
+  "executedAt": "2026-12-08T18:07:22.881Z",
+  "environment": "github-actions",
+  "node": "v22.23.5",
+  "commit": "4460849",
+  "results": [
+    {
+      "file": "tests/recitation-engine.test.js",
+      "runner": "node:test",
+      "durationMs": 38537,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "reference: 604 pages and 114 surahs load",
+          "status": "passed"
+        },
+        {
+          "name": "perfect recitation of al-Fatiha scores 100",
+          "status": "passed"
+        },
+        {
+          "name": "same words without diacritics (speech-to-text style) still pass",
+          "status": "passed"
+        },
+        {
+          "name": "empty / unrelated recitation scores low",
+          "status": "passed"
+        },
+        {
+          "name": "missing half of the text lowers the score",
+          "status": "passed"
+        },
+        {
+          "name": "full-page comparison works on page 1",
+          "status": "passed"
+        },
+        {
+          "name": "repeating the same ayah twice is not rewarded as extra correct words",
+          "status": "passed"
+        },
+        {
+          "name": "streak: same day keeps, next day +1, gap resets (Amman time)",
+          "status": "passed"
+        },
+        {
+          "name": "Al-Fatiha: skipping ayah 1 (the Basmalah) must NOT give 100%",
+          "status": "passed"
+        },
+        {
+          "name": "empty recitation gives 0, not a crash or NaN",
+          "status": "passed"
+        },
+        {
+          "name": "words in shuffled order are penalised",
+          "status": "passed"
+        },
+        {
+          "name": "full page: reading only first ayah of page 2 is not near-perfect",
+          "status": "passed"
+        },
+        {
+          "name": "At-Tawbah (no Basmalah) perfect recitation = 100",
+          "status": "passed"
+        },
+        {
+          "name": "Muqattaat spelled out (\u0623\u0644\u0641 \u0644\u0627\u0645 \u0645\u064a\u0645) are accepted",
+          "status": "passed"
+        },
+        {
+          "name": "every one of the 604 pages self-compares to >=99",
+          "status": "passed"
+        },
+        {
+          "name": "every page passes when read as plain (no tashkeel) text, as speech-to-text returns",
+          "status": "passed"
+        },
+        {
+          "name": "missing ffmpeg is reported as an error instead of crashing the server",
+          "status": "passed"
+        },
+        {
+          "name": "MFT-101: correct text in Unicode NFC mark order scores \u226599 on every page",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/page-map.test.js",
+      "runner": "node:test",
+      "durationMs": 69,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "practice accuracy maps to excellent / review / critical",
+          "status": "passed"
+        },
+        {
+          "name": "a recited page that was never declared shows its recitation result",
+          "status": "passed"
+        },
+        {
+          "name": "the newer of declaration and recitation wins",
+          "status": "passed"
+        },
+        {
+          "name": "ayah-only attempts and teacher reviews do not change the colour",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/rate-limit.test.js",
+      "runner": "node:test",
+      "durationMs": 65,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "rate limit blocks a user after max requests and keeps users separate",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/account-deletion.test.js",
+      "runner": "node:test",
+      "durationMs": 137,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "account deletion removes all of the user data, keeps other users, then deletes Auth",
+          "status": "passed"
+        },
+        {
+          "name": "account deletion rejects an invalid uid before touching data",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/security.test.js",
+      "runner": "node:test",
+      "durationMs": 337,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "student has no teacher or admin authority",
+          "status": "passed"
+        },
+        {
+          "name": "teacher can act only as their own teacher identity",
+          "status": "passed"
+        },
+        {
+          "name": "admin can administer any teacher scope",
+          "status": "passed"
+        },
+        {
+          "name": "multi-role account receives every role from roles map",
+          "status": "passed"
+        },
+        {
+          "name": "teacher group and student relationship is enforced",
+          "status": "passed"
+        },
+        {
+          "name": "recitation page statistics are isolated per user",
+          "status": "passed"
+        },
+        {
+          "name": "Firestore rules keep roles and system counters outside self-editable fields",
+          "status": "passed"
+        },
+        {
+          "name": "Quran activity streak uses the Amman calendar boundary",
+          "status": "passed"
+        },
+        {
+          "name": "teacher relationship requires canonical active membership and current group ownership",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/api-security.test.js",
+      "runner": "node:test",
+      "durationMs": 514,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "protected teacher, admin, and recitation reads reject anonymous callers",
+          "status": "passed"
+        },
+        {
+          "name": "public recitation analysis cannot auto-save without authentication",
+          "status": "passed"
+        },
+        {
+          "name": "audio recitation checks require sign-in (QA MFT-007)",
+          "status": "passed"
+        },
+        {
+          "name": "public recitation analysis remains available when no save is requested",
+          "status": "passed"
+        },
+        {
+          "name": "legacy JSON authentication is retired in normal runtime, regardless of asserted identity",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/emulator-safety.test.js",
+      "runner": "node:test",
+      "durationMs": 344,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "emulator configuration fails closed outside isolated tests",
+          "status": "passed"
+        },
+        {
+          "name": "production server initialization rejects emulator hosts",
+          "status": "passed"
+        },
+        {
+          "name": "frontend emulator switch requires local emulator mode and excludes production config",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}
