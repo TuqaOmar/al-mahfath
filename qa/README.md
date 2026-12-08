@@ -67,3 +67,4 @@ Feature health: 1 passing · 2 partial · 10 blocked · 15 not-run · 8 untested
 - `VITE_GEMINI_API_KEY` is shipped in the site's public JS files.
 - No test covers Google sign-in, which is the most recent problem area.
 - Teachers aren't notified when a session is submitted.
+- `package-lock.json` is out of sync with `package.json` (it's missing `@axe-core/playwright` and `axe-core`), so `npm ci` fails. The workflow uses `npm install` until the lock file is regenerated.

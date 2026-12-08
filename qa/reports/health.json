@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generatedAt": "2026-12-08T17:57:46.773Z",
+    "generatedAt": "2026-12-08T18:01:35.274Z",
     "runs": [
       {
         "executedAt": "2026-12-08T17:56:31.504Z",
@@ -21,7 +21,7 @@
       "failed": 0,
       "blocked": 5
     },
-    "openBugs": 10
+    "openBugs": 11
   },
   "features": [
     {
@@ -1161,7 +1161,8 @@
       },
       "openBugs": [
         "VITE_GEMINI_API_KEY is shipped in the public JS bundle",
-        "Old private data remains in git history"
+        "Old private data remains in git history",
+        "package-lock.json is out of sync with package.json (@axe-core/playwright, axe-core): npm ci fails"
       ],
       "details": [
         {

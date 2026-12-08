@@ -20,7 +20,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # package-lock.json is missing @axe-core/playwright and axe-core, so `npm ci` fails.
+      # Use `npm install` until the lock file is regenerated (tracked as SEC-01/CI bug).
+      - run: npm install --no-audit --no-fund
       - name: Registry matches the code
         run: node qa/scripts/check-registry.mjs
       - name: Run node:test suites

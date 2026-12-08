@@ -1,9 +1,9 @@
 # Ma7fath QA — feature health
 
-Generated 2026-12-08T17:57:46.773Z from 1 run(s). Only executed tests count; nothing is estimated.
+Generated 2026-12-08T18:01:35.274Z from 1 run(s). Only executed tests count; nothing is estimated.
 
 Features: 36 · ⛔ blocked 10 · ⚫ untested 8 · ⚪ not-run 15 · 🟢 passing 1 · 🟡 partial 2
-Executed tests: 7 passed, 0 failed, 5 blocked · Open bugs: 10
+Executed tests: 7 passed, 0 failed, 5 blocked · Open bugs: 11
 
 | ID | Feature | Priority | Health | Passed | Failed | Blocked | Not run | Last executed | Open bugs |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -42,4 +42,4 @@ Executed tests: 7 passed, 0 failed, 5 blocked · Open bugs: 10
 | X-02 | تصميم الجوال والتنقل / Responsive mobile layout and navigation | high | ⚪ not-run | 0 | 0 | 0 | 1 | — | 0 |
 | X-03 | تثبيت التطبيق والعمل دون اتصال / PWA install, offline and updates | medium | ⚫ untested | 0 | 0 | 0 | 0 | — | 0 |
 | X-04 | تطبيقات الجوال الأصلية / Native apps (Capacitor Android/iOS) | medium | ⚫ untested | 0 | 0 | 0 | 0 | — | 2 |
-| SEC-01 | قواعد Firestore وصلاحيات الخادم / Firestore security rules and API authorization | critical | 🟡 partial | 2 | 0 | 3 | 0 | 2026-12-08 | 2 |
+| SEC-01 | قواعد Firestore وصلاحيات الخادم / Firestore security rules and API authorization | critical | 🟡 partial | 2 | 0 | 3 | 0 | 2026-12-08 | 3 |

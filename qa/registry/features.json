@@ -635,7 +635,7 @@
         {"file": "tests/api-security.test.js", "match": ""},
         {"file": "tests/emulator-safety.test.js", "match": ""}
       ],
-      "openBugs": ["VITE_GEMINI_API_KEY is shipped in the public JS bundle", "Old private data remains in git history"]
+      "openBugs": ["VITE_GEMINI_API_KEY is shipped in the public JS bundle", "Old private data remains in git history", "package-lock.json is out of sync with package.json (@axe-core/playwright, axe-core): npm ci fails"]
     }
   ]
 }
