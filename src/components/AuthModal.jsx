@@ -4,7 +4,8 @@ import { X, Mail, Lock, User, ArrowLeft, ArrowRight, Sparkles, CheckCircle2, Shi
 import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useNavigate } from 'react-router-dom';
-import { auth, googleProvider } from '../lib/firebase';
+import { auth, googleProvider, usesSameSiteAuth } from '../lib/firebase';
+import { isStandalonePWA } from '../utils/platform';
 import { signInWithPopup, signInWithRedirect } from 'firebase/auth';
 import { Logo } from './ui/Logo';
 import { useDialogDismiss } from '../hooks/useDialogDismiss';
@@ -34,7 +35,12 @@ export const AuthModal = ({ isOpen, onClose, initialMode = 'login' }) => {
       setEmail('');
       setPassword('');
       setName('');
-      setError('');
+      // A Google redirect that failed comes back to a fresh page; show its error here.
+      const redirectError = sessionStorage.getItem('ma7fath_google_redirect_error');
+      sessionStorage.removeItem('ma7fath_google_redirect_error');
+      setError(redirectError
+        ? (isRTL ? 'فشل تسجيل الدخول بحساب جوجل' : 'Failed to login with Google') + ` (${redirectError})`
+        : '');
     }
   }, [isOpen, initialMode]);
 
@@ -62,6 +68,14 @@ export const AuthModal = ({ isOpen, onClose, initialMode = 'login' }) => {
         // Popup on every browser, phones included: mobile Safari/Chrome block the
         // cross-site storage signInWithRedirect needs (authDomain is firebaseapp.com,
         // the app is on Vercel), so a redirect returns to the page signed out.
+        // Installed PWA (home-screen icon): a popup opens outside the app window
+        // (its own browser tab/sheet), so the result never reaches the app and the
+        // user lands back on the login page. A redirect stays inside the PWA window,
+        // and works on al-mahfath.vercel.app because authDomain is the same site there.
+        if (usesSameSiteAuth && isStandalonePWA()) {
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        }
         let result;
         try {
           result = await signInWithPopup(auth, googleProvider);

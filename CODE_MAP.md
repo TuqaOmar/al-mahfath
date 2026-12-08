@@ -86,7 +86,7 @@ _سياقات، Firebase، api، ترجمة، عناصر UI عامة — يست�
 - **يستخدمه:** AuthModal.jsx, LandingFooter.jsx, LandingNavbar.jsx, OnboardingWizard.jsx
 
 ### `src/context/AuthContext.jsx`
-- **يفعل:** يستمع لـ onAuthStateChanged ويحمّل users/{uid} من Firestore (أو ينشئ مستندًا افتراضيًا إن لم يوجد)، مع منع تحميلين متزامنين لنفس المستخدم. يوفر: user، activeRole/availableRoles/setActiveRole (الدور النشط محفوظ في localStorage لكل مستخدم)، login/signup (Firebase Auth بريد+كلمة مرور، رسائل خطأ عربية)، loginWithGoogle (ينتظر loadAuthenticatedProfile ويرجع الملف الكامل حتى يكون user في السياق قبل التنقل)، logout، deleteAccount، updateUserData (يسمح فقط بـ name/photoURL/preferences/favorites/fortressPlan/hasCompletedWizard ويرفض حقول الحفظ)، applyConfirmedUser (يقبل ملفًا فقط إن كان persisted ولنفس المستخدم)، refreshUserData (من الخادم مباشرة getDocFromServer، يرفض الكاش والكتابات المعلقة)، hasRole.
+- **يفعل:** يستمع لـ onAuthStateChanged ويحمّل users/{uid} من Firestore (أو ينشئ مستندًا افتراضيًا إن لم يوجد)، مع منع تحميلين متزامنين لنفس المستخدم. يوفر: user، activeRole/availableRoles/setActiveRole (الدور النشط محفوظ في localStorage لكل مستخدم)، login/signup (Firebase Auth بريد+كلمة مرور، رسائل خطأ عربية)، getRedirectResult عند التحميل (يحفظ رمز فشل redirect جوجل في sessionStorage لتعرضه AuthModal)، loginWithGoogle (ينتظر loadAuthenticatedProfile ويرجع الملف الكامل حتى يكون user في السياق قبل التنقل)، logout، deleteAccount، updateUserData (يسمح فقط بـ name/photoURL/preferences/favorites/fortressPlan/hasCompletedWizard ويرفض حقول الحفظ)، applyConfirmedUser (يقبل ملفًا فقط إن كان persisted ولنفس المستخدم)، refreshUserData (من الخادم مباشرة getDocFromServer، يرفض الكاش والكتابات المعلقة)، hasRole.
 - **لماذا:** قائمة الحقول المسموحة تطابق firestore.rules (isSafeProfileUpdate) حتى لا تُرفض الكتابة. الحماية من السباق (التحقق أن auth.currentUser لم يتغير قبل setUser) تمنع ظهور بيانات مستخدم سابق بعد تبديل الحساب.
 - **متى:** يغلف التطبيق كله؛ لا يعرض أي شيء حتى ينتهي loading الأول. كل شاشة تقرأ user منه.
 - **انتبه (حي):** بعد الدخول يستمع onSnapshot لـ users/{uid} ويدمج التغييرات في user (من جهاز آخر أو من الخادم: streak، الصفحات المصرّحة، الأدوار)؛ يتجاهل الكتابات المعلّقة والمستند المحذوف.
@@ -144,7 +144,7 @@ _سياقات، Firebase، api، ترجمة، عناصر UI عامة — يست�
 - **يستخدمه:** AiAssistant.jsx, AnalyticsView.jsx, Community.jsx, FiveFortressesPlan.jsx, QuranInteractiveView.jsx, QuranMapPage.jsx, SimilaritiesView.jsx, AdminDashboard.jsx, AdminDistributionView.jsx, AdminPerformanceDashboard.jsx, JoinGroupModal.jsx, TeacherDashboard.jsx, TeacherGroupsView.jsx, TeacherReportsView.jsx, TeacherStudentProfileModal.jsx, TeacherStudentsView.jsx, NotificationContext.jsx, useRecitationRecorder.js, fortressService.js, learningProfileService.js, OnboardingWizard.jsx
 
 ### `src/lib/firebase.js`
-- **يفعل:** تهيئ تطبيق Firebase مرة واحدة (على al-mahfath.vercel.app يصبح authDomain هو نفس النطاق، وvercel.json يمرّر /__/auth/* إلى firebaseapp.com) وتصدّر auth وdb (Firestore) وstorage وgoogleProvider. تربط المحاكيات المحلية إذا اختار firebaseEmulatorConfig ذلك. توفر requestFcmToken (طلب إذن الإشعارات، أخذ توكن FCM، حفظه في localStorage، وتسجيله في الخادم عبر POST /api/notifications/register-token بتوكن الدخول) وonForegroundMessage. تجري testConnection عند التحميل.
+- **يفعل:** تهيئ تطبيق Firebase مرة واحدة (على al-mahfath.vercel.app يصبح authDomain هو نفس النطاق، وvercel.json يمرّر /__/auth/* إلى firebaseapp.com) وتصدّر auth وdb (Firestore) وstorage وgoogleProvider وusesSameSiteAuth. تربط المحاكيات المحلية إذا اختار firebaseEmulatorConfig ذلك. توفر requestFcmToken (طلب إذن الإشعارات، أخذ توكن FCM، حفظه في localStorage، وتسجيله في الخادم عبر POST /api/notifications/register-token بتوكن الدخول) وonForegroundMessage. تجري testConnection عند التحميل.
 - **لماذا:** نقطة الاتصال الوحيدة بـ Firebase لكل الواجهة؛ الإعدادات تأتي من firebase-applet-config.json في الجذر.
 - **متى:** تُنفَّذ عند تحميل أول ملف يستوردها (AuthContext عبر main.jsx) قبل ظهور أي شاشة.
 - **إن تعطّل:** AuthContext وكل من يقرأ Firestore مباشرة (لوحات المعلم والمشرف، الخدمات) ينكسرون.
@@ -218,11 +218,11 @@ _نقطة الدخول، التوجيه، الصفحات، التنقل، الن
 - **يستخدمه:** App.jsx
 
 ### `src/components/AuthModal.jsx`
-- **يفعل:** تسجيل دخول/إنشاء حساب بالبريد عبر useAuth، أو Google بـ signInWithPopup على كل الأجهزة (redirect فقط إن حُظرت النافذة: auth/popup-blocked). بعد النجاح يوجّه لـ /dashboard أو /wizard حسب isAccountReady (بـ replace حتى لا يعيد زر الرجوع لصفحة الدخول).
+- **يفعل:** تسجيل دخول/إنشاء حساب بالبريد عبر useAuth، أو Google بـ signInWithPopup (redirect إن حُظرت النافذة: auth/popup-blocked، ودائمًا في الـ PWA المثبّتة على al-mahfath.vercel.app لأن النافذة المنبثقة تُفتح خارج التطبيق فيضيع الدخول). خطأ redirect يُعرض عند فتح النافذة من sessionStorage (ma7fath_google_redirect_error). بعد النجاح يوجّه لـ /dashboard أو /wizard حسب isAccountReady (بـ replace حتى لا يعيد زر الرجوع لصفحة الدخول).
 - **لماذا:** signInWithRedirect لا يعمل على Safari وChrome في الجوال: authDomain هو firebaseapp.com والتطبيق على Vercel، فالمتصفح يحجب التخزين عبر المواقع ويعود المستخدم للصفحة دون دخول. لذلك popup حتى على الجوال.
 - **متى:** عند نقر 'تسجيل الدخول/ابدأ' في الصفحة التعريفية.
 - **إن تعطّل:** لا يمكن الدخول.
-- **انتبه:** لا ترجع إلى redirect للجوال — يكسر الدخول بجوجل هناك. رسالة الخطأ تعرض رمز Firebase (مثل auth/popup-closed-by-user) للتشخيص. | isAccountReady نسخة من منطق ProtectedRoute. | يُغلق بـ Escape والرجوع (معطّل أثناء الإرسال) ويدير التركيز عبر useDialogFocus.
+- **انتبه:** لا ترجع إلى redirect للجوال في المتصفح العادي أو على نطاق غير SAME_SITE_AUTH_HOSTS — يكسر الدخول بجوجل هناك. أما الـ PWA المثبّتة فتحتاج redirect (usesSameSiteAuth && isStandalonePWA). رسالة الخطأ تعرض رمز Firebase (مثل auth/popup-closed-by-user) للتشخيص. | isAccountReady نسخة من منطق ProtectedRoute. | يُغلق بـ Escape والرجوع (معطّل أثناء الإرسال) ويدير التركيز عبر useDialogFocus.
 - **يستخدم:** AuthContext.jsx, LanguageContext.jsx, firebase.js, Logo.jsx, platform.js, useDialogDismiss.js, useDialogFocus.js
 - **يستخدمه:** LandingPage.jsx
 
@@ -1049,8 +1049,8 @@ _Vercel، PWA، إشعارات الخلفية_
 - **انتبه:** على الأرجح لا يُستخدم: requestFcmToken تمرّر تسجيل sw.js صراحة. | إصدار Firebase هنا (10.8) مختلف عن الحزمة في package.json (12.x).
 
 ### `public/sw.js`
-- **يفعل:** يُسجَّل من index.html. عند التثبيت يخزّن الصفحة الرئيسية والأيقونات؛ يحذف الكاش القديم عند التفعيل؛ لكل طلب GET غير /api: الشبكة أولًا ثم الكاش (والتنقل يرجع index.html دون اتصال). يستقبل push (حمولة FCM من server/pushNotifications.js: notification + data.url/data.tag) ويعرض إشعارًا عربيًا بزري 'فتح المصحف' و'لاحقًا'، والنقر يركّز نافذة مفتوحة أو يفتح /dashboard.
+- **يفعل:** يُسجَّل من index.html. عند التثبيت يخزّن الصفحة الرئيسية والأيقونات؛ يحذف الكاش القديم عند التفعيل؛ لكل طلب GET غير /api وغير /__/ (صفحات دخول Firebase لا تُخزَّن): الشبكة أولًا ثم الكاش (والتنقل يرجع index.html دون اتصال). يستقبل push (حمولة FCM من server/pushNotifications.js: notification + data.url/data.tag) ويعرض إشعارًا عربيًا بزري 'فتح المصحف' و'لاحقًا'، والنقر يركّز نافذة مفتوحة أو يفتح /dashboard.
 - **لماذا:** تثبيت التطبيق كـ PWA وعمله الأساسي دون اتصال، واستقبال إشعارات الخلفية.
 - **متى:** عند أول زيارة (تسجيل) ثم مع كل طلب.
 - **إن تعطّل:** لا تثبيت PWA ولا عمل دون اتصال.
-- **انتبه:** اسم الكاش ثابت 'almahfath-cache-v1' — لا يتغير مع النشر، لكن استراتيجية الشبكة أولًا تقلل خطر الملفات القديمة. | هذا هو الـ SW الذي تستخدمه requestFcmToken (navigator.serviceWorker.ready)، لا firebase-messaging-sw.js.
+- **انتبه:** اسم الكاش 'almahfath-cache-v2' (رُفع مع استثناء /__/) — لا يتغير مع النشر، لكن استراتيجية الشبكة أولًا تقلل خطر الملفات القديمة. | هذا هو الـ SW الذي تستخدمه requestFcmToken (navigator.serviceWorker.ready)، لا firebase-messaging-sw.js.

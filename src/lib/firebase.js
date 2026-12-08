@@ -15,7 +15,8 @@ const target = resolveFirebaseTarget(import.meta.env, window.location.hostname, 
 // Each host here must be listed as an Authorized redirect URI
 // (https://<host>/__/auth/handler) on the Google OAuth web client.
 const SAME_SITE_AUTH_HOSTS = ['al-mahfath.vercel.app'];
-const firebaseAppConfig = !target.emulator && SAME_SITE_AUTH_HOSTS.includes(window.location.hostname)
+export const usesSameSiteAuth = !target.emulator && SAME_SITE_AUTH_HOSTS.includes(window.location.hostname);
+const firebaseAppConfig = usesSameSiteAuth
   ? { ...target.config, authDomain: window.location.host }
   : target.config;
 
