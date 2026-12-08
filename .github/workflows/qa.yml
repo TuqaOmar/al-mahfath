@@ -1,4 +1,4 @@
-name: QA (phase 1)
+name: QA
 
 # Runs the registry check and the node:test suites on a clean machine with npm,
 # and uploads the real results. Informational only for now: it does not block merging
@@ -23,6 +23,8 @@ jobs:
       # package-lock.json is missing @axe-core/playwright and axe-core, so `npm ci` fails.
       # Use `npm install` until the lock file is regenerated (tracked as SEC-01/CI bug).
       - run: npm install --no-audit --no-fund
+      - name: QA data files are valid
+        run: node qa/scripts/validate.mjs
       - name: Registry matches the code
         run: node qa/scripts/check-registry.mjs
       - name: Run node:test suites

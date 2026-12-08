@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generatedAt": "2026-12-08T18:10:06.848Z",
+    "generatedAt": "2026-12-08T18:18:10.635Z",
     "runs": [
       {
         "executedAt": "2026-12-08T17:56:31.504Z",
@@ -25,7 +25,12 @@
       "failed": 0,
       "blocked": 0
     },
-    "openBugs": 11
+    "openBugs": {
+      "critical": 1,
+      "high": 3,
+      "medium": 3,
+      "low": 1
+    }
   },
   "features": [
     {
@@ -38,6 +43,7 @@
       ],
       "priority": "critical",
       "health": "partial",
+      "risk": "none",
       "lastExecuted": "2026-12-08T18:07:22.881Z",
       "tests": {
         "referenced": 2,
@@ -79,6 +85,7 @@
       ],
       "priority": "critical",
       "health": "untested",
+      "risk": "high",
       "lastExecuted": null,
       "tests": {
         "referenced": 0,
@@ -88,8 +95,11 @@
         "notRun": 0
       },
       "openBugs": [
-        "Not verified on a real phone after PR #20",
-        "Capacitor WebView has no supported Google sign-in"
+        {
+          "id": "BUG-004",
+          "severity": "high",
+          "title": "Google sign-in is not supported in the Capacitor apps"
+        }
       ],
       "details": []
     },
@@ -102,6 +112,7 @@
       ],
       "priority": "high",
       "health": "untested",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 0,
@@ -124,6 +135,7 @@
       ],
       "priority": "critical",
       "health": "partial",
+      "risk": "none",
       "lastExecuted": "2026-12-08T18:07:22.881Z",
       "tests": {
         "referenced": 3,
@@ -176,6 +188,7 @@
       ],
       "priority": "high",
       "health": "passing",
+      "risk": "none",
       "lastExecuted": "2026-12-08T18:07:22.881Z",
       "tests": {
         "referenced": 1,
@@ -215,6 +228,7 @@
       ],
       "priority": "critical",
       "health": "partial",
+      "risk": "none",
       "lastExecuted": "2026-12-08T18:07:22.881Z",
       "tests": {
         "referenced": 2,
@@ -253,6 +267,7 @@
       ],
       "priority": "critical",
       "health": "partial",
+      "risk": "none",
       "lastExecuted": "2026-12-08T18:07:22.881Z",
       "tests": {
         "referenced": 2,
@@ -291,6 +306,7 @@
       ],
       "priority": "critical",
       "health": "passing",
+      "risk": "none",
       "lastExecuted": "2026-12-08T18:07:22.881Z",
       "tests": {
         "referenced": 1,
@@ -426,6 +442,7 @@
       ],
       "priority": "critical",
       "health": "passing",
+      "risk": "critical",
       "lastExecuted": "2026-12-08T18:07:22.881Z",
       "tests": {
         "referenced": 2,
@@ -434,7 +451,13 @@
         "blocked": 0,
         "notRun": 0
       },
-      "openBugs": [],
+      "openBugs": [
+        {
+          "id": "BUG-001",
+          "severity": "critical",
+          "title": "Gemini API key is shipped in the public JS bundle"
+        }
+      ],
       "details": [
         {
           "file": "tests/api-security.test.js",
@@ -471,6 +494,7 @@
       ],
       "priority": "high",
       "health": "partial",
+      "risk": "none",
       "lastExecuted": "2026-12-08T18:07:22.881Z",
       "tests": {
         "referenced": 3,
@@ -515,6 +539,7 @@
       ],
       "priority": "high",
       "health": "not-run",
+      "risk": "medium",
       "lastExecuted": null,
       "tests": {
         "referenced": 1,
@@ -524,7 +549,11 @@
         "notRun": 1
       },
       "openBugs": [
-        "Teacher is not notified when a session is submitted"
+        {
+          "id": "BUG-006",
+          "severity": "medium",
+          "title": "Teacher is not notified when a session is submitted for review"
+        }
       ],
       "details": [
         {
@@ -543,6 +572,7 @@
       ],
       "priority": "high",
       "health": "passing",
+      "risk": "none",
       "lastExecuted": "2026-12-08T18:07:22.881Z",
       "tests": {
         "referenced": 1,
@@ -594,6 +624,7 @@
       ],
       "priority": "medium",
       "health": "not-run",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 1,
@@ -620,6 +651,7 @@
       ],
       "priority": "medium",
       "health": "not-run",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 1,
@@ -646,6 +678,7 @@
       ],
       "priority": "low",
       "health": "untested",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 0,
@@ -666,6 +699,7 @@
       ],
       "priority": "low",
       "health": "untested",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 0,
@@ -686,6 +720,7 @@
       ],
       "priority": "low",
       "health": "not-run",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 1,
@@ -712,6 +747,7 @@
       ],
       "priority": "medium",
       "health": "partial",
+      "risk": "critical",
       "lastExecuted": "2026-12-08T18:07:22.881Z",
       "tests": {
         "referenced": 3,
@@ -720,7 +756,13 @@
         "blocked": 0,
         "notRun": 2
       },
-      "openBugs": [],
+      "openBugs": [
+        {
+          "id": "BUG-001",
+          "severity": "critical",
+          "title": "Gemini API key is shipped in the public JS bundle"
+        }
+      ],
       "details": [
         {
           "file": "tests/rate-limit.test.js",
@@ -755,6 +797,7 @@
       ],
       "priority": "medium",
       "health": "partial",
+      "risk": "none",
       "lastExecuted": "2026-12-08T18:07:22.881Z",
       "tests": {
         "referenced": 3,
@@ -805,6 +848,7 @@
       ],
       "priority": "medium",
       "health": "not-run",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 1,
@@ -832,6 +876,7 @@
       ],
       "priority": "medium",
       "health": "not-run",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 1,
@@ -859,6 +904,7 @@
       ],
       "priority": "medium",
       "health": "not-run",
+      "risk": "medium",
       "lastExecuted": null,
       "tests": {
         "referenced": 1,
@@ -868,7 +914,16 @@
         "notRun": 1
       },
       "openBugs": [
-        "Web push does not work inside the Capacitor WebView"
+        {
+          "id": "BUG-005",
+          "severity": "medium",
+          "title": "Web push does not work inside the Capacitor apps"
+        },
+        {
+          "id": "BUG-006",
+          "severity": "medium",
+          "title": "Teacher is not notified when a session is submitted for review"
+        }
       ],
       "details": [
         {
@@ -889,6 +944,7 @@
       ],
       "priority": "medium",
       "health": "not-run",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 1,
@@ -917,6 +973,7 @@
       ],
       "priority": "high",
       "health": "not-run",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 3,
@@ -953,6 +1010,7 @@
       ],
       "priority": "high",
       "health": "partial",
+      "risk": "none",
       "lastExecuted": "2026-12-08T18:07:22.881Z",
       "tests": {
         "referenced": 3,
@@ -996,6 +1054,7 @@
       ],
       "priority": "high",
       "health": "not-run",
+      "risk": "medium",
       "lastExecuted": null,
       "tests": {
         "referenced": 2,
@@ -1005,8 +1064,16 @@
         "notRun": 2
       },
       "openBugs": [
-        "Analytics & growth tab is text only",
-        "Last-admin guard is UI-only (rules allow admins)"
+        {
+          "id": "BUG-007",
+          "severity": "medium",
+          "title": "Last-admin guard is enforced in the UI only"
+        },
+        {
+          "id": "BUG-008",
+          "severity": "low",
+          "title": "Admin analytics & growth tab has no data"
+        }
       ],
       "details": [
         {
@@ -1030,6 +1097,7 @@
       ],
       "priority": "high",
       "health": "not-run",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 1,
@@ -1056,6 +1124,7 @@
       ],
       "priority": "medium",
       "health": "not-run",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 1,
@@ -1082,6 +1151,7 @@
       ],
       "priority": "low",
       "health": "not-run",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 2,
@@ -1113,6 +1183,7 @@
       ],
       "priority": "low",
       "health": "untested",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 0,
@@ -1133,6 +1204,7 @@
       ],
       "priority": "medium",
       "health": "not-run",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 2,
@@ -1167,6 +1239,7 @@
       ],
       "priority": "medium",
       "health": "untested",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 0,
@@ -1189,6 +1262,7 @@
       ],
       "priority": "high",
       "health": "not-run",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 1,
@@ -1216,6 +1290,7 @@
       ],
       "priority": "medium",
       "health": "untested",
+      "risk": "none",
       "lastExecuted": null,
       "tests": {
         "referenced": 0,
@@ -1238,6 +1313,7 @@
       ],
       "priority": "medium",
       "health": "untested",
+      "risk": "high",
       "lastExecuted": null,
       "tests": {
         "referenced": 0,
@@ -1247,8 +1323,16 @@
         "notRun": 0
       },
       "openBugs": [
-        "Google sign-in not supported in WebView",
-        "Web push not available in WebView"
+        {
+          "id": "BUG-004",
+          "severity": "high",
+          "title": "Google sign-in is not supported in the Capacitor apps"
+        },
+        {
+          "id": "BUG-005",
+          "severity": "medium",
+          "title": "Web push does not work inside the Capacitor apps"
+        }
       ],
       "details": []
     },
@@ -1263,6 +1347,7 @@
       ],
       "priority": "critical",
       "health": "passing",
+      "risk": "critical",
       "lastExecuted": "2026-12-08T18:07:22.881Z",
       "tests": {
         "referenced": 3,
@@ -1272,9 +1357,21 @@
         "notRun": 0
       },
       "openBugs": [
-        "VITE_GEMINI_API_KEY is shipped in the public JS bundle",
-        "Old private data remains in git history",
-        "package-lock.json is out of sync with package.json (@axe-core/playwright, axe-core): npm ci fails"
+        {
+          "id": "BUG-001",
+          "severity": "critical",
+          "title": "Gemini API key is shipped in the public JS bundle"
+        },
+        {
+          "id": "BUG-002",
+          "severity": "high",
+          "title": "package-lock.json is out of sync with package.json"
+        },
+        {
+          "id": "BUG-003",
+          "severity": "high",
+          "title": "Old private data remains in git history"
+        }
       ],
       "details": [
         {

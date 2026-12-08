@@ -1,21 +1,37 @@
 {
-  "$schema": "./features.schema.json",
+  "$schema": "../schema/features.schema.json",
   "version": 1,
   "updated": "2026-12-08",
-  "notes": "Feature registry for Ma7fath QA. Edit this file to add, change or remove features; the QA scripts read it and never hard-code features. Health and last-run dates are NOT stored here: they are computed from real results in qa/results/.",
+  "notes": "Feature registry for Ma7fath QA. Edit this file to add, change or remove features; the QA scripts read it and never hard-code features. openBugs lists ids from qa/bugs/bugs.json. Health and last-run dates are NOT stored here: they are computed from real results in qa/results/.",
   "features": [
     {
       "id": "AUTH-01",
       "name": "Email sign-up and sign-in",
       "nameAr": "إنشاء حساب والدخول بالبريد",
       "description": "Firebase Auth email/password sign-up and sign-in from AuthModal; the profile document is created with defaultUserFields and the user is routed to /wizard or /dashboard.",
-      "roles": ["guest", "student"],
+      "roles": [
+        "guest",
+        "student"
+      ],
       "priority": "critical",
-      "routes": ["/"],
+      "routes": [
+        "/"
+      ],
       "tabs": [],
-      "components": ["src/components/AuthModal.jsx", "src/context/AuthContext.jsx", "src/components/ProtectedRoute.jsx"],
-      "endpoints": ["POST /api/auth/login", "POST /api/auth/signup"],
-      "dependencies": ["Firebase Auth", "Firestore users/{uid}", "firestore.rules isSafeInitialUser"],
+      "components": [
+        "src/components/AuthModal.jsx",
+        "src/context/AuthContext.jsx",
+        "src/components/ProtectedRoute.jsx"
+      ],
+      "endpoints": [
+        "POST /api/auth/login",
+        "POST /api/auth/signup"
+      ],
+      "dependencies": [
+        "Firebase Auth",
+        "Firestore users/{uid}",
+        "firestore.rules isSafeInitialUser"
+      ],
       "scenarios": [
         "New account with valid email and password lands on /wizard",
         "Wrong password shows an error and keeps the dialog open (MFT-001)",
@@ -23,8 +39,14 @@
         "Legacy /api/auth/* endpoints answer 410"
       ],
       "tests": [
-        {"file": "tests/api-security.test.js", "match": "legacy JSON authentication is retired"},
-        {"file": "e2e/tests/public/a11y-landing.spec.ts", "match": "sign-in dialog is accessible"}
+        {
+          "file": "tests/api-security.test.js",
+          "match": "legacy JSON authentication is retired"
+        },
+        {
+          "file": "e2e/tests/public/a11y-landing.spec.ts",
+          "match": "sign-in dialog is accessible"
+        }
       ],
       "openBugs": []
     },
@@ -33,13 +55,30 @@
       "name": "Google sign-in (desktop, mobile browser, installed PWA)",
       "nameAr": "الدخول بحساب جوجل",
       "description": "signInWithPopup on browsers; signInWithRedirect in the installed PWA on al-mahfath.vercel.app (same-site authDomain via vercel.json /__/auth proxy). Redirect errors are shown in AuthModal.",
-      "roles": ["guest", "student", "teacher", "admin"],
+      "roles": [
+        "guest",
+        "student",
+        "teacher",
+        "admin"
+      ],
       "priority": "critical",
-      "routes": ["/"],
+      "routes": [
+        "/"
+      ],
       "tabs": [],
-      "components": ["src/components/AuthModal.jsx", "src/lib/firebase.js", "src/context/AuthContext.jsx", "vercel.json", "public/sw.js"],
+      "components": [
+        "src/components/AuthModal.jsx",
+        "src/lib/firebase.js",
+        "src/context/AuthContext.jsx",
+        "vercel.json",
+        "public/sw.js"
+      ],
       "endpoints": [],
-      "dependencies": ["Firebase Auth Google provider", "Google OAuth redirect URI https://al-mahfath.vercel.app/__/auth/handler", "Service worker"],
+      "dependencies": [
+        "Firebase Auth Google provider",
+        "Google OAuth redirect URI https://al-mahfath.vercel.app/__/auth/handler",
+        "Service worker"
+      ],
       "scenarios": [
         "Desktop browser: popup sign-in creates the profile on first use",
         "Installed PWA (Android/iOS): redirect returns signed in (PR #20)",
@@ -48,21 +87,37 @@
         "Failed redirect shows the Firebase error code in the dialog"
       ],
       "tests": [],
-      "openBugs": ["Not verified on a real phone after PR #20", "Capacitor WebView has no supported Google sign-in"]
+      "openBugs": [
+        "BUG-004"
+      ]
     },
     {
       "id": "AUTH-03",
       "name": "Onboarding wizard",
       "nameAr": "معالج البداية",
       "description": "First-run wizard: memorized juz, daily goal and preferences; sets hasCompletedWizard.",
-      "roles": ["student"],
+      "roles": [
+        "student"
+      ],
       "priority": "high",
-      "routes": ["/wizard"],
+      "routes": [
+        "/wizard"
+      ],
       "tabs": [],
-      "components": ["src/pages/OnboardingWizard.jsx", "src/components/JuzMultiSelector.jsx", "src/lib/planDefaults.js"],
+      "components": [
+        "src/pages/OnboardingWizard.jsx",
+        "src/components/JuzMultiSelector.jsx",
+        "src/lib/planDefaults.js"
+      ],
       "endpoints": [],
-      "dependencies": ["Firestore users/{uid} isSafeOnboardingUpdate"],
-      "scenarios": ["No juz preselected (MFT-108)", "Finishing the wizard routes to /dashboard and survives reload", "/wizard redirects to /dashboard once finished"],
+      "dependencies": [
+        "Firestore users/{uid} isSafeOnboardingUpdate"
+      ],
+      "scenarios": [
+        "No juz preselected (MFT-108)",
+        "Finishing the wizard routes to /dashboard and survives reload",
+        "/wizard redirects to /dashboard once finished"
+      ],
       "tests": [],
       "openBugs": []
     },
@@ -71,18 +126,48 @@
       "name": "Roles and role switching",
       "nameAr": "الأدوار والتبديل بينها",
       "description": "roles map (user/teacher/admin) on one account; RoleSwitcherMenu in the top bar; server-side role checks.",
-      "roles": ["student", "teacher", "admin"],
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
       "priority": "critical",
-      "routes": ["/dashboard"],
+      "routes": [
+        "/dashboard"
+      ],
       "tabs": [],
-      "components": ["src/components/RoleSwitcherMenu.jsx", "src/context/AuthContext.jsx", "server/accessControl.js", "server/middleware/auth.js"],
-      "endpoints": ["POST /api/admin/assign-teacher", "POST /api/admin/remove-teacher"],
-      "dependencies": ["Firebase ID token", "firestore.rules"],
-      "scenarios": ["Multi-role account switches student/teacher/admin", "Student cannot call teacher or admin endpoints", "Self-promotion is denied by rules"],
+      "components": [
+        "src/components/RoleSwitcherMenu.jsx",
+        "src/context/AuthContext.jsx",
+        "server/accessControl.js",
+        "server/middleware/auth.js"
+      ],
+      "endpoints": [
+        "POST /api/admin/assign-teacher",
+        "POST /api/admin/remove-teacher"
+      ],
+      "dependencies": [
+        "Firebase ID token",
+        "firestore.rules"
+      ],
+      "scenarios": [
+        "Multi-role account switches student/teacher/admin",
+        "Student cannot call teacher or admin endpoints",
+        "Self-promotion is denied by rules"
+      ],
       "tests": [
-        {"file": "tests/security.test.js", "match": "student has no teacher or admin authority"},
-        {"file": "tests/security.test.js", "match": "multi-role account receives every role"},
-        {"file": "tests/firebase-emulator.test.js", "match": "rules deny self promotion"}
+        {
+          "file": "tests/security.test.js",
+          "match": "student has no teacher or admin authority"
+        },
+        {
+          "file": "tests/security.test.js",
+          "match": "multi-role account receives every role"
+        },
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "rules deny self promotion"
+        }
       ],
       "openBugs": []
     },
@@ -91,15 +176,37 @@
       "name": "Account deletion",
       "nameAr": "حذف الحساب",
       "description": "DELETE /api/user/me removes profile, subcollections, community content, membership, avatars, then the Auth user.",
-      "roles": ["student", "teacher", "admin"],
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
       "priority": "high",
-      "routes": ["/dashboard"],
+      "routes": [
+        "/dashboard"
+      ],
       "tabs": [],
-      "components": ["server/accountDeletion.js", "src/components/UserProfileModal.jsx", "src/context/AuthContext.jsx"],
-      "endpoints": ["DELETE /api/user/me"],
-      "dependencies": ["Firebase Admin"],
-      "scenarios": ["All of the user's data is removed and other users are untouched", "Invalid uid is rejected"],
-      "tests": [{"file": "tests/account-deletion.test.js", "match": ""}],
+      "components": [
+        "server/accountDeletion.js",
+        "src/components/UserProfileModal.jsx",
+        "src/context/AuthContext.jsx"
+      ],
+      "endpoints": [
+        "DELETE /api/user/me"
+      ],
+      "dependencies": [
+        "Firebase Admin"
+      ],
+      "scenarios": [
+        "All of the user's data is removed and other users are untouched",
+        "Invalid uid is rejected"
+      ],
+      "tests": [
+        {
+          "file": "tests/account-deletion.test.js",
+          "match": ""
+        }
+      ],
       "openBugs": []
     },
     {
@@ -107,17 +214,47 @@
       "name": "Interactive Mushaf (604 pages)",
       "nameAr": "المصحف التفاعلي",
       "description": "Madinah Mushaf page layout, navigation by surah/juz/page, Arabic-Indic digits, reciter audio, tafsir and favourites.",
-      "roles": ["student"],
+      "roles": [
+        "student"
+      ],
       "priority": "critical",
-      "routes": ["/dashboard"],
-      "tabs": ["daily-session", "mushaf"],
-      "components": ["src/components/QuranInteractiveView.jsx", "src/components/MushafPage.jsx", "src/lib/mushafLayout.js", "server/quranReference.js"],
-      "endpoints": ["GET /api/quran/reference/page/:pageNumber", "GET /api/quran/reference/surah/:surahNumber"],
-      "dependencies": ["cdn.islamic.network / everyayah.com audio", "api.alquran.cloud tafsir"],
-      "scenarios": ["Pages 1 and 604 open; next is disabled on 604", "Out-of-range page is explained", "Arabic-Indic digits jump to the page", "Audio repeat 1/3/5/∞ and auto-advance", "Tafsir error shown when api.alquran.cloud fails"],
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "daily-session",
+        "mushaf"
+      ],
+      "components": [
+        "src/components/QuranInteractiveView.jsx",
+        "src/components/MushafPage.jsx",
+        "src/lib/mushafLayout.js",
+        "server/quranReference.js"
+      ],
+      "endpoints": [
+        "GET /api/quran/reference/page/:pageNumber",
+        "GET /api/quran/reference/surah/:surahNumber"
+      ],
+      "dependencies": [
+        "cdn.islamic.network / everyayah.com audio",
+        "api.alquran.cloud tafsir"
+      ],
+      "scenarios": [
+        "Pages 1 and 604 open; next is disabled on 604",
+        "Out-of-range page is explained",
+        "Arabic-Indic digits jump to the page",
+        "Audio repeat 1/3/5/∞ and auto-advance",
+        "Tafsir error shown when api.alquran.cloud fails"
+      ],
       "tests": [
-        {"file": "e2e/tests/app/quran-page-input.spec.ts", "match": ""},
-        {"file": "tests/recitation-engine.test.js", "match": "reference: 604 pages and 114 surahs load"}
+        {
+          "file": "e2e/tests/app/quran-page-input.spec.ts",
+          "match": ""
+        },
+        {
+          "file": "tests/recitation-engine.test.js",
+          "match": "reference: 604 pages and 114 surahs load"
+        }
       ],
       "openBugs": []
     },
@@ -126,17 +263,33 @@
       "name": "Quran text integrity",
       "nameAr": "سلامة نص المصحف",
       "description": "The Uthmani reference text served for display is the same text used for recitation grading.",
-      "roles": ["student"],
+      "roles": [
+        "student"
+      ],
       "priority": "critical",
       "routes": [],
       "tabs": [],
-      "components": ["server/quranReference.js", "server/data"],
-      "endpoints": ["GET /api/quran/reference/page/:pageNumber"],
+      "components": [
+        "server/quranReference.js",
+        "server/data"
+      ],
+      "endpoints": [
+        "GET /api/quran/reference/page/:pageNumber"
+      ],
       "dependencies": [],
-      "scenarios": ["604 pages and 114 surahs load", "Display endpoint preserves Uthmani marks"],
+      "scenarios": [
+        "604 pages and 114 surahs load",
+        "Display endpoint preserves Uthmani marks"
+      ],
       "tests": [
-        {"file": "tests/recitation-engine.test.js", "match": "reference: 604 pages"},
-        {"file": "tests/firebase-emulator.test.js", "match": "Quran display endpoint preserves Uthmani marks"}
+        {
+          "file": "tests/recitation-engine.test.js",
+          "match": "reference: 604 pages"
+        },
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "Quran display endpoint preserves Uthmani marks"
+        }
       ],
       "openBugs": []
     },
@@ -145,15 +298,33 @@
       "name": "Recitation grading engine",
       "nameAr": "محرك تصحيح التسميع",
       "description": "Word-level comparison of a recitation with the reference: missing, extra, reordered and substituted words, diacritics normalisation (NFC, shadda order), Basmalah rules, Muqatta'at.",
-      "roles": ["student"],
+      "roles": [
+        "student"
+      ],
       "priority": "critical",
       "routes": [],
       "tabs": [],
-      "components": ["server/recitationEngine.js"],
-      "endpoints": ["POST /api/ai/recitation-check"],
+      "components": [
+        "server/recitationEngine.js"
+      ],
+      "endpoints": [
+        "POST /api/ai/recitation-check"
+      ],
       "dependencies": [],
-      "scenarios": ["Every page self-compares ≥99", "Plain text without tashkeel passes", "NFC mark order passes (MFT-101)", "Shuffled words penalised", "Missing half lowers the score", "Skipping the Basmalah in al-Fatiha is not 100%"],
-      "tests": [{"file": "tests/recitation-engine.test.js", "match": ""}],
+      "scenarios": [
+        "Every page self-compares ≥99",
+        "Plain text without tashkeel passes",
+        "NFC mark order passes (MFT-101)",
+        "Shuffled words penalised",
+        "Missing half lowers the score",
+        "Skipping the Basmalah in al-Fatiha is not 100%"
+      ],
+      "tests": [
+        {
+          "file": "tests/recitation-engine.test.js",
+          "match": ""
+        }
+      ],
       "openBugs": []
     },
     {
@@ -161,37 +332,97 @@
       "name": "Voice recitation with Gemini / Whisper and fallback",
       "nameAr": "التسميع الصوتي",
       "description": "Microphone recording sent to /api/ai/recitation-check; Gemini then Whisper transcription, falling back to browser speech text (MFT-102). Rate-limited to 15/min.",
-      "roles": ["student"],
-      "priority": "critical",
-      "routes": ["/dashboard"],
-      "tabs": ["daily-session"],
-      "components": ["src/hooks/useRecitationRecorder.js", "src/components/QuranInteractiveView.jsx", "server/index.js", "server/middleware/rateLimit.js"],
-      "endpoints": ["POST /api/ai/recitation-check", "GET /api/ai/recitation-status"],
-      "dependencies": ["GEMINI_API_KEY (server)", "HUGGINGFACE_TOKEN", "ffmpeg"],
-      "scenarios": ["Audio without sign-in returns 401 (MFT-007)", "Gemini and Whisper down: browser text is graded", "Missing ffmpeg reports an error instead of crashing", "Rate limit after 15 requests"],
-      "tests": [
-        {"file": "tests/api-security.test.js", "match": "audio recitation checks require sign-in"},
-        {"file": "tests/recitation-engine.test.js", "match": "missing ffmpeg"}
+      "roles": [
+        "student"
       ],
-      "openBugs": []
+      "priority": "critical",
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "daily-session"
+      ],
+      "components": [
+        "src/hooks/useRecitationRecorder.js",
+        "src/components/QuranInteractiveView.jsx",
+        "server/index.js",
+        "server/middleware/rateLimit.js"
+      ],
+      "endpoints": [
+        "POST /api/ai/recitation-check",
+        "GET /api/ai/recitation-status"
+      ],
+      "dependencies": [
+        "GEMINI_API_KEY (server)",
+        "HUGGINGFACE_TOKEN",
+        "ffmpeg"
+      ],
+      "scenarios": [
+        "Audio without sign-in returns 401 (MFT-007)",
+        "Gemini and Whisper down: browser text is graded",
+        "Missing ffmpeg reports an error instead of crashing",
+        "Rate limit after 15 requests"
+      ],
+      "tests": [
+        {
+          "file": "tests/api-security.test.js",
+          "match": "audio recitation checks require sign-in"
+        },
+        {
+          "file": "tests/recitation-engine.test.js",
+          "match": "missing ffmpeg"
+        }
+      ],
+      "openBugs": [
+        "BUG-001"
+      ]
     },
     {
       "id": "REC-03",
       "name": "Practice sessions, history and stats",
       "nameAr": "حفظ جلسات التسميع وسجلها",
       "description": "Each attempt is saved once per sessionId with page_progress and stats; history and per-page stats are read back.",
-      "roles": ["student"],
+      "roles": [
+        "student"
+      ],
       "priority": "high",
-      "routes": ["/dashboard"],
-      "tabs": ["daily-session"],
-      "components": ["server/firestoreRecitation.js", "server/recitationStats.js", "src/components/QuranInteractiveView.jsx"],
-      "endpoints": ["POST /api/recitation/save", "GET /api/recitation/history", "GET /api/recitation/page-stats/:pageNumber"],
-      "dependencies": ["Firestore users/{uid}/recitation_sessions"],
-      "scenarios": ["Attempt saved once even on retry", "Forged or conflicting session IDs rejected", "Stats are isolated per user"],
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "daily-session"
+      ],
+      "components": [
+        "server/firestoreRecitation.js",
+        "server/recitationStats.js",
+        "src/components/QuranInteractiveView.jsx"
+      ],
+      "endpoints": [
+        "POST /api/recitation/save",
+        "GET /api/recitation/history",
+        "GET /api/recitation/page-stats/:pageNumber"
+      ],
+      "dependencies": [
+        "Firestore users/{uid}/recitation_sessions"
+      ],
+      "scenarios": [
+        "Attempt saved once even on retry",
+        "Forged or conflicting session IDs rejected",
+        "Stats are isolated per user"
+      ],
       "tests": [
-        {"file": "tests/firebase-emulator.test.js", "match": "practice results commit atomically"},
-        {"file": "tests/firebase-emulator.test.js", "match": "practice ID conflicts"},
-        {"file": "tests/security.test.js", "match": "recitation page statistics are isolated per user"}
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "practice results commit atomically"
+        },
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "practice ID conflicts"
+        },
+        {
+          "file": "tests/security.test.js",
+          "match": "recitation page statistics are isolated per user"
+        }
       ],
       "openBugs": []
     },
@@ -200,31 +431,83 @@
       "name": "Send session to teacher and teacher review",
       "nameAr": "إرسال الجلسة للمعلمة ومراجعتها",
       "description": "Student submits a saved session to the current group teacher; teacher approves or rejects with feedback; result shows on the Quran map.",
-      "roles": ["student", "teacher"],
+      "roles": [
+        "student",
+        "teacher"
+      ],
       "priority": "high",
-      "routes": ["/dashboard"],
-      "tabs": ["daily-session", "teacher-students"],
-      "components": ["server/firestoreRecitation.js", "src/components/teacher/TeacherStudentProfileModal.jsx", "src/components/QuranInteractiveView.jsx"],
-      "endpoints": ["POST /api/recitation/sessions/:sessionId/submit", "PATCH /api/teacher/:teacherId/student/:studentId/sessions/:sessionId/review"],
-      "dependencies": ["Active membership with a teacher"],
-      "scenarios": ["Submit without a group fails with a clear message", "Teacher sees the pending session and approves it", "Approval shows ✓ on the student's map", "No notification reaches the teacher (known gap)"],
-      "tests": [{"file": "tests/firebase-emulator.test.js", "match": "trusted Quran references, assigned review"}],
-      "openBugs": ["Teacher is not notified when a session is submitted"]
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "daily-session",
+        "teacher-students"
+      ],
+      "components": [
+        "server/firestoreRecitation.js",
+        "src/components/teacher/TeacherStudentProfileModal.jsx",
+        "src/components/QuranInteractiveView.jsx"
+      ],
+      "endpoints": [
+        "POST /api/recitation/sessions/:sessionId/submit",
+        "PATCH /api/teacher/:teacherId/student/:studentId/sessions/:sessionId/review"
+      ],
+      "dependencies": [
+        "Active membership with a teacher"
+      ],
+      "scenarios": [
+        "Submit without a group fails with a clear message",
+        "Teacher sees the pending session and approves it",
+        "Approval shows ✓ on the student's map",
+        "No notification reaches the teacher (known gap)"
+      ],
+      "tests": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "trusted Quran references, assigned review"
+        }
+      ],
+      "openBugs": [
+        "BUG-006"
+      ]
     },
     {
       "id": "MAP-01",
       "name": "Quran memorization map",
       "nameAr": "خريطة القرآن",
       "description": "604 squares coloured by the newer of self-declaration and full-page recitation (≥85 green, 70–84 yellow, <70 red); ✓ for teacher approval.",
-      "roles": ["student"],
+      "roles": [
+        "student"
+      ],
       "priority": "high",
-      "routes": ["/dashboard"],
-      "tabs": ["quran-map"],
-      "components": ["src/components/QuranMapPage.jsx", "src/lib/pageMapRules.js", "src/lib/pageMapService.js"],
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "quran-map"
+      ],
+      "components": [
+        "src/components/QuranMapPage.jsx",
+        "src/lib/pageMapRules.js",
+        "src/lib/pageMapService.js"
+      ],
       "endpoints": [],
-      "dependencies": ["Firestore page_progress", "preferences.studentDeclaredPages"],
-      "scenarios": ["Accuracy maps to excellent/review/critical", "Recited but undeclared page shows its result", "Newer of declaration and recitation wins", "Ayah-only attempts do not change the colour"],
-      "tests": [{"file": "tests/page-map.test.js", "match": ""}],
+      "dependencies": [
+        "Firestore page_progress",
+        "preferences.studentDeclaredPages"
+      ],
+      "scenarios": [
+        "Accuracy maps to excellent/review/critical",
+        "Recited but undeclared page shows its result",
+        "Newer of declaration and recitation wins",
+        "Ayah-only attempts do not change the colour"
+      ],
+      "tests": [
+        {
+          "file": "tests/page-map.test.js",
+          "match": ""
+        }
+      ],
       "openBugs": []
     },
     {
@@ -232,15 +515,39 @@
       "name": "Five Fortresses plan",
       "nameAr": "الحصون الخمسة",
       "description": "Daily five-fortress method: drafts, plan generation, completion, persisted server-side.",
-      "roles": ["student"],
+      "roles": [
+        "student"
+      ],
       "priority": "medium",
-      "routes": ["/dashboard"],
-      "tabs": ["five-fortresses"],
-      "components": ["src/components/FiveFortressesPlan.jsx", "src/components/FiveFortressesVisualMap.jsx", "src/components/SimplifiedFortressPlan.jsx", "src/lib/fortressService.js", "server/fortressPlanPersistence.js"],
-      "endpoints": ["POST /api/user/fortress-plan", "GET /api/user/fortress-plan/:uid"],
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "five-fortresses"
+      ],
+      "components": [
+        "src/components/FiveFortressesPlan.jsx",
+        "src/components/FiveFortressesVisualMap.jsx",
+        "src/components/SimplifiedFortressPlan.jsx",
+        "src/lib/fortressService.js",
+        "server/fortressPlanPersistence.js"
+      ],
+      "endpoints": [
+        "POST /api/user/fortress-plan",
+        "GET /api/user/fortress-plan/:uid"
+      ],
       "dependencies": [],
-      "scenarios": ["Missing plan returns 200 plan:null (MFT-110)", "Failed save keeps the confirmed values", "Completion persists without XP"],
-      "tests": [{"file": "tests/firebase-emulator.test.js", "match": "fortress drafts do not write"}],
+      "scenarios": [
+        "Missing plan returns 200 plan:null (MFT-110)",
+        "Failed save keeps the confirmed values",
+        "Completion persists without XP"
+      ],
+      "tests": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "fortress drafts do not write"
+        }
+      ],
       "openBugs": []
     },
     {
@@ -248,15 +555,34 @@
       "name": "My plan and daily goal",
       "nameAr": "خطتي",
       "description": "Personal memorization plan and daily goal stored in preferences.",
-      "roles": ["student"],
+      "roles": [
+        "student"
+      ],
       "priority": "medium",
-      "routes": ["/dashboard"],
-      "tabs": ["my-plan"],
-      "components": ["src/components/MyPlanManager.jsx", "src/lib/planDefaults.js"],
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "my-plan"
+      ],
+      "components": [
+        "src/components/MyPlanManager.jsx",
+        "src/lib/planDefaults.js"
+      ],
       "endpoints": [],
-      "dependencies": ["Firestore users/{uid}.preferences"],
-      "scenarios": ["Plan persists after reload", "Student plan reaches teacher and admin views"],
-      "tests": [{"file": "tests/firebase-browser.test.js", "match": "student plan and recorded ayah progress persist"}],
+      "dependencies": [
+        "Firestore users/{uid}.preferences"
+      ],
+      "scenarios": [
+        "Plan persists after reload",
+        "Student plan reaches teacher and admin views"
+      ],
+      "tests": [
+        {
+          "file": "tests/firebase-browser.test.js",
+          "match": "student plan and recorded ayah progress persist"
+        }
+      ],
       "openBugs": []
     },
     {
@@ -264,14 +590,25 @@
       "name": "Mind maps",
       "nameAr": "الخرائط الذهنية",
       "description": "Surah mind maps for memorization.",
-      "roles": ["student"],
+      "roles": [
+        "student"
+      ],
       "priority": "low",
-      "routes": ["/dashboard"],
-      "tabs": ["mind-maps"],
-      "components": ["src/components/MindMapsView.jsx", "src/utils/quranMindMapsData.js"],
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "mind-maps"
+      ],
+      "components": [
+        "src/components/MindMapsView.jsx",
+        "src/utils/quranMindMapsData.js"
+      ],
       "endpoints": [],
       "dependencies": [],
-      "scenarios": ["Tab opens without errors in both languages"],
+      "scenarios": [
+        "Tab opens without errors in both languages"
+      ],
       "tests": [],
       "openBugs": []
     },
@@ -280,14 +617,25 @@
       "name": "Similar verses (mutashabihat)",
       "nameAr": "المتشابهات",
       "description": "Lists of similar verses with highlights.",
-      "roles": ["student"],
+      "roles": [
+        "student"
+      ],
       "priority": "low",
-      "routes": ["/dashboard"],
-      "tabs": ["similarities"],
-      "components": ["src/components/SimilaritiesView.jsx", "src/data/mutashabihatData.js"],
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "similarities"
+      ],
+      "components": [
+        "src/components/SimilaritiesView.jsx",
+        "src/data/mutashabihatData.js"
+      ],
       "endpoints": [],
       "dependencies": [],
-      "scenarios": ["Tab opens; highlights readable in dark mode"],
+      "scenarios": [
+        "Tab opens; highlights readable in dark mode"
+      ],
       "tests": [],
       "openBugs": []
     },
@@ -296,15 +644,30 @@
       "name": "Learning style profiler and quiz",
       "nameAr": "تحديد نمط التعلم",
       "description": "Quiz that sets the learning style used by the plan.",
-      "roles": ["student"],
+      "roles": [
+        "student"
+      ],
       "priority": "low",
-      "routes": ["/dashboard"],
+      "routes": [
+        "/dashboard"
+      ],
       "tabs": [],
-      "components": ["src/components/LearningStyleProfiler.jsx", "src/lib/learningProfileService.js", "src/utils/learningQuizData.js"],
+      "components": [
+        "src/components/LearningStyleProfiler.jsx",
+        "src/lib/learningProfileService.js",
+        "src/utils/learningQuizData.js"
+      ],
       "endpoints": [],
       "dependencies": [],
-      "scenarios": ["Quiz save failure is reported truthfully"],
-      "tests": [{"file": "tests/firebase-browser.test.js", "match": "Chrome quiz saves"}],
+      "scenarios": [
+        "Quiz save failure is reported truthfully"
+      ],
+      "tests": [
+        {
+          "file": "tests/firebase-browser.test.js",
+          "match": "Chrome quiz saves"
+        }
+      ],
       "openBugs": []
     },
     {
@@ -312,38 +675,93 @@
       "name": "AI assistant chat",
       "nameAr": "المساعد الذكي",
       "description": "Gemini chat with history; falls back to the internal engine with a visible notice; 20 messages/min.",
-      "roles": ["student"],
-      "priority": "medium",
-      "routes": ["/dashboard"],
-      "tabs": ["ai-assistant"],
-      "components": ["src/components/AiAssistant.jsx", "server/index.js", "server/middleware/rateLimit.js"],
-      "endpoints": ["GET /api/ai/chat", "POST /api/ai/chat", "DELETE /api/ai/chat"],
-      "dependencies": ["GEMINI_API_KEY (server)"],
-      "scenarios": ["Unauthenticated request returns 401", "Fallback notice when Gemini fails", "Rate limit after 20/min", "Chat ownership is enforced"],
-      "tests": [
-        {"file": "tests/rate-limit.test.js", "match": ""},
-        {"file": "e2e/tests/public/routes.spec.ts", "match": "AI chat refuses requests without a sign-in token"},
-        {"file": "tests/firebase-emulator.test.js", "match": "P0 private chat and fortress plans"}
+      "roles": [
+        "student"
       ],
-      "openBugs": []
+      "priority": "medium",
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "ai-assistant"
+      ],
+      "components": [
+        "src/components/AiAssistant.jsx",
+        "server/index.js",
+        "server/middleware/rateLimit.js"
+      ],
+      "endpoints": [
+        "GET /api/ai/chat",
+        "POST /api/ai/chat",
+        "DELETE /api/ai/chat"
+      ],
+      "dependencies": [
+        "GEMINI_API_KEY (server)"
+      ],
+      "scenarios": [
+        "Unauthenticated request returns 401",
+        "Fallback notice when Gemini fails",
+        "Rate limit after 20/min",
+        "Chat ownership is enforced"
+      ],
+      "tests": [
+        {
+          "file": "tests/rate-limit.test.js",
+          "match": ""
+        },
+        {
+          "file": "e2e/tests/public/routes.spec.ts",
+          "match": "AI chat refuses requests without a sign-in token"
+        },
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "P0 private chat and fortress plans"
+        }
+      ],
+      "openBugs": [
+        "BUG-001"
+      ]
     },
     {
       "id": "PROG-01",
       "name": "Achievements, badges and streak",
       "nameAr": "الإنجازات والأوسمة والأيام المتتالية",
       "description": "Badges from uiConfiguration; Quran activity streak counted once per Amman day.",
-      "roles": ["student"],
+      "roles": [
+        "student"
+      ],
       "priority": "medium",
-      "routes": ["/dashboard"],
-      "tabs": ["achievements", "home"],
-      "components": ["src/components/AchievementsView.jsx", "src/lib/badgeRules.js", "server/quranActivityStreak.js"],
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "achievements",
+        "home"
+      ],
+      "components": [
+        "src/components/AchievementsView.jsx",
+        "src/lib/badgeRules.js",
+        "server/quranActivityStreak.js"
+      ],
       "endpoints": [],
       "dependencies": [],
-      "scenarios": ["Same day keeps, next day +1, gap resets (Amman time)", "Streak counts activity, not sign-in"],
+      "scenarios": [
+        "Same day keeps, next day +1, gap resets (Amman time)",
+        "Streak counts activity, not sign-in"
+      ],
       "tests": [
-        {"file": "tests/recitation-engine.test.js", "match": "streak: same day keeps"},
-        {"file": "tests/security.test.js", "match": "Quran activity streak uses the Amman calendar"},
-        {"file": "tests/firebase-emulator.test.js", "match": "Quran companion streak"}
+        {
+          "file": "tests/recitation-engine.test.js",
+          "match": "streak: same day keeps"
+        },
+        {
+          "file": "tests/security.test.js",
+          "match": "Quran activity streak uses the Amman calendar"
+        },
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "Quran companion streak"
+        }
       ],
       "openBugs": []
     },
@@ -352,15 +770,33 @@
       "name": "Student analytics",
       "nameAr": "إحصاءات الطالبة",
       "description": "Personal analytics from scoped Firestore records.",
-      "roles": ["student"],
+      "roles": [
+        "student"
+      ],
       "priority": "medium",
-      "routes": ["/dashboard"],
-      "tabs": ["analytics"],
-      "components": ["src/components/AnalyticsView.jsx", "src/components/VisualProgressTracker.jsx"],
-      "endpoints": ["GET /api/student/analytics"],
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "analytics"
+      ],
+      "components": [
+        "src/components/AnalyticsView.jsx",
+        "src/components/VisualProgressTracker.jsx"
+      ],
+      "endpoints": [
+        "GET /api/student/analytics"
+      ],
       "dependencies": [],
-      "scenarios": ["Real metrics after refresh; zero state for a new account"],
-      "tests": [{"file": "tests/firebase-emulator.test.js", "match": "student analytics and teacher dashboard use scoped"}],
+      "scenarios": [
+        "Real metrics after refresh; zero state for a new account"
+      ],
+      "tests": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "student analytics and teacher dashboard use scoped"
+        }
+      ],
       "openBugs": []
     },
     {
@@ -368,15 +804,45 @@
       "name": "Community posts, comments, likes and leaderboard",
       "nameAr": "المجتمع",
       "description": "Posts, comments and likes; XP leaderboard without identifiers.",
-      "roles": ["student", "admin"],
+      "roles": [
+        "student",
+        "admin"
+      ],
       "priority": "medium",
-      "routes": ["/dashboard"],
-      "tabs": ["community", "admin-community"],
-      "components": ["src/components/Community.jsx", "server/routes/community.js", "src/components/admin/AdminCommunityView.jsx"],
-      "endpoints": ["GET /api/community/posts", "POST /api/community/posts", "PUT /api/community/posts/:id", "DELETE /api/community/posts/:id", "POST /api/community/posts/:id/like", "POST /api/community/posts/:id/comments", "DELETE /api/community/posts/:id/comments/:commentId", "GET /api/community/leaderboard"],
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "community",
+        "admin-community"
+      ],
+      "components": [
+        "src/components/Community.jsx",
+        "server/routes/community.js",
+        "src/components/admin/AdminCommunityView.jsx"
+      ],
+      "endpoints": [
+        "GET /api/community/posts",
+        "POST /api/community/posts",
+        "PUT /api/community/posts/:id",
+        "DELETE /api/community/posts/:id",
+        "POST /api/community/posts/:id/like",
+        "POST /api/community/posts/:id/comments",
+        "DELETE /api/community/posts/:id/comments/:commentId",
+        "GET /api/community/leaderboard"
+      ],
       "dependencies": [],
-      "scenarios": ["Post, like and comment round-trip", "Leaderboard exposes no identifiers", "Admin can hide community"],
-      "tests": [{"file": "tests/firebase-emulator.test.js", "match": "community leaderboard ranks students"}],
+      "scenarios": [
+        "Post, like and comment round-trip",
+        "Leaderboard exposes no identifiers",
+        "Admin can hide community"
+      ],
+      "tests": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "community leaderboard ranks students"
+        }
+      ],
       "openBugs": []
     },
     {
@@ -384,31 +850,86 @@
       "name": "Notifications (in-app and push)",
       "nameAr": "الإشعارات",
       "description": "Notification center, FCM token registration, push via service worker, review reminders.",
-      "roles": ["student", "teacher"],
+      "roles": [
+        "student",
+        "teacher"
+      ],
       "priority": "medium",
-      "routes": ["/dashboard"],
+      "routes": [
+        "/dashboard"
+      ],
       "tabs": [],
-      "components": ["src/components/NotificationCenter.jsx", "src/context/NotificationContext.jsx", "server/pushNotifications.js", "public/sw.js", "src/components/ReviewReminderAlert.jsx"],
-      "endpoints": ["GET /api/notifications", "POST /api/notifications/register-token", "PATCH /api/notifications/:id/read", "POST /api/notifications/read-all", "DELETE /api/notifications/:id", "DELETE /api/notifications"],
-      "dependencies": ["FCM", "VAPID key"],
-      "scenarios": ["Mark read / read all / delete", "Push received when the site is closed", "Dismiss-only reminders"],
-      "tests": [{"file": "tests/firebase-browser.test.js", "match": "Firestore community notifications"}],
-      "openBugs": ["Web push does not work inside the Capacitor WebView"]
+      "components": [
+        "src/components/NotificationCenter.jsx",
+        "src/context/NotificationContext.jsx",
+        "server/pushNotifications.js",
+        "public/sw.js",
+        "src/components/ReviewReminderAlert.jsx"
+      ],
+      "endpoints": [
+        "GET /api/notifications",
+        "POST /api/notifications/register-token",
+        "PATCH /api/notifications/:id/read",
+        "POST /api/notifications/read-all",
+        "DELETE /api/notifications/:id",
+        "DELETE /api/notifications"
+      ],
+      "dependencies": [
+        "FCM",
+        "VAPID key"
+      ],
+      "scenarios": [
+        "Mark read / read all / delete",
+        "Push received when the site is closed",
+        "Dismiss-only reminders"
+      ],
+      "tests": [
+        {
+          "file": "tests/firebase-browser.test.js",
+          "match": "Firestore community notifications"
+        }
+      ],
+      "openBugs": [
+        "BUG-005",
+        "BUG-006"
+      ]
     },
     {
       "id": "PROF-01",
       "name": "Profile and photo",
       "nameAr": "الملف الشخصي والصورة",
       "description": "UserProfileModal: name, photo upload to Storage (30s timeout), settings.",
-      "roles": ["student", "teacher", "admin"],
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
       "priority": "medium",
-      "routes": ["/dashboard"],
+      "routes": [
+        "/dashboard"
+      ],
       "tabs": [],
-      "components": ["src/components/UserProfileModal.jsx", "src/lib/avatar.js"],
-      "endpoints": ["GET /api/user/:uid", "PUT /api/user/:uid"],
-      "dependencies": ["Firebase Storage"],
-      "scenarios": ["Dialog semantics, Escape and focus", "Photo upload succeeds or fails with a message"],
-      "tests": [{"file": "e2e/tests/app/a11y-dashboard.spec.ts", "match": "profile window behaves as a dialog"}],
+      "components": [
+        "src/components/UserProfileModal.jsx",
+        "src/lib/avatar.js"
+      ],
+      "endpoints": [
+        "GET /api/user/:uid",
+        "PUT /api/user/:uid"
+      ],
+      "dependencies": [
+        "Firebase Storage"
+      ],
+      "scenarios": [
+        "Dialog semantics, Escape and focus",
+        "Photo upload succeeds or fails with a message"
+      ],
+      "tests": [
+        {
+          "file": "e2e/tests/app/a11y-dashboard.spec.ts",
+          "match": "profile window behaves as a dialog"
+        }
+      ],
       "openBugs": []
     },
     {
@@ -416,18 +937,52 @@
       "name": "Groups and invitation codes",
       "nameAr": "الحلقات ورموز الدعوة",
       "description": "Join by code, leave, transfer; one active membership per student; codes visible only to admin and the group teacher.",
-      "roles": ["student", "teacher", "admin"],
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
       "priority": "high",
-      "routes": ["/dashboard"],
-      "tabs": ["teacher-groups", "admin-groups"],
-      "components": ["src/components/onboarding/JoinGroupModal.jsx", "server/firestoreGroups.js", "server/routes/groups.js", "src/components/teacher/TeacherGroupsView.jsx"],
-      "endpoints": ["GET /api/groups", "GET /api/groups/lookup", "POST /api/groups/join", "POST /api/groups/leave"],
-      "dependencies": ["firestore.rules groups read"],
-      "scenarios": ["Join, reload, transfer, leave", "Invite codes hidden from students and other teachers", "Concurrent requests count once"],
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "teacher-groups",
+        "admin-groups"
+      ],
+      "components": [
+        "src/components/onboarding/JoinGroupModal.jsx",
+        "server/firestoreGroups.js",
+        "server/routes/groups.js",
+        "src/components/teacher/TeacherGroupsView.jsx"
+      ],
+      "endpoints": [
+        "GET /api/groups",
+        "GET /api/groups/lookup",
+        "POST /api/groups/join",
+        "POST /api/groups/leave"
+      ],
+      "dependencies": [
+        "firestore.rules groups read"
+      ],
+      "scenarios": [
+        "Join, reload, transfer, leave",
+        "Invite codes hidden from students and other teachers",
+        "Concurrent requests count once"
+      ],
       "tests": [
-        {"file": "tests/firebase-emulator.test.js", "match": "Firestore group lifecycle"},
-        {"file": "tests/firebase-emulator.test.js", "match": "rules keep group invite codes away"},
-        {"file": "tests/firebase-browser.test.js", "match": "actual browser group journey"}
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "Firestore group lifecycle"
+        },
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "rules keep group invite codes away"
+        },
+        {
+          "file": "tests/firebase-browser.test.js",
+          "match": "actual browser group journey"
+        }
       ],
       "openBugs": []
     },
@@ -436,18 +991,56 @@
       "name": "Teacher dashboard and students list",
       "nameAr": "لوحة المعلمة وطالباتها",
       "description": "Teacher home, students list with status (inactive at day 7), student profile with sessions, notes and reports; scoped to active memberships.",
-      "roles": ["teacher"],
+      "roles": [
+        "teacher"
+      ],
       "priority": "high",
-      "routes": ["/dashboard"],
-      "tabs": ["teacher-dashboard", "teacher-students", "teacher-reports"],
-      "components": ["src/components/teacher/TeacherDashboard.jsx", "src/components/teacher/TeacherStudentsView.jsx", "src/components/teacher/TeacherStudentProfileModal.jsx", "src/components/teacher/TeacherReportsView.jsx", "server/teacherScope.js"],
-      "endpoints": ["GET /api/teacher/:teacherId/dashboard", "GET /api/teacher/:teacherId/students", "GET /api/teacher/:teacherId/student/:studentId", "POST /api/teacher/:teacherId/student/:studentId/notes", "GET /api/teacher/:teacherId/reports", "GET /api/teacher/:teacherId/available-students", "POST /api/teacher/:teacherId/add-student", "POST /api/teacher/:teacherId/enroll-student"],
-      "dependencies": ["Active membership"],
-      "scenarios": ["Teacher acts only as herself", "Access revoked after transfer/leave", "Status inactive from day 7"],
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "teacher-dashboard",
+        "teacher-students",
+        "teacher-reports"
+      ],
+      "components": [
+        "src/components/teacher/TeacherDashboard.jsx",
+        "src/components/teacher/TeacherStudentsView.jsx",
+        "src/components/teacher/TeacherStudentProfileModal.jsx",
+        "src/components/teacher/TeacherReportsView.jsx",
+        "server/teacherScope.js"
+      ],
+      "endpoints": [
+        "GET /api/teacher/:teacherId/dashboard",
+        "GET /api/teacher/:teacherId/students",
+        "GET /api/teacher/:teacherId/student/:studentId",
+        "POST /api/teacher/:teacherId/student/:studentId/notes",
+        "GET /api/teacher/:teacherId/reports",
+        "GET /api/teacher/:teacherId/available-students",
+        "POST /api/teacher/:teacherId/add-student",
+        "POST /api/teacher/:teacherId/enroll-student"
+      ],
+      "dependencies": [
+        "Active membership"
+      ],
+      "scenarios": [
+        "Teacher acts only as herself",
+        "Access revoked after transfer/leave",
+        "Status inactive from day 7"
+      ],
       "tests": [
-        {"file": "tests/security.test.js", "match": "teacher can act only as their own teacher identity"},
-        {"file": "tests/firebase-browser.test.js", "match": "P1 Chrome revokes teacher data"},
-        {"file": "e2e/tests/app/a11y-dashboard.spec.ts", "match": "tab has no WCAG 2.2 AA violations"}
+        {
+          "file": "tests/security.test.js",
+          "match": "teacher can act only as their own teacher identity"
+        },
+        {
+          "file": "tests/firebase-browser.test.js",
+          "match": "P1 Chrome revokes teacher data"
+        },
+        {
+          "file": "e2e/tests/app/a11y-dashboard.spec.ts",
+          "match": "tab has no WCAG 2.2 AA violations"
+        }
       ],
       "openBugs": []
     },
@@ -456,34 +1049,88 @@
       "name": "Admin dashboard, users and roles",
       "nameAr": "لوحة المشرفة والمستخدمون",
       "description": "Overview stats, paginated users list with search/filters, teacher creation, role assignment, last-admin guard.",
-      "roles": ["admin"],
-      "priority": "high",
-      "routes": ["/dashboard"],
-      "tabs": ["admin-dashboard", "admin-users", "admin-teachers", "admin-analytics"],
-      "components": ["src/components/admin/AdminDashboard.jsx"],
-      "endpoints": ["GET /api/admin/overview", "GET /api/admin/users", "POST /api/admin/create-teacher", "GET /api/admin/safar-users"],
-      "dependencies": [],
-      "scenarios": ["Overview shows real counts or an error card (MFT-003)", "Cannot remove the last admin", "Analytics tab has data"],
-      "tests": [
-        {"file": "tests/firebase-emulator.test.js", "match": "admin overview uses Firestore activity windows"},
-        {"file": "tests/firebase-browser.test.js", "match": "admin dashboard renders membership counts"}
+      "roles": [
+        "admin"
       ],
-      "openBugs": ["Analytics & growth tab is text only", "Last-admin guard is UI-only (rules allow admins)"]
+      "priority": "high",
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "admin-dashboard",
+        "admin-users",
+        "admin-teachers",
+        "admin-analytics"
+      ],
+      "components": [
+        "src/components/admin/AdminDashboard.jsx"
+      ],
+      "endpoints": [
+        "GET /api/admin/overview",
+        "GET /api/admin/users",
+        "POST /api/admin/create-teacher",
+        "GET /api/admin/safar-users"
+      ],
+      "dependencies": [],
+      "scenarios": [
+        "Overview shows real counts or an error card (MFT-003)",
+        "Cannot remove the last admin",
+        "Analytics tab has data"
+      ],
+      "tests": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "admin overview uses Firestore activity windows"
+        },
+        {
+          "file": "tests/firebase-browser.test.js",
+          "match": "admin dashboard renders membership counts"
+        }
+      ],
+      "openBugs": [
+        "BUG-007",
+        "BUG-008"
+      ]
     },
     {
       "id": "ADM-02",
       "name": "Group creation and student distribution",
       "nameAr": "إنشاء الحلقات وتوزيع الطالبات",
       "description": "Create groups (teacher required, MFT-104), distribute students (teachers excluded, MFT-106), enrollment requests.",
-      "roles": ["admin"],
+      "roles": [
+        "admin"
+      ],
       "priority": "high",
-      "routes": ["/dashboard"],
-      "tabs": ["admin-groups", "admin-distribution"],
-      "components": ["src/components/admin/AdminDistributionView.jsx", "server/firestoreGroups.js"],
-      "endpoints": ["POST /api/admin/groups/create", "POST /api/admin/distribute-student", "POST /api/safar/enrollment-request", "GET /api/admin/enrollment-requests", "POST /api/admin/enrollment-requests/approve"],
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "admin-groups",
+        "admin-distribution"
+      ],
+      "components": [
+        "src/components/admin/AdminDistributionView.jsx",
+        "server/firestoreGroups.js"
+      ],
+      "endpoints": [
+        "POST /api/admin/groups/create",
+        "POST /api/admin/distribute-student",
+        "POST /api/safar/enrollment-request",
+        "GET /api/admin/enrollment-requests",
+        "POST /api/admin/enrollment-requests/approve"
+      ],
       "dependencies": [],
-      "scenarios": ["Create group with a teacher", "Distribute a student; list excludes teachers", "Approve an enrollment request"],
-      "tests": [{"file": "tests/firebase-emulator.test.js", "match": "membership and request writes cannot bypass"}],
+      "scenarios": [
+        "Create group with a teacher",
+        "Distribute a student; list excludes teachers",
+        "Approve an enrollment request"
+      ],
+      "tests": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "membership and request writes cannot bypass"
+        }
+      ],
       "openBugs": []
     },
     {
@@ -491,15 +1138,32 @@
       "name": "Memorization performance report",
       "nameAr": "تقرير أداء الحفظ",
       "description": "Admin report of practice performance.",
-      "roles": ["admin"],
+      "roles": [
+        "admin"
+      ],
       "priority": "medium",
-      "routes": ["/dashboard"],
-      "tabs": ["admin-performance"],
-      "components": ["src/components/admin/AdminPerformanceDashboard.jsx"],
-      "endpoints": ["GET /api/admin/memorization-performance"],
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "admin-performance"
+      ],
+      "components": [
+        "src/components/admin/AdminPerformanceDashboard.jsx"
+      ],
+      "endpoints": [
+        "GET /api/admin/memorization-performance"
+      ],
       "dependencies": [],
-      "scenarios": ["Report respects current membership after fresh login"],
-      "tests": [{"file": "tests/firebase-emulator.test.js", "match": "practice history, teacher profiles, and admin reports"}],
+      "scenarios": [
+        "Report respects current membership after fresh login"
+      ],
+      "tests": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "practice history, teacher profiles, and admin reports"
+        }
+      ],
       "openBugs": []
     },
     {
@@ -507,17 +1171,38 @@
       "name": "Experience settings and badges",
       "nameAr": "إعدادات التجربة والأوسمة",
       "description": "Admin controls community/achievements visibility, order and badge data via uiConfiguration.",
-      "roles": ["admin"],
+      "roles": [
+        "admin"
+      ],
       "priority": "low",
-      "routes": ["/dashboard"],
-      "tabs": ["admin-experience", "admin-badges"],
-      "components": ["src/components/admin/AdminExperienceSettings.jsx", "src/lib/uiConfiguration.js"],
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "admin-experience",
+        "admin-badges"
+      ],
+      "components": [
+        "src/components/admin/AdminExperienceSettings.jsx",
+        "src/lib/uiConfiguration.js"
+      ],
       "endpoints": [],
-      "dependencies": ["Firestore UI configuration (admin-writable)"],
-      "scenarios": ["Hidden sections disappear for students", "Only admins can write the configuration"],
+      "dependencies": [
+        "Firestore UI configuration (admin-writable)"
+      ],
+      "scenarios": [
+        "Hidden sections disappear for students",
+        "Only admins can write the configuration"
+      ],
       "tests": [
-        {"file": "tests/firebase-emulator.test.js", "match": "UI configuration is readable"},
-        {"file": "tests/firebase-browser.test.js", "match": "admin controls Community and achievements"}
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "UI configuration is readable"
+        },
+        {
+          "file": "tests/firebase-browser.test.js",
+          "match": "admin controls Community and achievements"
+        }
       ],
       "openBugs": []
     },
@@ -526,14 +1211,26 @@
       "name": "Tajweed lab (makharij & sifat)",
       "nameAr": "مختبر المخارج والصفات",
       "description": "Admin-only articulation diagrams.",
-      "roles": ["admin"],
+      "roles": [
+        "admin"
+      ],
       "priority": "low",
-      "routes": ["/dashboard"],
-      "tabs": ["admin-tajweed"],
-      "components": ["src/components/tajweed/TajweedLab.jsx", "src/components/tajweed/ArticulationDiagram.jsx", "src/data/tajweedLetters.js"],
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [
+        "admin-tajweed"
+      ],
+      "components": [
+        "src/components/tajweed/TajweedLab.jsx",
+        "src/components/tajweed/ArticulationDiagram.jsx",
+        "src/data/tajweedLetters.js"
+      ],
       "endpoints": [],
       "dependencies": [],
-      "scenarios": ["Visible to admin only"],
+      "scenarios": [
+        "Visible to admin only"
+      ],
       "tests": [],
       "openBugs": []
     },
@@ -542,15 +1239,39 @@
       "name": "Landing page and routing",
       "nameAr": "الصفحة العامة والتنقل",
       "description": "Public landing (hero, features, screens, FAQ), 404 page, health endpoint, skip link.",
-      "roles": ["guest"],
+      "roles": [
+        "guest"
+      ],
       "priority": "medium",
-      "routes": ["/", "*"],
+      "routes": [
+        "/",
+        "*"
+      ],
       "tabs": [],
-      "components": ["src/pages/LandingPage.jsx", "src/pages/NotFound.jsx", "src/components/landing/LandingHero.jsx"],
-      "endpoints": ["GET /api/health"],
+      "components": [
+        "src/pages/LandingPage.jsx",
+        "src/pages/NotFound.jsx",
+        "src/components/landing/LandingHero.jsx"
+      ],
+      "endpoints": [
+        "GET /api/health"
+      ],
       "dependencies": [],
-      "scenarios": ["Loads in Arabic RTL", "Unknown URL shows 404 with a way home", "No WCAG 2.2 AA violations"],
-      "tests": [{"file": "e2e/tests/public/routes.spec.ts", "match": ""}, {"file": "e2e/tests/public/a11y-landing.spec.ts", "match": "landing page has no WCAG"}],
+      "scenarios": [
+        "Loads in Arabic RTL",
+        "Unknown URL shows 404 with a way home",
+        "No WCAG 2.2 AA violations"
+      ],
+      "tests": [
+        {
+          "file": "e2e/tests/public/routes.spec.ts",
+          "match": ""
+        },
+        {
+          "file": "e2e/tests/public/a11y-landing.spec.ts",
+          "match": "landing page has no WCAG"
+        }
+      ],
       "openBugs": []
     },
     {
@@ -558,14 +1279,29 @@
       "name": "Arabic/English localization and RTL/LTR",
       "nameAr": "اللغتان والاتجاه",
       "description": "LanguageContext with t() and tx(ar, en); RTL for Arabic, LTR for English.",
-      "roles": ["guest", "student", "teacher", "admin"],
+      "roles": [
+        "guest",
+        "student",
+        "teacher",
+        "admin"
+      ],
       "priority": "medium",
-      "routes": ["/", "/dashboard"],
+      "routes": [
+        "/",
+        "/dashboard"
+      ],
       "tabs": [],
-      "components": ["src/context/LanguageContext.jsx", "src/i18n/ar.js", "src/i18n/en.js"],
+      "components": [
+        "src/context/LanguageContext.jsx",
+        "src/i18n/ar.js",
+        "src/i18n/en.js"
+      ],
       "endpoints": [],
       "dependencies": [],
-      "scenarios": ["Every screen in English has no stray Arabic UI text except names", "Direction flips correctly"],
+      "scenarios": [
+        "Every screen in English has no stray Arabic UI text except names",
+        "Direction flips correctly"
+      ],
       "tests": [],
       "openBugs": []
     },
@@ -574,15 +1310,36 @@
       "name": "Responsive mobile layout and navigation",
       "nameAr": "تصميم الجوال والتنقل",
       "description": "Bottom bar, drawer, back handler, soft keyboard, safe areas, theme.",
-      "roles": ["student", "teacher", "admin"],
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
       "priority": "high",
-      "routes": ["/dashboard"],
+      "routes": [
+        "/dashboard"
+      ],
       "tabs": [],
-      "components": ["src/components/BottomNavBar.jsx", "src/components/Sidebar.jsx", "src/hooks/useBackHandler.js", "src/hooks/useSoftKeyboard.js", "src/context/ThemeContext.jsx"],
+      "components": [
+        "src/components/BottomNavBar.jsx",
+        "src/components/Sidebar.jsx",
+        "src/hooks/useBackHandler.js",
+        "src/hooks/useSoftKeyboard.js",
+        "src/context/ThemeContext.jsx"
+      ],
       "endpoints": [],
       "dependencies": [],
-      "scenarios": ["320–430px without horizontal overflow", "Theme persists after reload", "Back closes the top dialog"],
-      "tests": [{"file": "tests/firebase-browser.test.js", "match": "Chrome mobile navigation, theme persistence"}],
+      "scenarios": [
+        "320–430px without horizontal overflow",
+        "Theme persists after reload",
+        "Back closes the top dialog"
+      ],
+      "tests": [
+        {
+          "file": "tests/firebase-browser.test.js",
+          "match": "Chrome mobile navigation, theme persistence"
+        }
+      ],
       "openBugs": []
     },
     {
@@ -590,14 +1347,28 @@
       "name": "PWA install, offline and updates",
       "nameAr": "تثبيت التطبيق والعمل دون اتصال",
       "description": "manifest, service worker network-first cache (v2, skips /__/ and /api/), install button, update prompt.",
-      "roles": ["guest", "student"],
+      "roles": [
+        "guest",
+        "student"
+      ],
       "priority": "medium",
-      "routes": ["/"],
+      "routes": [
+        "/"
+      ],
       "tabs": [],
-      "components": ["public/sw.js", "public/manifest.json", "src/components/PWAInstallButton.jsx", "src/components/AppUpdatePrompt.jsx", "src/hooks/usePWAInstall.js"],
+      "components": [
+        "public/sw.js",
+        "public/manifest.json",
+        "src/components/PWAInstallButton.jsx",
+        "src/components/AppUpdatePrompt.jsx",
+        "src/hooks/usePWAInstall.js"
+      ],
       "endpoints": [],
       "dependencies": [],
-      "scenarios": ["Offline navigation shows cached index", "Sign-in pages never served from cache"],
+      "scenarios": [
+        "Offline navigation shows cached index",
+        "Sign-in pages never served from cache"
+      ],
       "tests": [],
       "openBugs": []
     },
@@ -606,36 +1377,83 @@
       "name": "Native apps (Capacitor Android/iOS)",
       "nameAr": "تطبيقات الجوال الأصلية",
       "description": "Capacitor shell for Android and iOS.",
-      "roles": ["student", "teacher", "admin"],
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
       "priority": "medium",
       "routes": [],
       "tabs": [],
-      "components": ["capacitor.config.ts", "android", "ios", "src/utils/platform.js"],
+      "components": [
+        "capacitor.config.ts",
+        "android",
+        "ios",
+        "src/utils/platform.js"
+      ],
       "endpoints": [],
-      "dependencies": ["Microphone permission", "Push permission"],
-      "scenarios": ["App launches and signs in", "Microphone permission prompt", "Google sign-in (not supported yet)"],
+      "dependencies": [
+        "Microphone permission",
+        "Push permission"
+      ],
+      "scenarios": [
+        "App launches and signs in",
+        "Microphone permission prompt",
+        "Google sign-in (not supported yet)"
+      ],
       "tests": [],
-      "openBugs": ["Google sign-in not supported in WebView", "Web push not available in WebView"]
+      "openBugs": [
+        "BUG-004",
+        "BUG-005"
+      ]
     },
     {
       "id": "SEC-01",
       "name": "Firestore security rules and API authorization",
       "nameAr": "قواعد Firestore وصلاحيات الخادم",
       "description": "Rules for users, groups, progress, sessions; every /api route behind requireAuth except public reads; emulator safety.",
-      "roles": ["student", "teacher", "admin"],
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
       "priority": "critical",
       "routes": [],
       "tabs": [],
-      "components": ["firestore.rules", "storage.rules", "server/middleware/auth.js", "server/emulatorSafety.js"],
-      "endpoints": [],
-      "dependencies": ["firebase deploy --only firestore:rules (not deployed by Vercel)"],
-      "scenarios": ["Anonymous callers rejected", "Rules isolate other students' progress", "Emulator config fails closed in production"],
-      "tests": [
-        {"file": "tests/security.test.js", "match": ""},
-        {"file": "tests/api-security.test.js", "match": ""},
-        {"file": "tests/emulator-safety.test.js", "match": ""}
+      "components": [
+        "firestore.rules",
+        "storage.rules",
+        "server/middleware/auth.js",
+        "server/emulatorSafety.js"
       ],
-      "openBugs": ["VITE_GEMINI_API_KEY is shipped in the public JS bundle", "Old private data remains in git history", "package-lock.json is out of sync with package.json (@axe-core/playwright, axe-core): npm ci fails"]
+      "endpoints": [],
+      "dependencies": [
+        "firebase deploy --only firestore:rules (not deployed by Vercel)"
+      ],
+      "scenarios": [
+        "Anonymous callers rejected",
+        "Rules isolate other students' progress",
+        "Emulator config fails closed in production"
+      ],
+      "tests": [
+        {
+          "file": "tests/security.test.js",
+          "match": ""
+        },
+        {
+          "file": "tests/api-security.test.js",
+          "match": ""
+        },
+        {
+          "file": "tests/emulator-safety.test.js",
+          "match": ""
+        }
+      ],
+      "openBugs": [
+        "BUG-001",
+        "BUG-002",
+        "BUG-003"
+      ]
     }
   ]
 }

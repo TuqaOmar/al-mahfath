@@ -1,13 +1,15 @@
 # Ma7fath QA
 
-A QA system kept apart from the app's code. It tracks every feature, runs the tests, and reports only real results.
+A QA system kept apart from the app's code. It tracks every feature, runs the tests, and reports only real results. The design is in [`ARCHITECTURE.md`](./ARCHITECTURE.md).
 
 ## Structure
 
 | Folder | Contents |
 | --- | --- |
 | `registry/features.json` | The feature registry (36 features). The single source for features, their roles, files, endpoints, scenarios, tests and open bugs. |
-| `registry/features.schema.json` | The registry schema. |
+| `bugs/bugs.json` | The bug register (8 open bugs). Every bug has an ID, severity, priority, steps, expected/actual, evidence, suspected root cause, suggested fix, and verification. Features reference bugs by ID. |
+| `schema/` | Schemas for features, bugs, and runs; `lib/schema.mjs` validates them without dependencies. |
+| `scripts/validate.mjs` | Validates every data file against its schema and checks the links: every bug in a feature exists and is open, no duplicate IDs, no duplicate bugs (fingerprint). |
 | `scripts/check-registry.mjs` | Checks the registry against the code: every file, tab, route, endpoint and test name it lists must exist. Fails on any mismatch. |
 | `scripts/run-node-tests.mjs` | Runs the `node:test` suites and records each test's real outcome in `results/`. A test that can't start (missing package) is `blocked`, never `passed`. |
 | `scripts/health.mjs` | Computes each feature's health from the registry and `results/` → `reports/health.json` and `reports/health.md`. |
@@ -17,9 +19,10 @@ A QA system kept apart from the app's code. It tracks every feature, runs the te
 
 ## Adding or changing a feature
 
-Edit `registry/features.json` only, then run:
+Edit `registry/features.json` (or `bugs/bugs.json` for a bug) only, then run:
 
 ```bash
+node qa/scripts/validate.mjs         # the data files are valid and linked
 node qa/scripts/check-registry.mjs   # the registry matches the code
 node qa/scripts/run-node-tests.mjs   # run the tests and save the results
 node qa/scripts/health.mjs           # recompute the health of every feature
@@ -37,6 +40,8 @@ No script needs any extra package, and no feature is hard-coded in the scripts.
 | blocked | Its tests were attempted but couldn't start (a missing package, for example) |
 | not-run | It has tests, but they haven't run in any recorded run yet |
 | untested | No automated test exists for it |
+
+Beside health, every feature has a **risk** = the worst open bug against it. A feature can be passing at critical risk (SEC-01: its tests pass, but the Gemini key is exposed).
 
 ## Phase 1 report: discovery and feature inventory (2026-12-08)
 
@@ -68,3 +73,25 @@ Feature health after the GitHub run: 5 passing · 8 partial · 15 not-run · 8 u
 - No test covers Google sign-in, which is the most recent problem area.
 - Teachers aren't notified when a session is submitted.
 - `package-lock.json` is out of sync with `package.json` (it's missing `@axe-core/playwright` and `axe-core`), so `npm ci` fails. The workflow uses `npm install` until the lock file is regenerated.
+
+## Phase 2 report: QA architecture and data schema (2026-12-08)
+
+**Decision:** results are stored as JSON files in the repository, and the dashboard is a separate page (not inside the admin account).
+
+**Done**
+
+- `ARCHITECTURE.md`: modules, data flow, rules, agent design, and the bug lifecycle.
+- Schemas for runs, bugs, and features, plus a dependency-free validator (`lib/schema.mjs`).
+- A central bug register with 8 bugs (1 critical, 3 high, 3 medium, 1 low), linked to their features by ID. The two Capacitor bugs that appeared twice now each have a single entry linked to both features.
+- `validate.mjs` checks the data and the links between them, and now runs in the workflow before everything else.
+- A new **risk** column beside health in the report.
+- 5 tests for the validator itself (`qa/tests/schema.test.js`).
+
+**Actual execution results (Claude's environment)**
+
+- `validate.mjs`: 0 errors (36 features, 8 bugs, 2 runs).
+- `check-registry.mjs`: 0 errors.
+- `qa/tests/schema.test.js`: 5 out of 5 passed.
+- The GitHub run on this push is recorded once it finishes.
+
+**Not done:** the dashboard (phase 3) and the runner adapters beyond `node:test`.

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ma7fath QA bug register",
+  "type": "object",
+  "required": ["version", "bugs"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "type": "integer" },
+    "notes": { "type": "string" },
+    "bugs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "fingerprint", "severity", "priority", "status", "features", "foundAt", "foundBy", "steps", "expected", "actual", "evidence", "suspectedRootCause", "suggestedFix", "verification"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^BUG-[0-9]{3,}$" },
+          "title": { "type": "string" },
+          "titleAr": { "type": "string" },
+          "fingerprint": { "type": "string", "description": "Stable key used to detect duplicates: <kind>:<what>" },
+          "severity": { "enum": ["critical", "high", "medium", "low"] },
+          "priority": { "enum": ["P1", "P2", "P3", "P4"] },
+          "status": { "enum": ["open", "in-progress", "fixed", "verified", "wontfix", "duplicate"] },
+          "duplicateOf": { "type": "string", "pattern": "^BUG-[0-9]{3,}$" },
+          "features": { "type": "array", "items": { "type": "string" } },
+          "foundAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+          "foundBy": { "type": "string", "description": "manual-inspection, code-review, code-audit, github-actions, an agent name, or a test file" },
+          "environment": { "type": "string" },
+          "steps": { "type": "array", "items": { "type": "string" } },
+          "expected": { "type": "string" },
+          "actual": { "type": "string" },
+          "evidence": { "type": "array", "items": { "type": "string" }, "description": "Paths under qa/artifacts/ (screenshots, logs, Playwright traces) or URLs" },
+          "suspectedRootCause": { "type": "string" },
+          "suggestedFix": { "type": "string" },
+          "fixedIn": { "type": "string", "description": "Commit or PR" },
+          "verification": {
+            "type": "object",
+            "required": ["status", "date", "evidence"],
+            "properties": {
+              "status": { "enum": ["not-verified", "verified-fixed", "still-failing"] },
+              "date": { "type": ["string", "null"] },
+              "evidence": { "type": ["string", "null"], "description": "A qa/results run file or URL that proves it" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

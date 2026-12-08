@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const registry = JSON.parse(readFileSync(join(root, 'qa/registry/features.json'), 'utf8'));
+const bugIndex = new Map(JSON.parse(readFileSync(join(root, 'qa/bugs/bugs.json'), 'utf8')).bugs.map((b) => [b.id, b]));
 const dir = join(root, 'qa/results');
 const runs = existsSync(dir)
   ? readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(join(dir, f), 'utf8')))
@@ -45,10 +46,13 @@ const features = registry.features.map((f) => {
   else if (count('passed')) health = 'partial';
   else health = 'blocked';
   const lastExecuted = all.map((o) => o.executedAt).sort().pop() || null;
+  // Tests passing says nothing about known bugs: risk = the worst open bug, shown beside health.
+  const RANK = ['critical', 'high', 'medium', 'low'];
+  const risk = f.openBugs.map((id) => bugIndex.get(id)?.severity).filter(Boolean).sort((a, b) => RANK.indexOf(a) - RANK.indexOf(b))[0] || 'none';
   return {
-    id: f.id, name: f.name, nameAr: f.nameAr, roles: f.roles, priority: f.priority, health, lastExecuted,
+    id: f.id, name: f.name, nameAr: f.nameAr, roles: f.roles, priority: f.priority, health, risk, lastExecuted,
     tests: { referenced: refs.length, passed: count('passed'), failed: count('failed'), blocked: count('blocked'), notRun },
-    openBugs: f.openBugs,
+    openBugs: f.openBugs.map((id) => ({ id, severity: bugIndex.get(id)?.severity, title: bugIndex.get(id)?.title })),
     details: refs.map((r) => ({ file: r.file, match: r.match, outcomes: r.outcomes.map(({ name, status, reason, executedAt }) => ({ name, status, reason, executedAt })) }))
   };
 });
@@ -60,7 +64,7 @@ const summary = {
   features: features.length,
   byHealth: tally('health'),
   executedTests: { passed: outcomes.filter((o) => o.status === 'passed').length, failed: outcomes.filter((o) => o.status === 'failed').length, blocked: outcomes.filter((o) => o.status === 'blocked').length },
-  openBugs: features.reduce((n, f) => n + f.openBugs.length, 0)
+  openBugs: [...bugIndex.values()].filter((b) => ['open', 'in-progress'].includes(b.status)).reduce((acc, b) => ({ ...acc, [b.severity]: (acc[b.severity] || 0) + 1 }), {})
 };
 
 mkdirSync(join(root, 'qa/reports'), { recursive: true });
@@ -73,11 +77,11 @@ const md = [
   `Generated ${summary.generatedAt} from ${runs.length} run(s). Only executed tests count; nothing is estimated.`,
   '',
   `Features: ${summary.features} · ` + Object.entries(summary.byHealth).map(([k, v]) => `${ICON[k]} ${k} ${v}`).join(' · '),
-  `Executed tests: ${summary.executedTests.passed} passed, ${summary.executedTests.failed} failed, ${summary.executedTests.blocked} blocked · Open bugs: ${summary.openBugs}`,
+  `Executed tests: ${summary.executedTests.passed} passed, ${summary.executedTests.failed} failed, ${summary.executedTests.blocked} blocked · Open bugs: ${Object.entries(summary.openBugs).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}`,
   '',
-  '| ID | Feature | Priority | Health | Passed | Failed | Blocked | Not run | Last executed | Open bugs |',
-  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
-  ...features.map((f) => `| ${f.id} | ${f.nameAr} / ${f.name} | ${f.priority} | ${ICON[f.health]} ${f.health} | ${f.tests.passed} | ${f.tests.failed} | ${f.tests.blocked} | ${f.tests.notRun} | ${f.lastExecuted ? f.lastExecuted.slice(0, 10) : '—'} | ${f.openBugs.length} |`),
+  '| ID | Feature | Priority | Health | Risk (worst open bug) | Passed | Failed | Blocked | Not run | Last executed | Open bugs |',
+  '| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |',
+  ...features.map((f) => `| ${f.id} | ${f.nameAr} / ${f.name} | ${f.priority} | ${ICON[f.health]} ${f.health} | ${f.risk} | ${f.tests.passed} | ${f.tests.failed} | ${f.tests.blocked} | ${f.tests.notRun} | ${f.lastExecuted ? f.lastExecuted.slice(0, 10) : '—'} | ${f.openBugs.map((b) => b.id).join(', ') || '—'} |`),
   ''
 ].join('\n');
 writeFileSync(join(root, 'qa/reports/health.md'), md);

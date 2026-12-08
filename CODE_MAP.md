@@ -1031,11 +1031,18 @@ _safarEcosystem، database، Firestore، محرك التسميع_
 - **يستخدمه:** firestoreRecitation.js
 
 ## طبقة: نظام الفحص (QA) — `qa/`
-منفصل عن كود التطبيق ولا يستورد منه شيئًا. التفاصيل في `qa/README.md`.
+منفصل عن كود التطبيق ولا يستورد منه شيئًا. التفاصيل في `qa/README.md` والتصميم في `qa/ARCHITECTURE.md` (البيانات ملفات JSON في المستودع، واللوحة صفحة منفصلة).
 
 ### `qa/registry/features.json`
 - **يفعل:** سجل الميزات (36 ميزة): المعرف، الأدوار، الأولوية، المسارات وتبويبات Dashboard، الملفات، نقاط API، السيناريوهات، روابط الاختبارات (ملف + جزء من اسم الاختبار)، والمشاكل المفتوحة.
-- **انتبه:** لا يخزّن الصحة ولا تاريخ آخر تشغيل — تُحسب من `qa/results/`. أي ميزة أو ملف أو نقطة API جديدة تُضاف هنا، و`check-registry` يفشل إن ذُكر شيء غير موجود في الكود.
+- **انتبه:** openBugs = معرّفات من `qa/bugs/bugs.json` فقط. لا يخزّن الصحة ولا تاريخ آخر تشغيل — تُحسب من `qa/results/`. أي ميزة أو ملف أو نقطة API جديدة تُضاف هنا، و`check-registry` يفشل إن ذُكر شيء غير موجود في الكود.
+
+### `qa/bugs/bugs.json`
+- **يفعل:** سجل المشاكل المركزي (BUG-###): الخطورة والأولوية والحالة، الميزات المتأثرة، خطوات إعادة الإنتاج، المتوقع/الفعلي، الأدلة، السبب المحتمل، الحل المقترح، والتحقق.
+- **انتبه:** fingerprint يمنع التكرار؛ الحالة verified تحتاج تشغيلًا ناجحًا في verification.evidence. أي مشكلة open يجب أن تظهر في openBugs لكل ميزة تذكرها (validate يفحص الاتجاهين).
+
+### `qa/schema/` و`qa/lib/schema.mjs` و`qa/scripts/validate.mjs`
+- **يفعل:** مخططات features/bugs/run، ومدقق JSON Schema مصغّر بلا حزم، وسكربت يتحقق من كل ملفات البيانات والروابط بينها (ميزة↔مشكلة، تكرار المعرفات والبصمات). اختباراته في `qa/tests/schema.test.js`.
 
 ### `qa/scripts/check-registry.mjs`
 - **يفعل:** يتحقق أن كل ملف وتبويب ومسار ونقطة API واسم اختبار في السجل موجود فعلًا (نقاط API المسجّلة في حلقة مثل `/admin/${endpoint}` تُقبل بتحذير). يكتب `qa/reports/registry-check.json`.
@@ -1044,10 +1051,10 @@ _safarEcosystem، database، Firestore، محرك التسميع_
 - **يفعل:** يشغّل ملفات node:test واحدًا واحدًا بمخرجات TAP ويحفظ نتيجة كل اختبار في `qa/results/<وقت>-<بيئة>.json`. ما لا يبدأ لنقص حزمة = blocked، لا passed ولا failed.
 
 ### `qa/scripts/health.mjs`
-- **يفعل:** يجمع السجل مع آخر نتيجة لكل اختبار ويحسب صحة كل ميزة (passing/partial/failing/blocked/not-run/untested) → `qa/reports/health.json` و`health.md`.
+- **يفعل:** يجمع السجل مع آخر تشغيل لكل ملف اختبار ويحسب صحة كل ميزة، والخطر (أسوأ مشكلة مفتوحة) بجانبها (passing/partial/failing/blocked/not-run/untested) → `qa/reports/health.json` و`health.md`.
 
 ### `.github/workflows/qa.yml`
-- **يفعل:** على كل PR: npm ci ثم السكربتات الثلاثة ورفع `qa/results` و`qa/reports` كـ artifact وعرض جدول الصحة في ملخص التشغيل. لا يمنع الدمج حاليًا.
+- **يفعل:** على كل PR: npm install (لأن package-lock غير متزامن، BUG-002) ثم validate وcheck-registry والاختبارات وhealth ورفع `qa/results` و`qa/reports` كـ artifact وعرض جدول الصحة في ملخص التشغيل. لا يمنع الدمج حاليًا.
 
 ## طبقة: النشر و Service Workers
 _Vercel، PWA، إشعارات الخلفية_

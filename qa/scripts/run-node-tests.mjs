@@ -15,7 +15,7 @@ const env = envIdx >= 0 ? args.splice(envIdx, 2)[1] : (process.env.QA_ENV || 'lo
 const DEFAULT_FILES = [
   'tests/recitation-engine.test.js', 'tests/page-map.test.js', 'tests/rate-limit.test.js',
   'tests/account-deletion.test.js', 'tests/security.test.js', 'tests/api-security.test.js',
-  'tests/emulator-safety.test.js'
+  'tests/emulator-safety.test.js', 'qa/tests/schema.test.js'
 ];
 const files = args.length ? args : DEFAULT_FILES;
 

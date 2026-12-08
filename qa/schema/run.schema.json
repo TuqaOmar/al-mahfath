@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ma7fath QA test run (one file in qa/results/)",
+  "type": "object",
+  "required": ["executedAt", "environment", "commit", "results"],
+  "properties": {
+    "executedAt": { "type": "string", "description": "ISO timestamp when the run started" },
+    "environment": { "type": "string", "description": "Where it ran: github-actions, claude-sandbox, local, emulator, staging. Never production for destructive suites." },
+    "node": { "type": "string" },
+    "commit": { "type": ["string", "null"] },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "runner", "tests"],
+        "properties": {
+          "file": { "type": "string" },
+          "runner": { "enum": ["node:test", "vitest", "supertest", "firebase-emulator", "playwright", "maestro", "axe", "lighthouse", "visual", "npm-audit"] },
+          "durationMs": { "type": "number" },
+          "exitCode": { "type": ["integer", "null"] },
+          "blockedBy": { "type": ["string", "null"] },
+          "tests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "status"],
+              "properties": {
+                "name": { "type": "string" },
+                "status": { "enum": ["passed", "failed", "blocked", "skipped"] },
+                "reason": { "type": "string" },
+                "artifacts": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
