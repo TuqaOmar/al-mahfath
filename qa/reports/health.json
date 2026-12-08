@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generatedAt": "2026-12-08T18:18:10.635Z",
+    "generatedAt": "2026-12-08T18:23:04.494Z",
     "runs": [
       {
         "executedAt": "2026-12-08T17:56:31.504Z",
@@ -11,6 +11,11 @@
         "executedAt": "2026-12-08T18:07:22.881Z",
         "environment": "github-actions",
         "commit": "4460849"
+      },
+      {
+        "executedAt": "2026-12-08T18:20:17.427Z",
+        "environment": "github-actions",
+        "commit": "80e0ae5"
       }
     ],
     "features": 36,
@@ -21,7 +26,7 @@
       "not-run": 15
     },
     "executedTests": {
-      "passed": 42,
+      "passed": 47,
       "failed": 0,
       "blocked": 0
     },
@@ -44,7 +49,7 @@
       "priority": "critical",
       "health": "partial",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:07:22.881Z",
+      "lastExecuted": "2026-12-08T18:20:17.427Z",
       "tests": {
         "referenced": 2,
         "passed": 1,
@@ -62,7 +67,7 @@
               "name": "legacy JSON authentication is retired in normal runtime, regardless of asserted identity",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         },
@@ -136,7 +141,7 @@
       "priority": "critical",
       "health": "partial",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:07:22.881Z",
+      "lastExecuted": "2026-12-08T18:20:17.427Z",
       "tests": {
         "referenced": 3,
         "passed": 2,
@@ -154,7 +159,7 @@
               "name": "student has no teacher or admin authority",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         },
@@ -166,7 +171,7 @@
               "name": "multi-role account receives every role from roles map",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         },
@@ -189,7 +194,7 @@
       "priority": "high",
       "health": "passing",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:07:22.881Z",
+      "lastExecuted": "2026-12-08T18:20:17.427Z",
       "tests": {
         "referenced": 1,
         "passed": 2,
@@ -207,13 +212,13 @@
               "name": "account deletion removes all of the user data, keeps other users, then deletes Auth",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "account deletion rejects an invalid uid before touching data",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         }
@@ -229,7 +234,7 @@
       "priority": "critical",
       "health": "partial",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:07:22.881Z",
+      "lastExecuted": "2026-12-08T18:20:17.427Z",
       "tests": {
         "referenced": 2,
         "passed": 1,
@@ -252,7 +257,7 @@
               "name": "reference: 604 pages and 114 surahs load",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         }
@@ -268,7 +273,7 @@
       "priority": "critical",
       "health": "partial",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:07:22.881Z",
+      "lastExecuted": "2026-12-08T18:20:17.427Z",
       "tests": {
         "referenced": 2,
         "passed": 1,
@@ -286,7 +291,7 @@
               "name": "reference: 604 pages and 114 surahs load",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         },
@@ -307,7 +312,7 @@
       "priority": "critical",
       "health": "passing",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:07:22.881Z",
+      "lastExecuted": "2026-12-08T18:20:17.427Z",
       "tests": {
         "referenced": 1,
         "passed": 18,
@@ -325,109 +330,109 @@
               "name": "reference: 604 pages and 114 surahs load",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "perfect recitation of al-Fatiha scores 100",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "same words without diacritics (speech-to-text style) still pass",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "empty / unrelated recitation scores low",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "missing half of the text lowers the score",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "full-page comparison works on page 1",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "repeating the same ayah twice is not rewarded as extra correct words",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "streak: same day keeps, next day +1, gap resets (Amman time)",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "Al-Fatiha: skipping ayah 1 (the Basmalah) must NOT give 100%",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "empty recitation gives 0, not a crash or NaN",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "words in shuffled order are penalised",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "full page: reading only first ayah of page 2 is not near-perfect",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "At-Tawbah (no Basmalah) perfect recitation = 100",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "Muqattaat spelled out (ألف لام ميم) are accepted",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "every one of the 604 pages self-compares to >=99",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "every page passes when read as plain (no tashkeel) text, as speech-to-text returns",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "missing ffmpeg is reported as an error instead of crashing the server",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "MFT-101: correct text in Unicode NFC mark order scores ≥99 on every page",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         }
@@ -443,7 +448,7 @@
       "priority": "critical",
       "health": "passing",
       "risk": "critical",
-      "lastExecuted": "2026-12-08T18:07:22.881Z",
+      "lastExecuted": "2026-12-08T18:20:17.427Z",
       "tests": {
         "referenced": 2,
         "passed": 2,
@@ -467,7 +472,7 @@
               "name": "audio recitation checks require sign-in (QA MFT-007)",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         },
@@ -479,7 +484,7 @@
               "name": "missing ffmpeg is reported as an error instead of crashing the server",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         }
@@ -495,7 +500,7 @@
       "priority": "high",
       "health": "partial",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:07:22.881Z",
+      "lastExecuted": "2026-12-08T18:20:17.427Z",
       "tests": {
         "referenced": 3,
         "passed": 1,
@@ -523,7 +528,7 @@
               "name": "recitation page statistics are isolated per user",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         }
@@ -573,7 +578,7 @@
       "priority": "high",
       "health": "passing",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:07:22.881Z",
+      "lastExecuted": "2026-12-08T18:20:17.427Z",
       "tests": {
         "referenced": 1,
         "passed": 4,
@@ -591,25 +596,25 @@
               "name": "practice accuracy maps to excellent / review / critical",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "a recited page that was never declared shows its recitation result",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "the newer of declaration and recitation wins",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "ayah-only attempts and teacher reviews do not change the colour",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         }
@@ -748,7 +753,7 @@
       "priority": "medium",
       "health": "partial",
       "risk": "critical",
-      "lastExecuted": "2026-12-08T18:07:22.881Z",
+      "lastExecuted": "2026-12-08T18:20:17.427Z",
       "tests": {
         "referenced": 3,
         "passed": 1,
@@ -772,7 +777,7 @@
               "name": "rate limit blocks a user after max requests and keeps users separate",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         },
@@ -798,7 +803,7 @@
       "priority": "medium",
       "health": "partial",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:07:22.881Z",
+      "lastExecuted": "2026-12-08T18:20:17.427Z",
       "tests": {
         "referenced": 3,
         "passed": 2,
@@ -816,7 +821,7 @@
               "name": "streak: same day keeps, next day +1, gap resets (Amman time)",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         },
@@ -828,7 +833,7 @@
               "name": "Quran activity streak uses the Amman calendar boundary",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         },
@@ -1011,7 +1016,7 @@
       "priority": "high",
       "health": "partial",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:07:22.881Z",
+      "lastExecuted": "2026-12-08T18:20:17.427Z",
       "tests": {
         "referenced": 3,
         "passed": 1,
@@ -1029,7 +1034,7 @@
               "name": "teacher can act only as their own teacher identity",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         },
@@ -1348,7 +1353,7 @@
       "priority": "critical",
       "health": "passing",
       "risk": "critical",
-      "lastExecuted": "2026-12-08T18:07:22.881Z",
+      "lastExecuted": "2026-12-08T18:20:17.427Z",
       "tests": {
         "referenced": 3,
         "passed": 17,
@@ -1382,55 +1387,55 @@
               "name": "student has no teacher or admin authority",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "teacher can act only as their own teacher identity",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "admin can administer any teacher scope",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "multi-role account receives every role from roles map",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "teacher group and student relationship is enforced",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "recitation page statistics are isolated per user",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "Firestore rules keep roles and system counters outside self-editable fields",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "Quran activity streak uses the Amman calendar boundary",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "teacher relationship requires canonical active membership and current group ownership",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         },
@@ -1442,31 +1447,31 @@
               "name": "protected teacher, admin, and recitation reads reject anonymous callers",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "public recitation analysis cannot auto-save without authentication",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "audio recitation checks require sign-in (QA MFT-007)",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "public recitation analysis remains available when no save is requested",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "legacy JSON authentication is retired in normal runtime, regardless of asserted identity",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         },
@@ -1478,19 +1483,19 @@
               "name": "emulator configuration fails closed outside isolated tests",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "production server initialization rejects emulator hosts",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             },
             {
               "name": "frontend emulator switch requires local emulator mode and excludes production config",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:07:22.881Z"
+              "executedAt": "2026-12-08T18:20:17.427Z"
             }
           ]
         }

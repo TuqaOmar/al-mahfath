@@ -92,6 +92,6 @@ Feature health after the GitHub run: 5 passing · 8 partial · 15 not-run · 8 u
 - `validate.mjs`: 0 errors (36 features, 8 bugs, 2 runs).
 - `check-registry.mjs`: 0 errors.
 - `qa/tests/schema.test.js`: 5 out of 5 passed.
-- The GitHub run on this push is recorded once it finishes.
+- GitHub Actions (PR #21): validate and check-registry 0 errors, **47 tests passed, 0 failed** (the 42 from before plus the validator's 5).
 
 **Not done:** the dashboard (phase 3) and the runner adapters beyond `node:test`.
