@@ -30,9 +30,9 @@
       "suspectedRootCause": "src/lib/firebase.js passed import.meta.env as a whole object, so Vite inlined every VITE_* variable, including VITE_GEMINI_API_KEY set in Vercel",
       "suggestedFix": "Revoke the key, create a new one, store it as GEMINI_API_KEY (server only), and remove every VITE_GEMINI_API_KEY read from src/. Code part done in PR #22 (firebase.js passed import.meta.env whole). Still needed by the owner: revoke the key in Google AI Studio and delete VITE_GEMINI_API_KEY from Vercel.",
       "verification": {
-        "status": "not-verified",
-        "date": null,
-        "evidence": null
+        "status": "verified-fixed",
+        "date": "2026-12-09",
+        "evidence": "https://github.com/TuqaOmar/al-mahfath/actions/runs/48228437616 (bundle has no VITE_ secrets or extra API keys) — key rotation still pending"
       },
       "fixedIn": "PR #22 (code only)"
     },
@@ -54,16 +54,16 @@
         "Run npm ci on a clean checkout of main"
       ],
       "expected": "Clean install succeeds",
-      "actual": "npm ci fails: Missing @axe-core/playwright@4.10.2 and axe-core@4.10.3 from lock file",
+      "actual": "npm ci fails (missing @axe-core/playwright, axe-core); the Windows-made lock file also lacks Linux native bindings (rolldown), so vite build and the dev server fail on Linux",
       "evidence": [
         "https://github.com/TuqaOmar/al-mahfath/actions/runs/48124552504"
       ],
       "suspectedRootCause": "@axe-core/playwright was added to package.json without regenerating the lock file",
-      "suggestedFix": "Run npm install locally and commit package-lock.json; then switch the QA workflow back to npm ci",
+      "suggestedFix": "Regenerate package-lock.json from scratch on Linux (done in PR #22) and keep npm ci in CI",
       "verification": {
-        "status": "not-verified",
-        "date": null,
-        "evidence": null
+        "status": "verified-fixed",
+        "date": "2026-12-09",
+        "evidence": "https://github.com/TuqaOmar/al-mahfath/actions/runs/48228437616 (npm ci, vite build passed)"
       },
       "fixedIn": "PR #22"
     },
@@ -85,12 +85,12 @@
         "Inspect git history for server/db.json and server/safar_data.json"
       ],
       "expected": "No emails, password hashes or chat history in the repository history",
-      "actual": "The files were deleted from main but remain in earlier commits",
+      "actual": "server/db.json (3 emails with password hashes from the retired JSON sign-in) and server/safar_data.json (34 emails and enrolment phone numbers) remain in commits a621c4e (2026-09-23) to cb1563c (2026-11-15); the repository is public",
       "evidence": [
         "PROJECT_STATUS.md (Audit fixes 2026-11-15)"
       ],
       "suspectedRootCause": "Data files were committed before .gitignore covered them",
-      "suggestedFix": "Rewrite history (git filter-repo) or make the repository private; rotate any exposed credentials",
+      "suggestedFix": "Owner decision (irreversible): make the repository private now, and/or rewrite history with git filter-repo across all branches, force-push, and ask GitHub Support to purge cached commits and pull-request refs",
       "verification": {
         "status": "not-verified",
         "date": null,
@@ -273,9 +273,9 @@
         "npm audit --omit=dev"
       ],
       "expected": "No high or critical advisories",
-      "actual": "critical 3, high 13, moderate 11",
+      "actual": "After regenerating the lock file: critical 0, high 5 (was critical 3, high 13 with the old lock)",
       "evidence": [
-        "https://github.com/TuqaOmar/al-mahfath/actions/runs/48225136850"
+        "https://github.com/TuqaOmar/al-mahfath/actions/runs/48228437616"
       ],
       "suspectedRootCause": "Outdated transitive dependencies",
       "suggestedFix": "Run npm audit fix, upgrade the packages it can't fix, and re-run the QA workflow",
@@ -313,6 +313,45 @@
       ],
       "suspectedRootCause": "The app bundles dist/ and has no API base URL",
       "suggestedFix": "Owner decision: either load the live site in the app (server.url), or add an API base URL for native builds plus CORS on the server. Native Google sign-in (BUG-004) and push (BUG-005) depend on this.",
+      "verification": {
+        "status": "not-verified",
+        "date": null,
+        "evidence": null
+      }
+    },
+    {
+      "id": "BUG-011",
+      "title": "Browser emulator suite is out of date with the UI (10 failing tests)",
+      "titleAr": "اختبارات المتصفح مع Emulator قديمة مقارنة بالواجهة (10 اختبارات فاشلة)",
+      "fingerprint": "tests:firebase-browser-stale",
+      "severity": "medium",
+      "priority": "P2",
+      "status": "open",
+      "features": [
+        "GRP-01",
+        "TCH-01",
+        "PLAN-02",
+        "STUDY-03",
+        "NOTIF-01",
+        "ADM-01",
+        "ADM-04",
+        "X-02",
+        "PROG-02",
+        "REC-03"
+      ],
+      "foundAt": "2026-12-09",
+      "foundBy": "github-actions",
+      "environment": "GitHub Actions, Firebase Emulator + Chromium",
+      "steps": [
+        "Run node scripts/runFirebaseEmulatorTests.mjs --browser"
+      ],
+      "expected": "All 14 tests in tests/firebase-browser.test.js pass",
+      "actual": "3 pass and 11 fail after two stale selectors were fixed; failures include quran-display-<ayah> not visible on a Mushaf page, analytics-declared-ayahs 0 instead of 1, the teacher 'more' sheet showing the student home item, and later tests failing because earlier ones left state behind",
+      "evidence": [
+        "https://github.com/TuqaOmar/al-mahfath/actions/runs/48228437616"
+      ],
+      "suspectedRootCause": "The suite was written before the Mushaf page view, the role=dialog/tab profile and other UI changes; some failures may be real regressions and need checking one by one",
+      "suggestedFix": "Phase 7: go through each failing test, decide test-out-of-date vs app regression, and make tests independent of each other",
       "verification": {
         "status": "not-verified",
         "date": null,

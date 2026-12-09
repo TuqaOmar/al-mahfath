@@ -425,7 +425,9 @@
           "match": "recitation page statistics are isolated per user"
         }
       ],
-      "openBugs": []
+      "openBugs": [
+        "BUG-011"
+      ]
     },
     {
       "id": "REC-04",
@@ -582,7 +584,9 @@
           "match": "student plan and recorded ayah progress persist"
         }
       ],
-      "openBugs": []
+      "openBugs": [
+        "BUG-011"
+      ]
     },
     {
       "id": "STUDY-01",
@@ -667,7 +671,9 @@
           "match": "Chrome quiz saves"
         }
       ],
-      "openBugs": []
+      "openBugs": [
+        "BUG-011"
+      ]
     },
     {
       "id": "AI-01",
@@ -796,7 +802,9 @@
           "match": "student analytics and teacher dashboard use scoped"
         }
       ],
-      "openBugs": []
+      "openBugs": [
+        "BUG-011"
+      ]
     },
     {
       "id": "COMM-01",
@@ -890,7 +898,8 @@
       ],
       "openBugs": [
         "BUG-005",
-        "BUG-010"
+        "BUG-010",
+        "BUG-011"
       ]
     },
     {
@@ -983,7 +992,9 @@
           "match": "actual browser group journey"
         }
       ],
-      "openBugs": []
+      "openBugs": [
+        "BUG-011"
+      ]
     },
     {
       "id": "TCH-01",
@@ -1041,7 +1052,9 @@
           "match": "tab has no WCAG 2.2 AA violations"
         }
       ],
-      "openBugs": []
+      "openBugs": [
+        "BUG-011"
+      ]
     },
     {
       "id": "ADM-01",
@@ -1092,7 +1105,9 @@
           "match": "BUG-007"
         }
       ],
-      "openBugs": []
+      "openBugs": [
+        "BUG-011"
+      ]
     },
     {
       "id": "ADM-02",
@@ -1206,7 +1221,9 @@
           "match": "admin controls Community and achievements"
         }
       ],
-      "openBugs": []
+      "openBugs": [
+        "BUG-011"
+      ]
     },
     {
       "id": "ADM-05",
@@ -1342,7 +1359,9 @@
           "match": "Chrome mobile navigation, theme persistence"
         }
       ],
-      "openBugs": []
+      "openBugs": [
+        "BUG-011"
+      ]
     },
     {
       "id": "X-03",
