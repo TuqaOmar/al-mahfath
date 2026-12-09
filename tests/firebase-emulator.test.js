@@ -154,6 +154,15 @@ test('admin overview uses Firestore activity windows and returns zero for empty 
     assert.equal(populated.realTimeActivity.activeGroups, 2);
     assert.equal(populated.realTimeActivity.weeklyActivities, 1);
     assert.equal(populated.realTimeActivity.monthlyActivities, 1);
+    // BUG-008: 12 weekly buckets, oldest first; the current week holds today's activity.
+    assert.equal(empty.growth.length, 12);
+    assert.ok(empty.growth.every(week => week.sessions === 0 && week.newUsers === 0));
+    assert.equal(populated.growth.length, 12);
+    const thisWeek = populated.growth[11];
+    assert.equal(thisWeek.weekStart, '2026-09-27');
+    assert.equal(thisWeek.sessions, 1);
+    assert.equal(thisWeek.newUsers, 1);
+    assert.ok(populated.growth.slice(0, 11).every(week => week.sessions === 0));
   } finally {
     delete process.env.MA7FATH_TEST_NOW;
     await db.doc('users/student-1').update({ lastQuranActivityDate: null, createdAt: null });
@@ -560,6 +569,14 @@ test('trusted Quran references, assigned review, teacher notes, and reports enfo
   }));
   const submitted = await api('review-student', '/api/recitation/sessions/review-session-one/submit', 200, postPractice({}));
   assert.equal(submitted.session.reviewStatus, 'pending');
+  // BUG-006: the group teacher is notified, once per session, and only the teacher.
+  const teacherInbox = await api('teacher-1', '/api/notifications', 200);
+  const reviewNotes = teacherInbox.notifications.filter(n => n.type === 'review_request' && n.sessionId === 'review-session-one');
+  assert.equal(reviewNotes.length, 1);
+  assert.equal(reviewNotes[0].studentId, 'review-student');
+  await api('review-student', '/api/recitation/sessions/review-session-one/submit', 200, postPractice({}));
+  assert.equal((await api('teacher-1', '/api/notifications', 200)).notifications.filter(n => n.type === 'review_request' && n.sessionId === 'review-session-one').length, 1);
+  assert.equal((await api('teacher-2', '/api/notifications', 200)).notifications.filter(n => n.type === 'review_request').length, 0);
   await api('student-2', '/api/teacher/teacher-1/student/review-student/sessions/review-session-one/review', 403,
     { method: 'PATCH', body: JSON.stringify({ decision: 'approved' }) });
   await api('teacher-2', '/api/teacher/teacher-2/student/review-student/sessions/review-session-one/review', 403,
@@ -1091,4 +1108,22 @@ test('failed fortress and quiz writes preserve confirmed values; retry persists 
   await api('persistence-plan-b', `/api/user/${uid}`, 403, {
     method: 'PUT', body: JSON.stringify({ preferences: { learningStyle: 'Forged style' } })
   });
+});
+
+test('BUG-007: admin roles change only through the server, which keeps at least one admin', async () => {
+  // Admins can no longer write role fields directly; the server endpoints are the only path.
+  assert.equal((await firestore('admin-1', 'users/student-1', { roles: { user: true, admin: true } })).status, 403);
+  assert.equal((await firestore('admin-1', 'users/student-1', { role: 'admin' })).status, 403);
+  await createAccount('role-target', 'user', { user: true });
+  const post = (uid) => ({ method: 'POST', body: JSON.stringify({ uid }) });
+  await api('student-1', '/api/admin/assign-admin', 403, post('role-target'));
+  const promoted = await api('admin-1', '/api/admin/assign-admin', 200, post('role-target'));
+  assert.equal(promoted.user.roles.admin, true);
+  assert.equal(promoted.user.role, 'admin');
+  const demoted = await api('admin-1', '/api/admin/remove-admin', 200, post('role-target'));
+  assert.equal(demoted.user.roles.admin, undefined);
+  assert.equal(demoted.user.role, 'user');
+  // An admin cannot remove their own admin role (so the last admin can never remove it either).
+  await api('admin-1', '/api/admin/remove-admin', 409, post('admin-1'));
+  await api('admin-1', '/api/admin/remove-admin', 404, post('no-such-user'));
 });

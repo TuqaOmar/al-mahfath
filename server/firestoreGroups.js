@@ -163,6 +163,32 @@ export async function changeTeacherRole(uid, enabled) {
   });
 }
 
+// BUG-007: admin role changes go through the server so the platform can never lose
+// its last admin, and an admin can't remove their own admin role.
+export async function changeAdminRole(actorUid, uid, enabled) {
+  if (!enabled && actorUid === uid) fail(409, 'لا يمكنك إلغاء صلاحية الإدارة عن حسابك أنت؛ اطلب ذلك من مشرف آخر.');
+  return db.runTransaction(async tx => {
+    const ref = db.doc(`users/${uid}`);
+    const user = await tx.get(ref);
+    if (!user.exists) fail(404, 'الحساب غير موجود');
+    const data = user.data();
+    if (!enabled) {
+      const [byMap, byRole] = await Promise.all([
+        tx.get(db.collection('users').where('roles.admin', '==', true)),
+        tx.get(db.collection('users').where('role', '==', 'admin'))
+      ]);
+      const admins = new Set([...byMap.docs, ...byRole.docs].map(doc => doc.id));
+      admins.delete(uid);
+      if (!admins.size) fail(409, 'لا يمكن إلغاء صلاحية آخر مشرف في المنصة؛ رقِّ مشرفًا آخر أولًا.');
+    }
+    const roles = { ...(data.roles || {}), user: true };
+    if (enabled) roles.admin = true; else delete roles.admin;
+    const role = roles.admin ? 'admin' : roles.teacher ? 'teacher' : 'user';
+    tx.update(ref, { roles, role });
+    return { uid, roles, role };
+  });
+}
+
 export async function teacherStudents(teacherId, { search = '', filter = 'all', sort = 'name', groupId } = {}) {
   const activeMembers = await activeTeacherMembers(teacherId, { groupId });
   if (!activeMembers.length) return [];

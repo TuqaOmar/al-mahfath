@@ -88,7 +88,9 @@ service cloud.firestore {
       allow update: if (isAdmin() &&
           !request.resource.data.diff(resource.data).affectedKeys().hasAny([
             'groupId', 'groupName', 'teacherId', 'teacherName', 'isSafarMember',
-            'memorizedPages', 'memorizedPagesCount', 'totalJuz', 'memoryScore'
+            'memorizedPages', 'memorizedPagesCount', 'totalJuz', 'memoryScore',
+            // Role changes go through /api/admin/* so the last admin can't be removed (BUG-007).
+            'role', 'roles'
           ])) ||
         (isOwner(userId) && (isSafeProfileUpdate() || isSafeOnboardingUpdate()));
       allow delete: if isAdmin();

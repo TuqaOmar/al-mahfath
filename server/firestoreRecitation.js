@@ -5,6 +5,7 @@ import { hasRole } from './accessControl.js';
 import { calculatePageRecitationStats } from './recitationStats.js';
 import { trustedQuranReference } from './quranReference.js';
 import { activityNow, nextQuranActivityStreak } from './quranActivityStreak.js';
+import { sendPush } from './pushNotifications.js';
 
 export class RecitationError extends Error {
   constructor(status, message) { super(message); this.status = status; }
@@ -76,17 +77,34 @@ export async function submitPracticeForReview(uid, sessionId) {
   if (!sessionIdPattern.test(sessionId || '')) fail(400, 'معرف الجلسة غير صالح');
   const sessionRef = db.doc(`users/${uid}/recitation_sessions/${sessionId}`);
   const membershipRef = db.doc(`memberships/${uid}`);
-  return db.runTransaction(async tx => {
-    const [session, membership] = await tx.getAll(sessionRef, membershipRef);
+  const result = await db.runTransaction(async tx => {
+    const [session, membership, student] = await tx.getAll(sessionRef, membershipRef, db.doc(`users/${uid}`));
     if (!session.exists) fail(404, 'الجلسة غير موجودة');
     if (!membership.exists || membership.data().status !== 'active' || !membership.data().groupId || !membership.data().teacherId) fail(409, 'لا توجد عضوية نشطة ومعلم معيّن لمراجعة الجلسة');
-    await requireTeacherStudent(membership.data().teacherId, uid, tx);
-    if (session.data().reviewStatus === 'pending' && session.data().submittedTeacherId === membership.data().teacherId) return publicSession(session);
-    const update = { reviewStatus: 'pending', submittedAt: new Date().toISOString(),
-      submittedTeacherId: membership.data().teacherId, reviewedAt: null, reviewedBy: null, teacherFeedback: null };
+    const teacherId = membership.data().teacherId;
+    await requireTeacherStudent(teacherId, uid, tx);
+    if (session.data().reviewStatus === 'pending' && session.data().submittedTeacherId === teacherId) return { session: publicSession(session) };
+    const now = new Date().toISOString();
+    const update = { reviewStatus: 'pending', submittedAt: now,
+      submittedTeacherId: teacherId, reviewedAt: null, reviewedBy: null, teacherFeedback: null };
     tx.update(sessionRef, update);
-    return { ...publicSession(session), ...update };
+    // BUG-006: tell the teacher. One notification per student session (set, so a resubmit replaces it).
+    const studentName = String(student.exists ? student.data().name || '' : '').slice(0, 80) || 'طالبة';
+    const page = Number(session.data().pageNumber);
+    const where = Number.isInteger(page) && page >= 1 && page <= 604 ? `صفحة ${page}` : 'جلسة تسميع';
+    const accuracy = Number(session.data().accuracy);
+    const message = `${studentName} أرسلت ${where}${Number.isFinite(accuracy) ? ` بدقة ${Math.round(accuracy)}%` : ''} للمراجعة.`;
+    const notificationId = `review_request_${uid}_${sessionId}`;
+    tx.set(db.doc(`users/${teacherId}/notifications/${notificationId}`), {
+      id: notificationId, userId: teacherId, type: 'review_request', title: 'جلسة تسميع بانتظار مراجعتك',
+      message, studentId: uid, sessionId, read: false, createdAt: now
+    });
+    return { session: { ...publicSession(session), ...update }, notify: { teacherId, message, notificationId } };
   });
+  if (result.notify) {
+    await sendPush(result.notify.teacherId, { title: 'جلسة تسميع بانتظار مراجعتك', body: result.notify.message, tag: result.notify.notificationId });
+  }
+  return result.session;
 }
 
 export async function reviewPracticeSession(teacherId, studentId, sessionId, decision, feedback = '') {

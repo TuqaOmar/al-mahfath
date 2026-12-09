@@ -6,7 +6,13 @@ import { getMessaging, getToken, onMessage, isSupported } from 'firebase/messagi
 import firebaseConfig from '../../firebase-applet-config.json';
 import { resolveFirebaseTarget } from './firebaseEmulatorConfig';
 
-const target = resolveFirebaseTarget(import.meta.env, window.location.hostname, firebaseConfig);
+// Pass only the variables this needs. Passing import.meta.env itself makes Vite inline
+// every VITE_* variable into the public bundle (BUG-001: a Gemini key leaked that way).
+const target = resolveFirebaseTarget({
+  MODE: import.meta.env.MODE,
+  DEV: import.meta.env.DEV,
+  VITE_MA7FATH_EMULATOR: import.meta.env.VITE_MA7FATH_EMULATOR
+}, window.location.hostname, firebaseConfig);
 
 // On the deployed sites, sign-in pages are served from our own domain
 // (vercel.json proxies /__/auth/* to firebaseapp.com). Mobile browsers isolate
