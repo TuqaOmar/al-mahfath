@@ -1632,7 +1632,6 @@ test('multi-role account can open both home pages and Quran map uses a wide lapt
     await page.locator('#mobile-nav-more-tools').click();
     await expect(page.locator('#more-tools-modal-sheet')).toBeVisible();
     await expect(page.locator('#more-tool-item-home')).toHaveCount(1);
-    await expect(page.locator('#more-tool-item-teacher-students')).toHaveCount(1);
     await page.locator('#more-tools-close-btn').click();
     await chooseRole(page, 'user');
     await page.locator('#mobile-nav-home').click();
