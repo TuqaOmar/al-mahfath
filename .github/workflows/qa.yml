@@ -29,13 +29,9 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      # TEMPORARY (BUG-002): the lock file was made on Windows and lacks the Linux native
-      # bindings (rolldown), so builds fail on Linux. Regenerate it from scratch and print it.
+      # package-lock.json was regenerated on Linux (BUG-002), so install exactly what it pins.
       - name: Install dependencies
-        run: |
-          rm -rf node_modules package-lock.json
-          npm install --no-audit --no-fund
-          echo "::group::regenerated package-lock.json"; echo "QA_LOCK_BEGIN"; cat package-lock.json; echo "QA_LOCK_END"; echo "::endgroup::"
+        run: npm ci --no-audit --no-fund
 
       - name: QA data files are valid
         run: node qa/scripts/validate.mjs

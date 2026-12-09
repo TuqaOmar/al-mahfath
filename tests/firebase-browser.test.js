@@ -170,7 +170,7 @@ test('actual browser group journey: roles, groups, join, reload, transfer, logou
   for (const [key, name] of [['teacher1', 'حلقة المتصفح الأولى'], ['teacher2', 'حلقة المتصفح الثانية']]) {
     await admin.getByRole('button', { name: 'إنشاء حلقة', exact: true }).click();
     await admin.getByPlaceholder('مثال: حلقة النور').fill(name);
-    await admin.getByLabel('المعلمة المشرفة', { exact: true }).selectOption(uids[key]);
+    await admin.getByLabel('المعلمة المشرفة *', { exact: true }).selectOption(uids[key]);
     await admin.getByRole('button', { name: 'حفظ وإنشاء الحلقة', exact: true }).click();
     await expect(admin.getByPlaceholder('مثال: حلقة النور')).toHaveCount(0);
     await expect(admin.getByText('تم إنشاء الحلقة', { exact: true })).toBeVisible();
