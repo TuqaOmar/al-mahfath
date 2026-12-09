@@ -1,0 +1,20 @@
+name: browser-debug (temporary)
+on:
+  push:
+    branches: [debug/browser]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - run: npm ci --no-audit --no-fund
+      - run: npm install --no-save --no-audit --no-fund firebase-tools@14
+      - name: browser emulator suite (full output)
+        run: node scripts/runFirebaseEmulatorTests.mjs --browser 2>&1 | grep -v "^\s*at " | tail -n 1500
