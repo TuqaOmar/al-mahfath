@@ -1,3 +1,4 @@
+import { Capacitor } from '@capacitor/core';
 import { initializeApp, getApps } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, signInAnonymously, onAuthStateChanged, connectAuthEmulator } from 'firebase/auth';
 import { getFirestore, doc, getDocFromServer, connectFirestoreEmulator } from 'firebase/firestore';
@@ -67,6 +68,11 @@ export async function getFcmMessaging() {
 // Request FCM Token for background push notifications
 export async function requestFcmToken(userId = null) {
   try {
+    // Native app: web push doesn't exist in the WebView; use the native plugin (BUG-005).
+    if (Capacitor.isNativePlatform()) {
+      const { requestNativePushToken } = await import('./nativePush.js');
+      return await requestNativePushToken(() => auth.currentUser?.getIdToken());
+    }
     if (typeof window === 'undefined' || !('Notification' in window)) {
       return null;
     }
@@ -127,6 +133,10 @@ export async function requestFcmToken(userId = null) {
 // Foreground message listener
 export async function onForegroundMessage(callback) {
   try {
+    if (Capacitor.isNativePlatform()) {
+      const { onNativeForegroundMessage } = await import('./nativePush.js');
+      return await onNativeForegroundMessage(callback);
+    }
     const msg = await getFcmMessaging();
     if (msg) {
       return onMessage(msg, (payload) => {

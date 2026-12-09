@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-09T04:04:21.159Z",
+  "checkedAt": "2026-12-09T19:24:29.800Z",
   "features": 36,
   "errors": [],
   "warnings": [
@@ -15,7 +15,6 @@
     "TCH-01: POST /api/teacher/:teacherId/enroll-student is registered dynamically (matched \"enroll-student\")",
     "ADM-05: no automated tests",
     "X-01: no automated tests",
-    "X-03: no automated tests",
-    "X-04: no automated tests"
+    "X-03: no automated tests"
   ]
 }

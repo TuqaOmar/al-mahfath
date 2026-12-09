@@ -67,11 +67,12 @@
       ],
       "tabs": [],
       "components": [
+        "capacitor.config.ts",
+        "public/sw.js",
         "src/components/AuthModal.jsx",
-        "src/lib/firebase.js",
         "src/context/AuthContext.jsx",
-        "vercel.json",
-        "public/sw.js"
+        "src/lib/firebase.js",
+        "vercel.json"
       ],
       "endpoints": [],
       "dependencies": [
@@ -1388,9 +1389,11 @@
       "routes": [],
       "tabs": [],
       "components": [
-        "capacitor.config.ts",
         "android",
+        "capacitor.config.ts",
         "ios",
+        "src/lib/nativeApi.js",
+        "src/lib/nativePush.js",
         "src/utils/platform.js"
       ],
       "endpoints": [],
@@ -1399,11 +1402,17 @@
         "Push permission"
       ],
       "scenarios": [
-        "App launches and signs in",
-        "Microphone permission prompt",
-        "Google sign-in (not supported yet)"
+        "Android debug build compiles with the native plugins",
+        "API requests reach the deployed server from the app",
+        "Native Google sign-in completes (needs google-services.json + SHA-1)",
+        "Push token registers and a push arrives (Android)"
       ],
-      "tests": [],
+      "tests": [
+        {
+          "file": "qa/scripts/run-checks.mjs",
+          "match": "android debug build compiles"
+        }
+      ],
       "openBugs": [
         "BUG-004",
         "BUG-005",

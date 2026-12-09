@@ -42,9 +42,9 @@ jobs:
         continue-on-error: true
         run: node qa/scripts/run-node-tests.mjs
 
-      - name: Build, bundle secrets and npm audit
+      - name: Build (web + Android), bundle secrets and npm audit
         continue-on-error: true
-        run: node qa/scripts/run-checks.mjs
+        run: node qa/scripts/run-checks.mjs --android
 
       - name: Firebase Emulator (API + rules)
         continue-on-error: true

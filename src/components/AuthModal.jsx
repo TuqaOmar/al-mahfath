@@ -5,8 +5,8 @@ import { useAuth } from '../context/AuthContext';
 import { useLanguage } from '../context/LanguageContext';
 import { useNavigate } from 'react-router-dom';
 import { auth, googleProvider, usesSameSiteAuth } from '../lib/firebase';
-import { isStandalonePWA } from '../utils/platform';
-import { signInWithPopup, signInWithRedirect } from 'firebase/auth';
+import { isStandalonePWA, isNativeMobile } from '../utils/platform';
+import { signInWithPopup, signInWithRedirect, signInWithCredential, GoogleAuthProvider } from 'firebase/auth';
 import { Logo } from './ui/Logo';
 import { useDialogDismiss } from '../hooks/useDialogDismiss';
 import { useDialogFocus } from '../hooks/useDialogFocus';
@@ -77,7 +77,14 @@ export const AuthModal = ({ isOpen, onClose, initialMode = 'login' }) => {
           return;
         }
         let result;
-        try {
+        if (isNativeMobile()) {
+          // BUG-004: Google blocks OAuth inside an app's WebView. Sign in with the native Google
+          // SDK, then hand its ID token to the Firebase JS SDK so AuthContext works as on the web.
+          const { FirebaseAuthentication } = await import('@capacitor-firebase/authentication');
+          const native = await FirebaseAuthentication.signInWithGoogle({ skipNativeAuth: true });
+          if (!native?.credential?.idToken) throw new Error('Google did not return an ID token');
+          result = await signInWithCredential(auth, GoogleAuthProvider.credential(native.credential.idToken));
+        } else try {
           result = await signInWithPopup(auth, googleProvider);
         } catch (popupErr) {
           if (popupErr?.code === 'auth/popup-blocked') {
