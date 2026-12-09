@@ -261,7 +261,7 @@
       "fingerprint": "npm-audit:production-high-critical",
       "severity": "high",
       "priority": "P2",
-      "status": "open",
+      "status": "fixed",
       "features": [
         "SEC-01"
       ],
@@ -278,12 +278,13 @@
         "https://github.com/TuqaOmar/al-mahfath/actions/runs/48229548389"
       ],
       "suspectedRootCause": "Outdated transitive dependencies",
-      "suggestedFix": "npm audit fix (or bump firebase to the patched release), then re-run the QA workflow",
+      "suggestedFix": "Override @grpc/grpc-js to ^1.14.7 (firebase pins ~1.9), move @capacitor/cli to devDependencies and override tar to ^8.1.6 — done in PR #22",
       "verification": {
-        "status": "not-verified",
-        "date": null,
-        "evidence": null
-      }
+        "status": "verified-fixed",
+        "date": "2026-12-09",
+        "evidence": "npm audit --omit=dev: 0 vulnerabilities (Claude sandbox, run-checks)"
+      },
+      "fixedIn": "PR #22"
     },
     {
       "id": "BUG-010",
@@ -326,7 +327,7 @@
       "fingerprint": "tests:firebase-browser-stale",
       "severity": "medium",
       "priority": "P2",
-      "status": "open",
+      "status": "fixed",
       "features": [
         "GRP-01",
         "TCH-01",
@@ -350,13 +351,14 @@
       "evidence": [
         "https://github.com/TuqaOmar/al-mahfath/actions/runs/48229548389"
       ],
-      "suspectedRootCause": "The suite was written before the Mushaf page view, the role=dialog/tab profile and other UI changes; some failures may be real regressions and need checking one by one",
+      "suspectedRootCause": "Test 5 assumed the daily session opens on page 2; it now opens on the next undeclared page. Every later test depended on test 5 and failed with it. Test 17 expected teachers not to see the student home in More, but navigation.js keeps it on purpose.",
       "suggestedFix": "Phase 7: go through each failing test, decide test-out-of-date vs app regression, and make tests independent of each other",
       "verification": {
         "status": "not-verified",
         "date": null,
         "evidence": null
-      }
+      },
+      "fixedIn": "PR #22"
     }
   ]
 }

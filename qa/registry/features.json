@@ -425,9 +425,7 @@
           "match": "recitation page statistics are isolated per user"
         }
       ],
-      "openBugs": [
-        "BUG-011"
-      ]
+      "openBugs": []
     },
     {
       "id": "REC-04",
@@ -584,9 +582,7 @@
           "match": "student plan and recorded ayah progress persist"
         }
       ],
-      "openBugs": [
-        "BUG-011"
-      ]
+      "openBugs": []
     },
     {
       "id": "STUDY-01",
@@ -671,9 +667,7 @@
           "match": "Chrome quiz saves"
         }
       ],
-      "openBugs": [
-        "BUG-011"
-      ]
+      "openBugs": []
     },
     {
       "id": "AI-01",
@@ -802,9 +796,7 @@
           "match": "student analytics and teacher dashboard use scoped"
         }
       ],
-      "openBugs": [
-        "BUG-011"
-      ]
+      "openBugs": []
     },
     {
       "id": "COMM-01",
@@ -898,8 +890,7 @@
       ],
       "openBugs": [
         "BUG-005",
-        "BUG-010",
-        "BUG-011"
+        "BUG-010"
       ]
     },
     {
@@ -992,9 +983,7 @@
           "match": "actual browser group journey"
         }
       ],
-      "openBugs": [
-        "BUG-011"
-      ]
+      "openBugs": []
     },
     {
       "id": "TCH-01",
@@ -1052,9 +1041,7 @@
           "match": "tab has no WCAG 2.2 AA violations"
         }
       ],
-      "openBugs": [
-        "BUG-011"
-      ]
+      "openBugs": []
     },
     {
       "id": "ADM-01",
@@ -1105,9 +1092,7 @@
           "match": "BUG-007"
         }
       ],
-      "openBugs": [
-        "BUG-011"
-      ]
+      "openBugs": []
     },
     {
       "id": "ADM-02",
@@ -1221,9 +1206,7 @@
           "match": "admin controls Community and achievements"
         }
       ],
-      "openBugs": [
-        "BUG-011"
-      ]
+      "openBugs": []
     },
     {
       "id": "ADM-05",
@@ -1359,9 +1342,7 @@
           "match": "Chrome mobile navigation, theme persistence"
         }
       ],
-      "openBugs": [
-        "BUG-011"
-      ]
+      "openBugs": []
     },
     {
       "id": "X-03",
@@ -1483,8 +1464,7 @@
       ],
       "openBugs": [
         "BUG-001",
-        "BUG-003",
-        "BUG-009"
+        "BUG-003"
       ]
     }
   ]
