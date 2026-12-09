@@ -44,6 +44,21 @@ if (build.status === 0 && existsSync(dist)) {
   buildTests.push({ name: 'bundle contains no secret-looking VITE_ variables', status: 'blocked', reason: 'build failed' });
   buildTests.push({ name: 'bundle contains no API key other than the public Firebase web key', status: 'blocked', reason: 'build failed' });
 }
+// --android: the Capacitor app compiles with its native plugins (needs the Android SDK, as on GitHub runners).
+if (args.includes('--android')) {
+  if (build.status !== 0) buildTests.push({ name: 'android debug build compiles', status: 'blocked', reason: 'web build failed' });
+  else {
+    const sync = sh('npx', ['cap', 'sync', 'android']);
+    const gradle = sync.status === 0 ? spawnSync('bash', ['gradlew', 'assembleDebug', '--no-daemon', '-q'], { cwd: join(root, 'android'), encoding: 'utf8', timeout: 30 * 60 * 1000, maxBuffer: 256 * 1024 * 1024 }) : sync;
+    if (gradle.status !== 0) {
+      if (gradle.error) console.log(`android build could not start: ${gradle.error.message}`);
+      console.log('::group::android build output (last 60 lines)');
+      console.log(`${gradle.stdout || ''}\n${gradle.stderr || ''}`.trim().split('\n').slice(-60).join('\n'));
+      console.log('::endgroup::');
+    }
+    buildTests.push({ name: 'android debug build compiles', status: gradle.status === 0 ? 'passed' : 'failed', ...(gradle.status ? { reason: (`${gradle.stdout || ''}\n${gradle.stderr || ''}`.split('\n').find((l) => /error|FAILURE|What went wrong/i.test(l)) || tail(gradle)).trim().slice(0, 300) } : {}) });
+  }
+}
 const results = [{ file: FILE, runner: 'build', durationMs: Date.now() - started, exitCode: build.status, blockedBy: null, tests: buildTests }];
 
 // --- npm audit (production dependencies)

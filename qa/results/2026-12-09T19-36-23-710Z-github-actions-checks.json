@@ -1,0 +1,47 @@
+{
+  "executedAt": "2026-12-09T19:36:23.710Z",
+  "environment": "github-actions",
+  "node": "v22.23.5",
+  "commit": "df7a9ac",
+  "results": [
+    {
+      "file": "qa/scripts/run-checks.mjs",
+      "runner": "build",
+      "durationMs": 89613,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "vite build succeeds",
+          "status": "passed"
+        },
+        {
+          "name": "bundle contains no secret-looking VITE_ variables",
+          "status": "passed"
+        },
+        {
+          "name": "bundle contains no API key other than the public Firebase web key",
+          "status": "passed"
+        },
+        {
+          "name": "android debug build compiles",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "qa/scripts/run-checks.mjs",
+      "runner": "npm-audit",
+      "durationMs": 399,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "no high or critical advisories in production dependencies",
+          "status": "passed",
+          "reason": "critical 0, high 0, moderate 0, low 0"
+        }
+      ]
+    }
+  ]
+}

@@ -144,6 +144,10 @@ _سياقات، Firebase، api، ترجمة، عناصر UI عامة — يست�
 - **يستخدم:** firebase.js
 - **يستخدمه:** AiAssistant.jsx, AnalyticsView.jsx, Community.jsx, FiveFortressesPlan.jsx, QuranInteractiveView.jsx, QuranMapPage.jsx, SimilaritiesView.jsx, AdminDashboard.jsx, AdminDistributionView.jsx, AdminPerformanceDashboard.jsx, JoinGroupModal.jsx, TeacherDashboard.jsx, TeacherGroupsView.jsx, TeacherReportsView.jsx, TeacherStudentProfileModal.jsx, TeacherStudentsView.jsx, NotificationContext.jsx, useRecitationRecorder.js, fortressService.js, learningProfileService.js, OnboardingWizard.jsx
 
+### `src/lib/nativeApi.js` و`src/lib/nativePush.js`
+- **يفعل:** nativeApi يغلّف window.fetch في تطبيق Capacitor فقط ليرسل /api/... إلى https://al-mahfath.vercel.app (أو VITE_NATIVE_API_ORIGIN)، ويُستدعى أول main.jsx (BUG-010). nativePush يسجّل رمز FCM الأصلي عبر @capacitor/push-notifications على أندرويد ويرسله لـ /api/notifications/register-token، ويستقبل الإشعارات في المقدمة والضغط عليها (BUG-005).
+- **انتبه:** iOS يعطي رمز APNs لا يقبله FCM — متروك حتى يوجد مشروع iOS بـ Firebase Messaging. الدخول بجوجل في التطبيق عبر @capacitor-firebase/authentication في AuthModal (BUG-004) ويحتاج google-services.json وبصمة SHA-1 في Firebase.
+
 ### `src/lib/firebase.js`
 - **يفعل:** تهيئ تطبيق Firebase مرة واحدة (على al-mahfath.vercel.app يصبح authDomain هو نفس النطاق، وvercel.json يمرّر /__/auth/* إلى firebaseapp.com) وتصدّر auth وdb (Firestore) وstorage وgoogleProvider وusesSameSiteAuth. تربط المحاكيات المحلية إذا اختار firebaseEmulatorConfig ذلك. توفر requestFcmToken (طلب إذن الإشعارات، أخذ توكن FCM، حفظه في localStorage، وتسجيله في الخادم عبر POST /api/notifications/register-token بتوكن الدخول) وonForegroundMessage. تجري testConnection عند التحميل.
 - **لماذا:** نقطة الاتصال الوحيدة بـ Firebase لكل الواجهة؛ الإعدادات تأتي من firebase-applet-config.json في الجذر.

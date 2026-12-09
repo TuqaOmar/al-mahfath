@@ -104,7 +104,7 @@
       "fingerprint": "google-signin:capacitor-webview",
       "severity": "high",
       "priority": "P2",
-      "status": "open",
+      "status": "in-progress",
       "features": [
         "AUTH-02",
         "X-04"
@@ -120,12 +120,13 @@
       "actual": "Popup/redirect from a WebView; Google blocks OAuth in embedded WebViews (disallowed_useragent)",
       "evidence": [],
       "suspectedRootCause": "The app uses the web Firebase Auth flow; there is no native Google sign-in plugin",
-      "suggestedFix": "Add a native sign-in plugin (e.g. @capacitor-firebase/authentication) and sign in to Firebase with the returned credential",
+      "suggestedFix": "Done in PR #23: @capacitor-firebase/authentication signInWithGoogle (skipNativeAuth) + signInWithCredential; rgcfaIncludeGoogle in variables.gradle. Owner: add android/app/google-services.json, the app SHA-1 (and Play app-signing SHA-1) in Firebase settings, and keep Google enabled in Auth.",
       "verification": {
         "status": "not-verified",
         "date": null,
         "evidence": null
-      }
+      },
+      "fixedIn": "PR #23 (code)"
     },
     {
       "id": "BUG-005",
@@ -134,7 +135,7 @@
       "fingerprint": "push:capacitor-webview",
       "severity": "medium",
       "priority": "P3",
-      "status": "open",
+      "status": "in-progress",
       "features": [
         "NOTIF-01",
         "X-04"
@@ -151,12 +152,13 @@
         "CODE_MAP.md src/lib/firebase.js"
       ],
       "suspectedRootCause": "Only web FCM is implemented",
-      "suggestedFix": "Use @capacitor/push-notifications on native platforms",
+      "suggestedFix": "Done in PR #23 for Android: @capacitor/push-notifications registers the FCM token with /api/notifications/register-token; foreground and tap handlers. Needs google-services.json. iOS needs an iOS project with Firebase Messaging (APNs → FCM).",
       "verification": {
         "status": "not-verified",
         "date": null,
         "evidence": null
-      }
+      },
+      "fixedIn": "PR #23 (code, Android)"
     },
     {
       "id": "BUG-006",
@@ -282,7 +284,7 @@
       "verification": {
         "status": "verified-fixed",
         "date": "2026-12-09",
-        "evidence": "npm audit --omit=dev: 0 vulnerabilities (Claude sandbox, run-checks)"
+        "evidence": "https://github.com/TuqaOmar/al-mahfath/actions/runs/48387432341 (npm audit --omit=dev: 0)"
       },
       "fixedIn": "PR #22"
     },
@@ -293,7 +295,7 @@
       "fingerprint": "native:relative-api-urls",
       "severity": "critical",
       "priority": "P1",
-      "status": "open",
+      "status": "in-progress",
       "features": [
         "X-04",
         "AUTH-02",
@@ -313,12 +315,13 @@
         "capacitor.config.ts (no server.url)"
       ],
       "suspectedRootCause": "The app bundles dist/ and has no API base URL",
-      "suggestedFix": "Owner decision: either load the live site in the app (server.url), or add an API base URL for native builds plus CORS on the server. Native Google sign-in (BUG-004) and push (BUG-005) depend on this.",
+      "suggestedFix": "Done in PR #23: src/lib/nativeApi.js routes /api/... to https://al-mahfath.vercel.app in native builds (VITE_NATIVE_API_ORIGIN overrides); the server already allows cross-origin Bearer requests. Needs a test on a real device.",
       "verification": {
         "status": "not-verified",
         "date": null,
-        "evidence": null
-      }
+        "evidence": "https://github.com/TuqaOmar/al-mahfath/actions/runs/48387432341 (Android debug build compiles; not run on a device)"
+      },
+      "fixedIn": "PR #23 (code)"
     },
     {
       "id": "BUG-011",
@@ -351,12 +354,12 @@
       "evidence": [
         "https://github.com/TuqaOmar/al-mahfath/actions/runs/48229548389"
       ],
-      "suspectedRootCause": "Test 5 assumed the daily session opens on page 2; it now opens on the next undeclared page. Every later test depended on test 5 and failed with it. Test 17 expected teachers not to see the student home in More, but navigation.js keeps it on purpose.",
+      "suspectedRootCause": "Test 5 assumed the daily session opens on page 2; it now opens on the next undeclared page. Every later test depended on test 5 and failed with it. Test 17 expected teachers not to see the student home in More, but navigation.js keeps it on purpose. Logout also returned before Firebase finished signing out, which made later logins flaky.",
       "suggestedFix": "Phase 7: go through each failing test, decide test-out-of-date vs app regression, and make tests independent of each other",
       "verification": {
-        "status": "not-verified",
-        "date": null,
-        "evidence": null
+        "status": "verified-fixed",
+        "date": "2026-12-09",
+        "evidence": "https://github.com/TuqaOmar/al-mahfath/actions/runs/48387432341 (firebase-browser 14/14)"
       },
       "fixedIn": "PR #22"
     }

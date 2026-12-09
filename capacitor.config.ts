@@ -29,6 +29,15 @@ const config: CapacitorConfig = {
     scrollEnabled: true
   },
   plugins: {
+    // BUG-004: native Google sign-in; the Firebase JS SDK keeps the session (skipNativeAuth).
+    FirebaseAuthentication: {
+      skipNativeAuth: true,
+      providers: ['google.com']
+    },
+    // BUG-005: native push (FCM on Android, APNs on iOS) instead of web push.
+    PushNotifications: {
+      presentationOptions: ['badge', 'sound', 'alert']
+    },
     SplashScreen: {
       launchShowDuration: 1500,
       launchAutoHide: true,

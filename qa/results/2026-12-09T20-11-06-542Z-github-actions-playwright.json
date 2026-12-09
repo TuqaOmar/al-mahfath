@@ -1,0 +1,99 @@
+{
+  "executedAt": "2026-12-09T20:11:06.542Z",
+  "environment": "github-actions",
+  "node": "v22.23.5",
+  "commit": "a1928a7",
+  "results": [
+    {
+      "file": "e2e/tests/public/a11y-landing.spec.ts",
+      "runner": "playwright",
+      "durationMs": 17255,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "Accessibility: public pages \u203a landing page has no WCAG 2.2 AA violations [public]",
+          "status": "passed"
+        },
+        {
+          "name": "Accessibility: public pages \u203a landing page has no WCAG 2.2 AA violations [public-mobile]",
+          "status": "passed"
+        },
+        {
+          "name": "Accessibility: public pages \u203a sign-in dialog is accessible when open, and Escape returns focus [public]",
+          "status": "passed"
+        },
+        {
+          "name": "Accessibility: public pages \u203a sign-in dialog is accessible when open, and Escape returns focus [public-mobile]",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "e2e/tests/public/native-api.spec.ts",
+      "runner": "playwright",
+      "durationMs": 17255,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "native app: /api requests go to the deployed server [public]",
+          "status": "passed"
+        },
+        {
+          "name": "native app: /api requests go to the deployed server [public-mobile]",
+          "status": "passed"
+        },
+        {
+          "name": "website: /api requests stay on the same site [public]",
+          "status": "passed"
+        },
+        {
+          "name": "website: /api requests stay on the same site [public-mobile]",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "e2e/tests/public/routes.spec.ts",
+      "runner": "playwright",
+      "durationMs": 17255,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "Public routes \u203a landing page loads in Arabic, right-to-left @smoke [public]",
+          "status": "passed"
+        },
+        {
+          "name": "Public routes \u203a landing page loads in Arabic, right-to-left @smoke [public-mobile]",
+          "status": "passed"
+        },
+        {
+          "name": "Public routes \u203a unknown URL shows a not-found message with a way home [public]",
+          "status": "passed"
+        },
+        {
+          "name": "Public routes \u203a unknown URL shows a not-found message with a way home [public-mobile]",
+          "status": "passed"
+        },
+        {
+          "name": "API guard rails \u203a health endpoint answers [public]",
+          "status": "passed"
+        },
+        {
+          "name": "API guard rails \u203a health endpoint answers [public-mobile]",
+          "status": "passed"
+        },
+        {
+          "name": "API guard rails \u203a AI chat refuses requests without a sign-in token [public]",
+          "status": "passed"
+        },
+        {
+          "name": "API guard rails \u203a AI chat refuses requests without a sign-in token [public-mobile]",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}
