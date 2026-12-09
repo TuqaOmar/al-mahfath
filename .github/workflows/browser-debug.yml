@@ -17,4 +17,5 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm install --no-save --no-audit --no-fund firebase-tools@14
       - name: browser emulator suite (full output)
+        env: { QA_DEBUG_DOM: '1' }
         run: node scripts/runFirebaseEmulatorTests.mjs --browser 2>&1 | grep -v "^\s*at " | tail -n 1500

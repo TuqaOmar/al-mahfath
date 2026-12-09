@@ -1,0 +1,43 @@
+{
+  "executedAt": "2026-12-09T19:04:15.789Z",
+  "environment": "claude-sandbox",
+  "node": "v22.23.5",
+  "commit": "a872faf",
+  "results": [
+    {
+      "file": "qa/scripts/run-checks.mjs",
+      "runner": "build",
+      "durationMs": 923,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "vite build succeeds",
+          "status": "passed"
+        },
+        {
+          "name": "bundle contains no secret-looking VITE_ variables",
+          "status": "passed"
+        },
+        {
+          "name": "bundle contains no API key other than the public Firebase web key",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "qa/scripts/run-checks.mjs",
+      "runner": "npm-audit",
+      "durationMs": 353,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "no high or critical advisories in production dependencies",
+          "status": "passed",
+          "reason": "critical 0, high 0, moderate 0, low 0"
+        }
+      ]
+    }
+  ]
+}

@@ -129,6 +129,16 @@ test.before(async () => {
   }
 });
 
+// Debug aid (QA_DEBUG_DOM=1 only): after each test, print where every page is and what it shows.
+if (process.env.QA_DEBUG_DOM === '1') {
+  test.afterEach(async () => {
+    for (const [key, page] of Object.entries(pages)) {
+      const text = (await page.locator('body').innerText({ timeout: 2000 }).catch(() => '')).replace(/\s+/g, ' ').slice(0, 700);
+      console.log(`DEBUG DOM ${key} ${page.url()} :: ${text}`);
+    }
+  });
+}
+
 test.after(async () => {
   evidence.passed = process.env.MA7FATH_MOBILE_LAYOUT_ONLY === '1'
     ? Boolean(evidence.mobileLayoutPassed)
@@ -1611,10 +1621,12 @@ test('multi-role account can open both home pages and Quran map uses a wide lapt
     await expect(page.locator('#mobile-nav-teacher-dashboard')).toBeVisible();
     await expect(page.getByTestId('teacher-dashboard')).toBeVisible();
     await expect(page.getByTestId('teacher-dashboard-error')).toHaveCount(0);
-    // The teacher's "more" sheet holds teacher tools only; student pages are reached by switching role.
+    // Teachers memorize too: their "more" sheet keeps the student journey (home, map, fortresses)
+    // so teacher-only accounts reach their own mushaf map (src/lib/navigation.js studentJourney).
     await page.locator('#mobile-nav-more-tools').click();
     await expect(page.locator('#more-tools-modal-sheet')).toBeVisible();
-    await expect(page.locator('#more-tool-item-home')).toHaveCount(0);
+    await expect(page.locator('#more-tool-item-home')).toHaveCount(1);
+    await expect(page.locator('#more-tool-item-teacher-students')).toHaveCount(1);
     await page.locator('#more-tools-close-btn').click();
     await chooseRole(page, 'user');
     await page.locator('#mobile-nav-home').click();
