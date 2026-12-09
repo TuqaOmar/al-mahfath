@@ -1,7 +1,7 @@
 # CODE_MAP — خريطة كود محفظ AI
 
 > مولّدة آليًا (AST) + شرح يدوي. اقرأ هذا الملف **قبل** فتح الكود: يكفي غالبًا لمعرفة أين تعدّل.
-> الأسهم حقيقية من الكود (imports / re_exports / calls_api). آخر تحديث: 2026-12-08. إن تغيّر الكود كثيرًا أعد توليدها.
+> الأسهم حقيقية من الكود (imports / re_exports / calls_api). آخر تحديث: 2026-12-09. إن تغيّر الكود كثيرًا أعد توليدها.
 
 ## ملخص المعمارية
 - **العميل**: React 19 + Vite في `src/`. الدخول `src/main.jsx` → `App.jsx` → صفحات/تبويبات. الحالة عبر Contexts (`AuthContext`, `LanguageContext`, `ThemeContext`, `NotificationContext`).
@@ -11,6 +11,7 @@
 
 ## العيوب المكتشفة
 ### 🐞 خلل (0)
+- أُغلقت في 2026-12-09 (سجل QA): BUG-001 تمرير import.meta.env كاملًا كشف مفتاح Gemini في الملفات العامة (firebase.js)، BUG-006 لا إشعار للمعلمة عند إرسال جلسة، BUG-007 حماية آخر مشرف في الواجهة فقط، BUG-008 تبويب التحليلات بلا بيانات. ⚠️ BUG-001 يحتاج أيضًا إلغاء المفتاح القديم وحذف VITE_GEMINI_API_KEY من Vercel، وBUG-007 يحتاج نشر قواعد Firestore.
 - أُغلقت في 2026-12-06 (فحص 5 ديسمبر، MFT-101..114): المحرك لا يوحّد ترتيب الشدة والحركة (النص الصحيح بصيغة NFC كان 81–89%)، الصوت يفشل كليًا عند تعطّل Gemini/Whisper مع وجود نص المتصفح، «لم تبدأ التسميع بعد» مع وجود تدريب، خيار «بدون معلمة» في إنشاء حلقة يرجع 400، ملف الطالبة عند المعلمة بلا dialog/Escape وتبويباته تنضغط، قائمة التوزيع تضم المعلمات، الاسم غير موحّد (سَفَر/محفظ AI ← المحفظ)، المعالج يحدد الجزء 1 و30 افتراضيًا، طلب الخطة يرجع 404 ويتكرر، التفسير يقرأ الرد دون res.ok، صيغ الأعداد، معرّف المنشور في اسم زر الإعجاب، أصفار الرسم فوق التواريخ.
 - أُغلقت في 2026-12-02 (فحصا 26 و29 نوفمبر): خطأ الدخول يغلق النافذة (AuthContext)، قراءة رموز الحلقات لأي حساب (firestore.rules)، أصفار وهمية في لوحة المشرف، صفحة بيضاء لأي رابط غير موجود (NotFound)، خانة رقم الصفحة ترفض الأرقام العربية وتتجاهل خارج المدى، حد «غير نشطة» عند اليوم 7، og:image نسبي، صورة dicebear الخارجية، تباين الأزرار الخضراء، إطار التركيز المخفي، نافذة الملف الشخصي بلا dialog، قوائم select بلا اسم.
 
@@ -152,6 +153,7 @@ _سياقات، Firebase، api، ترجمة، عناصر UI عامة — يست�
 - **يستخدم:** firebaseEmulatorConfig.js, community.js
 - **يستخدمه:** AuthModal.jsx, FiveFortressesPlan.jsx, UserProfileModal.jsx, AdminDashboard.jsx, AuthContext.jsx, api.js, fortressService.js, learningProfileService.js, portfolioService.js, uiConfiguration.js, OnboardingWizard.jsx, NotificationContext.jsx
 
+- **انتبه (BUG-001):** لا تمرّر import.meta.env كاملًا لأي دالة — Vite يضمّن حينها كل متغيرات VITE_* في الملفات العامة (هكذا انكشف مفتاح Gemini). مرّر المفاتيح المطلوبة بالاسم فقط؛ tests/env-exposure.test.js يفشل إن عاد ذلك.
 ### `src/lib/firebaseEmulatorConfig.js`
 - **يفعل:** resolveFirebaseTarget: ترجع إعدادات الإنتاج دائمًا ما لم يكن VITE_MA7FATH_EMULATOR=1، وعندها تشترط وضع emulator + DEV + مضيف محلي وإلا ترمي خطأ، وترجع إعدادات مشروع demo.
 - **لماذا:** حاجز أمان: يمنع أي بناء إنتاجي من الاتصال بالمحاكي بالخطأ، ويمنع اختبارات المحاكي من لمس قاعدة الإنتاج (يقابله server/emulatorSafety.js).
@@ -679,7 +681,7 @@ _لوحات المعلم والإدارة_
 - **لماذا:** دور المعلم يمر عبر الخادم (لأنه يتحقق من ملكية الحلقات)، بينما دور المشرف يُكتب مباشرة (قواعد Firestore تسمح للمشرف).
 - **متى:** التبويب الافتراضي للدور 'مشرف'.
 - **إن تعطّل:** لا إدارة.
-- **انتبه:** إنشاء الحلقة موجود في تبويب التوزيع (AdminDistributionView) فقط؛ تبويب المجموعات فيه زر 'إنشاء حلقة جديدة' (admin-groups-create) ينقل إليه. | تبويب 'التحليلات والنمو' نص فقط بلا بيانات. | حالة المستخدم 'نشط' = تدريب مؤكد خلال آخر 7 أيام بتوقيت عمّان (status من /api/admin/users، نفس تعريف 'النشطون هذا الأسبوع')، وعليها يعمل فلترا 'نشطون/غير نشطين'. | الإحصاءات والحلقات تُجلب عند تغيير التبويب؛ قائمة المستخدمين تُجلب صفحة صفحة من /api/admin/users?page&search&filter (البحث بعد 300ms، وأي بحث/فلتر/تبويب جديد يعود للصفحة 1، ورد الطلب الأقدم يُهمل). تبويب المعلمات يفرض filter=teacher. فحص 'آخر مشرف' يعتمد adminCount من الخادم لا الصفحة المعروضة. | لا يمكن إلغاء صلاحية الإدارة عن الحساب نفسه أو عن آخر مشرف (فحص في الواجهة فقط — قواعد Firestore تسمح للمشرف). | فشل /api/groups أو /api/admin/overview يضبط adminDataError فيعرض تبويبا لوحة القيادة والمجموعات بطاقة «تعذر تحميل الإحصائيات» مع زر إعادة المحاولة بدل أصفار وهمية.
+- **انتبه:** إنشاء الحلقة موجود في تبويب التوزيع (AdminDistributionView) فقط؛ تبويب المجموعات فيه زر 'إنشاء حلقة جديدة' (admin-groups-create) ينقل إليه. | تبويب 'التحليلات والنمو' فيه جدول نمو أسبوعي لـ12 أسبوعًا (محاولات، من سمّعن، حسابات جديدة، رُوجع/أُرسل) من growth في /api/admin/overview (BUG-008). | حالة المستخدم 'نشط' = تدريب مؤكد خلال آخر 7 أيام بتوقيت عمّان (status من /api/admin/users، نفس تعريف 'النشطون هذا الأسبوع')، وعليها يعمل فلترا 'نشطون/غير نشطين'. | الإحصاءات والحلقات تُجلب عند تغيير التبويب؛ قائمة المستخدمين تُجلب صفحة صفحة من /api/admin/users?page&search&filter (البحث بعد 300ms، وأي بحث/فلتر/تبويب جديد يعود للصفحة 1، ورد الطلب الأقدم يُهمل). تبويب المعلمات يفرض filter=teacher. فحص 'آخر مشرف' يعتمد adminCount من الخادم لا الصفحة المعروضة. | كل تغييرات الأدوار (معلمة ومشرفة) عبر /api/admin/assign|remove-teacher|admin؛ الخادم يرفض إلغاء الإدارة عن النفس أو عن آخر مشرف، وقواعد Firestore تمنع المشرف من كتابة role/roles مباشرة (BUG-007). رسالة رفض الخادم تظهر كما هي. | فشل /api/groups أو /api/admin/overview يضبط adminDataError فيعرض تبويبا لوحة القيادة والمجموعات بطاقة «تعذر تحميل الإحصائيات» مع زر إعادة المحاولة بدل أصفار وهمية.
 - **يستخدم:** memorization.js, LanguageContext.jsx, AdminPerformanceDashboard.jsx, AdminDistributionView.jsx, firebase.js, api.js, AdminExperienceSettings.jsx, AdminCommunityView.jsx, groups.js
 - **يستخدمه:** Dashboard.jsx
 
@@ -945,6 +947,7 @@ _Express index، routes، middleware، صلاحيات_
 - **يستخدم:** auth.js, accessControl.js, firestoreRecitation.js, quranActivityStreak.js, firestoreGroups.js, teacherScope.js, pushNotifications.js
 - **يستخدمه:** server/index.js, AnalyticsView.jsx, AdminDashboard.jsx, AdminDistributionView.jsx, AdminPerformanceDashboard.jsx, JoinGroupModal.jsx, TeacherGroupsView.jsx, TeacherReportsView.jsx, TeacherStudentProfileModal.jsx, TeacherStudentsView.jsx, OnboardingWizard.jsx
 
+- **يفعل أيضًا:** POST /api/admin/assign-admin و/remove-admin (requireAdmin → changeAdminRole). /api/admin/overview يعيد growth: 12 أسبوعًا بتوقيت عمّان (weekStart، newUsers، sessions، reciters، submitted، reviewed) (BUG-008).
 ### `server/teacherScope.js`
 - **يفعل:** requireTeacherStudent: يقرأ memberships/{studentId} ثم groups/{groupId} ويرمي 403 إن لم يكن الطالب عضوًا نشطًا في حلقة يملكها هذا المعلم حاليًا. activeTeacherMembers: كل الأعضاء النشطين لمعلم (اختياريًا لحلقة واحدة).
 - **لماذا:** تعليق المؤلف: العضوية والمالك الحالي للحلقة هما المرجع؛ مؤشرات الملف الشخصي (teacherId في users) أو معرّف المعلم في جلسات قديمة لا تمنح وصولًا أبدًا.
@@ -974,6 +977,7 @@ _safarEcosystem، database، Firestore، محرك التسميع_
 - **يستخدم:** auth.js, teacherScope.js, accessControl.js, quranActivityStreak.js
 - **يستخدمه:** groups.js
 
+- **يفعل أيضًا:** changeAdminRole(actorUid, uid, enabled) — ترقية/إلغاء مشرف في معاملة؛ يرفض (409) إلغاء الإدارة عن النفس أو عن آخر مشرف (BUG-007).
 ### `server/firestoreRecitation.js`
 - **يفعل:** preparePracticeRequest: يتحقق من sessionId والحدود، يأخذ النص المرجعي من quranReference (لا من العميل) ويحسب fingerprint. findPracticeAttempt/savePracticeAttempt: حفظ المحاولة مرة واحدة لكل sessionId (نفس المعرف بمدخل مختلف = 409)، مع تحديث recitation_stats/summary وpage_progress/{page} والـ streak. confirmPracticeAttempt، submitPracticeForReview (يرسلها لمعلم الحلقة الحالي)، reviewPracticeSession (قبول/رفض من المعلم)، readPracticeHistory/Stats/PageStats، practicePerformanceReport للمشرف.
 - **لماذا:** التسميع 'تدريب' وليس اعتمادًا: rewardedXp=0 دائمًا وحالة الآيات تُستبدل بـ 'practice'. التكرار الآمن (idempotency) يمنع احتساب نفس المحاولة مرتين عند إعادة الإرسال.
@@ -983,6 +987,7 @@ _safarEcosystem، database، Firestore، محرك التسميع_
 - **يستخدم:** teacherScope.js, auth.js, accessControl.js, recitationStats.js, quranReference.js, quranActivityStreak.js
 - **يستخدمه:** server/index.js, groups.js
 
+- **انتبه (BUG-006):** submitPracticeForReview يكتب داخل نفس المعاملة إشعارًا للمعلمة users/{teacherId}/notifications/review_request_{uid}_{sessionId} (type review_request) ثم sendPush بعد نجاحها؛ إعادة الإرسال لنفس المعلمة لا تكرر الإشعار.
 ### `server/fortressPlanPersistence.js`
 - **يفعل:** profilePreferences (يقبل JSON نصي قديم)، confirmedProfile (ينظف الملف ويصفّر حقول الحفظ)، persistProfilePatch (دمج التفضيلات لا استبدالها)، persistFortressPlan: يحفظ الخطة في five_fortresses_plans/current ويُسقط حالة الإنجاز اليومية في users.preferences.fortressesToday بمفاتيح 1..5، ويصفّر الإنجاز إذا تغيّر اليوم بتوقيت عمّان.
 - **لماذا:** الخطة وحالة اللوحة يجب أن تُحفظا معًا وإلا تختلف اللوحة عن الخطة. تعليق المؤلف: هذه قائمة شخصية — لا اعتماد معلم ولا XP.
@@ -1050,6 +1055,10 @@ _safarEcosystem، database، Firestore، محرك التسميع_
 ### `qa/scripts/run-node-tests.mjs`
 - **يفعل:** يشغّل ملفات node:test واحدًا واحدًا بمخرجات TAP ويحفظ نتيجة كل اختبار في `qa/results/<وقت>-<بيئة>.json`. ما لا يبدأ لنقص حزمة = blocked، لا passed ولا failed.
 
+### `qa/lib/tap.mjs` و`qa/scripts/run-checks.mjs` و`qa/scripts/run-playwright.mjs`
+- **يفعل:** tap.mjs يحلل مخرجات node:test (TAP). run-node-tests يقبل `--command --files --runner` لتشغيل أمر واحد يغطي عدة ملفات (Emulator) ويوزّع الاختبارات على الملفات حسب عنوانها. run-checks: `vite build` + فحص الحزمة من متغيرات VITE_ السرية ومفاتيح API غير مفتاح Firebase العام + `npm audit --omit=dev` (يسمّي الحزم). run-playwright: يشغّل Playwright بمخرجات JSON ويسجّل كل اختبار لكل مشروع (سطح مكتب/جوال) مع مرفقات الفشل.
+- **انتبه:** عند الفشل تطبع السكربتات التفاصيل في سجل GitHub. اختبارات Playwright في الـ workflow تعمل على خادم محلي (BASE_URL=http://localhost:3000) لا على الموقع المنشور.
+
 ### `qa/scripts/health.mjs`
 - **يفعل:** يجمع السجل مع آخر تشغيل لكل ملف اختبار ويحسب صحة كل ميزة، والخطر (أسوأ مشكلة مفتوحة) بجانبها (passing/partial/failing/blocked/not-run/untested) → `qa/reports/health.json` و`health.md`.
 
@@ -1058,7 +1067,7 @@ _safarEcosystem، database، Firestore، محرك التسميع_
 - **انتبه:** الصفحة لا تحسب أي رقم بنفسها؛ أي رقم جديد يُحسب في health.mjs أو build-dashboard.mjs. شغّل health.mjs قبل build-dashboard. القيم تُدرج عبر esc() دائمًا.
 
 ### `.github/workflows/qa.yml`
-- **يفعل:** على كل PR: npm install (لأن package-lock غير متزامن، BUG-002) ثم validate وcheck-registry والاختبارات وhealth وbuild-dashboard ورفع `qa/results` و`qa/reports` كـ artifact وعرض جدول الصحة في ملخص التشغيل. لا يمنع الدمج حاليًا.
+- **يفعل:** على كل PR: npm ci ثم validate وcheck-registry وnode:test وrun-checks (بناء + أسرار + audit) وFirebase Emulator (API والقواعد) وEmulator في متصفح حقيقي وPlaywright محليًا، ثم health وbuild-dashboard. كل خطوات الاختبار continue-on-error فلا يمنع الدمج بعد. ورفع `qa/results` و`qa/reports` كـ artifact وعرض جدول الصحة في ملخص التشغيل. لا يمنع الدمج حاليًا.
 
 ## طبقة: النشر و Service Workers
 _Vercel، PWA، إشعارات الخلفية_

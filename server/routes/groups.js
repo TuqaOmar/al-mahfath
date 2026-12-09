@@ -6,7 +6,7 @@ import { readPracticeStats, readPracticeHistory, reviewPracticeSession } from '.
 import { activityNow, ammanDateKey, daysSinceQuranActivity } from '../quranActivityStreak.js';
 import {
   GroupError, listUsers, listGroups, findGroup, createFirestoreGroup, setMembership,
-  submitRequest, listRequests, changeTeacherRole, teacherStudents, publicUser, docData
+  submitRequest, listRequests, changeTeacherRole, changeAdminRole, teacherStudents, publicUser, docData
 } from '../firestoreGroups.js';
 
 import { activeTeacherMembers, requireTeacherStudent } from '../teacherScope.js';
@@ -123,12 +123,33 @@ router.get('/admin/overview', requireAuth, requireAdmin, route(async (req, res) 
     generatedAt: now.toISOString(),
     timeZone: 'Asia/Amman'
   };
-  success(res, { ...stats, stats, realTimeActivity });
+  // BUG-008: weekly growth for the analytics tab, 12 Amman weeks ending today (oldest first).
+  const growth = Array.from({ length: 12 }, (_, i) => {
+    const end = today - (11 - i) * 7;             // last day of the week (inclusive)
+    const inWeek = value => { if (!value) return false; try { const d = dayNumber(value); return d <= end && d > end - 7; } catch { return false; } };
+    const weekSessions = sessions.filter(session => inWeek(session.createdAt));
+    const submitted = sessions.filter(session => inWeek(session.submittedAt));
+    return {
+      weekStart: new Date((end - 6) * 86400000).toISOString().slice(0, 10),
+      newUsers: users.filter(user => inWeek(user.createdAt)).length,
+      sessions: weekSessions.length,
+      reciters: new Set(weekSessions.map(session => session.userId).filter(Boolean)).size,
+      submitted: submitted.length,
+      reviewed: submitted.filter(session => session.reviewedAt).length
+    };
+  });
+  success(res, { ...stats, stats, realTimeActivity, growth });
 }));
 for (const [endpoint, enabled] of [['assign-teacher', true], ['remove-teacher', false]]) {
   router.post(`/admin/${endpoint}`, requireAuth, requireAdmin, route(async (req, res) => {
     if (!req.body.uid) throw new GroupError(400, 'معرف الحساب مطلوب');
     success(res, { user: await changeTeacherRole(req.body.uid, enabled), message: 'تم تحديث الدور' });
+  }));
+}
+for (const [endpoint, enabled] of [['assign-admin', true], ['remove-admin', false]]) {
+  router.post(`/admin/${endpoint}`, requireAuth, requireAdmin, route(async (req, res) => {
+    if (!req.body.uid) throw new GroupError(400, 'معرف الحساب مطلوب');
+    success(res, { user: await changeAdminRole(req.user.uid, req.body.uid, enabled), message: 'تم تحديث الدور' });
   }));
 }
 router.post('/admin/create-teacher', requireAuth, requireAdmin, route(async (req, res) => {

@@ -1,0 +1,43 @@
+{
+  "executedAt": "2026-12-09T04:02:38.490Z",
+  "environment": "github-actions",
+  "node": "v22.23.5",
+  "commit": "bffa76a",
+  "results": [
+    {
+      "file": "tests/emulator-safety.test.js",
+      "runner": "firebase-emulator",
+      "durationMs": 9798,
+      "exitCode": 1,
+      "blockedBy": "missing package @rolldown/binding-linux-x64-gnu",
+      "tests": [
+        {
+          "name": "emulator configuration fails closed outside isolated tests",
+          "status": "passed"
+        },
+        {
+          "name": "production server initialization rejects emulator hosts",
+          "status": "passed"
+        },
+        {
+          "name": "frontend emulator switch requires local emulator mode and excludes production config",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/firebase-browser.test.js",
+      "runner": "firebase-emulator",
+      "durationMs": 9798,
+      "exitCode": 1,
+      "blockedBy": "missing package @rolldown/binding-linux-x64-gnu",
+      "tests": [
+        {
+          "name": "/home/runner/work/al-mahfath/al-mahfath/tests/firebase-browser.test.js",
+          "status": "failed",
+          "reason": "test failed'"
+        }
+      ]
+    }
+  ]
+}

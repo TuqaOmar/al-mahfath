@@ -49,6 +49,9 @@ async function chooseRole(page, role) {
 async function logout(page) {
   await page.locator('#quick-settings-trigger-btn').click();
   await page.locator('#menu-logout-btn').click();
+  // Wait until Firebase has actually signed out (the landing page offers sign-up again);
+  // otherwise the next login() can reach the landing page while it still shows "dashboard".
+  await expect(page.getByRole('button', { name: 'ابدأ الآن', exact: true })).toBeVisible({ timeout: 15000 });
 }
 // Account refresh lives in the same settings menu.
 async function refreshAccount(page) {
@@ -129,6 +132,17 @@ test.before(async () => {
   }
 });
 
+// Debug aid (QA_DEBUG_DOM=1 only): after each test, print where every page is and what it shows.
+if (process.env.QA_DEBUG_DOM === '1') {
+  test.afterEach(async () => {
+    for (const [key, page] of Object.entries(pages)) {
+      const main = (await page.locator('#main-content').count()) ? page.locator('#main-content') : page.locator('body');
+      const text = (await main.innerText({ timeout: 2000 }).catch(() => '')).replace(/\s+/g, ' ').slice(0, 900);
+      console.log(`DEBUG DOM ${key} ${page.url()} :: ${text}`);
+    }
+  });
+}
+
 test.after(async () => {
   evidence.passed = process.env.MA7FATH_MOBILE_LAYOUT_ONLY === '1'
     ? Boolean(evidence.mobileLayoutPassed)
@@ -170,7 +184,7 @@ test('actual browser group journey: roles, groups, join, reload, transfer, logou
   for (const [key, name] of [['teacher1', 'حلقة المتصفح الأولى'], ['teacher2', 'حلقة المتصفح الثانية']]) {
     await admin.getByRole('button', { name: 'إنشاء حلقة', exact: true }).click();
     await admin.getByPlaceholder('مثال: حلقة النور').fill(name);
-    await admin.getByLabel('المعلمة المشرفة', { exact: true }).selectOption(uids[key]);
+    await admin.getByLabel('المعلمة المشرفة *', { exact: true }).selectOption(uids[key]);
     await admin.getByRole('button', { name: 'حفظ وإنشاء الحلقة', exact: true }).click();
     await expect(admin.getByPlaceholder('مثال: حلقة النور')).toHaveCount(0);
     await expect(admin.getByText('تم إنشاء الحلقة', { exact: true })).toBeVisible();
@@ -280,7 +294,7 @@ test('browser practice attempts persist once and show real teacher/admin counts,
   const admin = pages.admin;
   assert.equal((await db.doc(`users/${uids.applicant}`).get()).data().streak, 0, 'sign-in and membership activity do not count');
   await teacher.getByText(names.applicant, { exact: true }).click();
-  await teacher.getByRole('button', { name: 'التسميع والأداء', exact: true }).click();
+  await teacher.getByRole('tab', { name: 'التسميع والأداء', exact: true }).click();
   await expect(teacher.getByTestId('student-practice-count')).toHaveText('0');
   await expect(teacher.getByTestId('student-practice-average')).toHaveText('—');
   await expect(teacher.getByTestId('student-practice-empty')).toBeVisible();
@@ -288,6 +302,9 @@ test('browser practice attempts persist once and show real teacher/admin counts,
   await expect(admin.getByTestId('performance-totalRecitationSessions')).toHaveText('٠');
   await expect(admin.getByTestId('performance-averageAccuracy')).toHaveText('غير متاح');
   await student.getByRole('button', { name: 'ابدأ التسميع والقراءة الآن', exact: true }).click();
+  // The session now opens at the student's next undeclared page (page 1 here); this test checks page 2.
+  await student.locator('#mushaf-page-input').fill('2');
+  await student.locator('#mushaf-page-input').press('Enter');
   const referenceResponse = await api('applicant', '/quran/reference/page/2');
   assert.equal(referenceResponse.status, 200);
   const referencePage = await referenceResponse.json();
@@ -355,7 +372,7 @@ test('browser practice attempts persist once and show real teacher/admin counts,
   await refresh(teacher);
   await teacherRoster(teacher);
   await teacher.getByText(names.applicant, { exact: true }).click();
-  await teacher.getByRole('button', { name: 'التسميع والأداء', exact: true }).click();
+  await teacher.getByRole('tab', { name: 'التسميع والأداء', exact: true }).click();
   await expect(teacher.getByTestId('student-practice-count')).toHaveText('1');
   await expect(teacher.getByTestId('student-practice-average')).toHaveText('0%');
   await expect(teacher.getByTestId(`student-practice-${saved.id}`)).toBeVisible();
@@ -404,6 +421,8 @@ test('browser practice attempts persist once and show real teacher/admin counts,
   await expect(student.getByTestId(`notification-${teacherNoteNotification.id}`)).toContainText('واصل المراجعة اليومية');
   await student.getByRole('button', { name: 'فتح مركز الإشعارات', exact: true }).click();
   await student.getByRole('button', { name: 'ابدأ التسميع والقراءة الآن', exact: true }).click();
+  await student.locator('#mushaf-page-input').fill('2');
+  await student.locator('#mushaf-page-input').press('Enter');
   await expect.poll(async () => (await db.doc(`users/${uids.applicant}/page_progress/2`).get()).data()?.totalAttempts).toBe(2);
   await expect(student.getByText('(أعلى نتيجة: 100% • المحاولات: محاولتان)', { exact: true })).toBeVisible();
   await checkpoint(student, '12-practice-after-sign-in');
@@ -856,7 +875,7 @@ test('P1 Chrome self declarations persist without approved counts and failed sav
   await teacherRoster(teacher);
   await teacher.getByText(names.applicant, { exact: true }).click();
   await expect(teacher.getByTestId('teacher-approved-pages')).toHaveText('غير متاح');
-  await teacher.getByRole('button', { name: 'التسميع والأداء', exact: true }).click();
+  await teacher.getByRole('tab', { name: 'التسميع والأداء', exact: true }).click();
   const record = db.doc(`users/${uids.applicant}/recitation_sessions/dashboard-one`);
   await teacher.route('**/sessions/dashboard-one/review', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ success: false, message: 'Injected P1 review failure' }) }));
   await teacher.getByTestId('approve-session-dashboard-one').click();
@@ -865,7 +884,7 @@ test('P1 Chrome self declarations persist without approved counts and failed sav
   await expect(teacher.getByTestId('teacher-approved-pages')).toHaveCount(0);
   await teacher.unroute('**/sessions/dashboard-one/review');
   await teacher.getByTestId('teacher-profile-refresh').click();
-  await teacher.getByRole('button', { name: 'التسميع والأداء', exact: true }).click();
+  await teacher.getByRole('tab', { name: 'التسميع والأداء', exact: true }).click();
   await teacher.getByTestId('approve-session-dashboard-one').click();
   await expect.poll(async () => (await record.get()).data()?.reviewStatus).toBe('approved');
   assert.equal((await record.get()).data().reviewedBy, uids.teacher1);
@@ -873,7 +892,7 @@ test('P1 Chrome self declarations persist without approved counts and failed sav
   await teacherRoster(teacher);
   await teacher.getByText(names.applicant, { exact: true }).click();
   await expect(teacher.getByTestId('teacher-approved-pages')).toHaveText('غير متاح');
-  await teacher.getByRole('button', { name: 'التسميع والأداء', exact: true }).click();
+  await teacher.getByRole('tab', { name: 'التسميع والأداء', exact: true }).click();
   await expect(teacher.getByTestId('session-review-dashboard-one')).toHaveText('مراجعة تدريب مقبولة من المعلم');
   assert.equal((await db.doc(`users/${uids.applicant}`).get()).data().memorizedPagesCount, 77);
   assert.equal((await db.doc(`users/${uids.applicant}`).get()).data().xp, original.xp);
@@ -964,7 +983,7 @@ test('P1 Chrome revokes teacher data after transfer, leave and failed requests; 
   assert.equal((await api('applicant','/ai/recitation-check',{method:'POST',body:JSON.stringify({sessionId,autoSave:true,pageNumber:604,surahNumber:112,ayahNumber:6222,spokenText:'قل هو الله أحد'})})).status,200);
   assert.equal((await api('applicant',`/recitation/sessions/${sessionId}/submit`,{method:'POST',body:'{}'})).status,200);
   await oldTeacher.getByTestId('teacher-profile-refresh').click();
-  await oldTeacher.getByRole('button',{name:'التسميع والأداء',exact:true}).click();
+  await oldTeacher.getByRole('tab',{name:'التسميع والأداء',exact:true}).click();
   await expect(oldTeacher.getByTestId(`approve-session-${sessionId}`)).toBeVisible();
   await transfer(groupC);
   await oldTeacher.getByTestId(`approve-session-${sessionId}`).click();
@@ -993,7 +1012,7 @@ test('P1 Chrome revokes teacher data after transfer, leave and failed requests; 
   await expect(newTeacher.getByTestId('teacher-approved-pages')).toBeVisible();
   assert.equal((await api('applicant',`/recitation/sessions/${sessionId}/submit`,{method:'POST',body:'{}'})).status,200);
   await newTeacher.getByTestId('teacher-profile-refresh').click();
-  await newTeacher.getByRole('button',{name:'التسميع والأداء',exact:true}).click();
+  await newTeacher.getByRole('tab',{name:'التسميع والأداء',exact:true}).click();
   await newTeacher.getByTestId(`approve-session-${sessionId}`).click();
   await expect.poll(async()=>(await db.doc(`users/${uids.applicant}/recitation_sessions/${sessionId}`).get()).data()?.reviewedBy).toBe(uids.teacher2);
   await expect(newTeacher.getByTestId(`session-review-${sessionId}`)).toHaveText('مراجعة تدريب مقبولة من المعلم');
@@ -1611,10 +1630,11 @@ test('multi-role account can open both home pages and Quran map uses a wide lapt
     await expect(page.locator('#mobile-nav-teacher-dashboard')).toBeVisible();
     await expect(page.getByTestId('teacher-dashboard')).toBeVisible();
     await expect(page.getByTestId('teacher-dashboard-error')).toHaveCount(0);
-    // The teacher's "more" sheet holds teacher tools only; student pages are reached by switching role.
+    // Teachers memorize too: their "more" sheet keeps the student journey (home, map, fortresses)
+    // so teacher-only accounts reach their own mushaf map (src/lib/navigation.js studentJourney).
     await page.locator('#mobile-nav-more-tools').click();
     await expect(page.locator('#more-tools-modal-sheet')).toBeVisible();
-    await expect(page.locator('#more-tool-item-home')).toHaveCount(0);
+    await expect(page.locator('#more-tool-item-home')).toHaveCount(1);
     await page.locator('#more-tools-close-btn').click();
     await chooseRole(page, 'user');
     await page.locator('#mobile-nav-home').click();

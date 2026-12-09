@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generatedAt": "2026-12-08T18:55:20.291Z",
+    "generatedAt": "2026-12-09T04:43:20.993Z",
     "runs": [
       {
         "executedAt": "2026-12-08T17:56:31.504Z",
@@ -21,25 +21,75 @@
         "executedAt": "2026-12-08T18:52:32.080Z",
         "environment": "github-actions",
         "commit": "41e8a26"
+      },
+      {
+        "executedAt": "2026-12-09T04:01:21.224Z",
+        "environment": "github-actions",
+        "commit": "bffa76a"
+      },
+      {
+        "executedAt": "2026-12-09T04:01:31.426Z",
+        "environment": "github-actions",
+        "commit": "bffa76a"
+      },
+      {
+        "executedAt": "2026-12-09T04:02:11.417Z",
+        "environment": "github-actions",
+        "commit": "bffa76a"
+      },
+      {
+        "executedAt": "2026-12-09T04:02:38.490Z",
+        "environment": "github-actions",
+        "commit": "bffa76a"
+      },
+      {
+        "executedAt": "2026-12-09T04:02:40.072Z",
+        "environment": "github-actions",
+        "commit": "bffa76a"
+      },
+      {
+        "executedAt": "2026-12-09T04:36:14.326Z",
+        "environment": "github-actions",
+        "commit": "a2cc31f"
+      },
+      {
+        "executedAt": "2026-12-09T04:36:19.814Z",
+        "environment": "github-actions",
+        "commit": "a2cc31f"
+      },
+      {
+        "executedAt": "2026-12-09T04:37:02.413Z",
+        "environment": "github-actions",
+        "commit": "a2cc31f"
+      },
+      {
+        "executedAt": "2026-12-09T04:41:22.567Z",
+        "environment": "github-actions",
+        "commit": "a2cc31f"
+      },
+      {
+        "executedAt": "2026-12-09T04:41:37.293Z",
+        "environment": "github-actions",
+        "commit": "a2cc31f"
       }
     ],
     "features": 36,
     "byHealth": {
-      "partial": 8,
+      "passing": 20,
       "untested": 8,
-      "passing": 5,
-      "not-run": 15
+      "partial": 2,
+      "failing": 5,
+      "not-run": 1
     },
     "executedTests": {
-      "passed": 47,
-      "failed": 0,
+      "passed": 99,
+      "failed": 12,
       "blocked": 0
     },
     "openBugs": {
-      "critical": 1,
+      "critical": 2,
       "high": 3,
-      "medium": 3,
-      "low": 1
+      "medium": 2
     }
   },
   "features": [
@@ -52,15 +102,15 @@
         "student"
       ],
       "priority": "critical",
-      "health": "partial",
+      "health": "passing",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "lastExecuted": "2026-12-09T04:41:37.293Z",
       "tests": {
         "referenced": 2,
-        "passed": 1,
+        "passed": 3,
         "failed": 0,
         "blocked": 0,
-        "notRun": 1
+        "notRun": 0
       },
       "openBugs": [],
       "details": [
@@ -72,14 +122,27 @@
               "name": "legacy JSON authentication is retired in normal runtime, regardless of asserted identity",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         },
         {
           "file": "e2e/tests/public/a11y-landing.spec.ts",
           "match": "sign-in dialog is accessible",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "Accessibility: public pages › sign-in dialog is accessible when open, and Escape returns focus [public]",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:37.293Z"
+            },
+            {
+              "name": "Accessibility: public pages › sign-in dialog is accessible when open, and Escape returns focus [public-mobile]",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:37.293Z"
+            }
+          ]
         }
       ]
     },
@@ -95,7 +158,7 @@
       ],
       "priority": "critical",
       "health": "untested",
-      "risk": "high",
+      "risk": "critical",
       "lastExecuted": null,
       "tests": {
         "referenced": 0,
@@ -109,6 +172,11 @@
           "id": "BUG-004",
           "severity": "high",
           "title": "Google sign-in is not supported in the Capacitor apps"
+        },
+        {
+          "id": "BUG-010",
+          "severity": "critical",
+          "title": "Capacitor app calls the API on its own localhost"
         }
       ],
       "details": []
@@ -144,15 +212,15 @@
         "admin"
       ],
       "priority": "critical",
-      "health": "partial",
+      "health": "passing",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "lastExecuted": "2026-12-09T04:37:02.413Z",
       "tests": {
         "referenced": 3,
-        "passed": 2,
+        "passed": 3,
         "failed": 0,
         "blocked": 0,
-        "notRun": 1
+        "notRun": 0
       },
       "openBugs": [],
       "details": [
@@ -164,7 +232,7 @@
               "name": "student has no teacher or admin authority",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         },
@@ -176,14 +244,21 @@
               "name": "multi-role account receives every role from roles map",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         },
         {
           "file": "tests/firebase-emulator.test.js",
           "match": "rules deny self promotion",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "rules deny self promotion, system counters, and membership edits",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         }
       ]
     },
@@ -199,7 +274,7 @@
       "priority": "high",
       "health": "passing",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "lastExecuted": "2026-12-09T04:36:14.326Z",
       "tests": {
         "referenced": 1,
         "passed": 2,
@@ -217,13 +292,13 @@
               "name": "account deletion removes all of the user data, keeps other users, then deletes Auth",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "account deletion rejects an invalid uid before touching data",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         }
@@ -239,7 +314,7 @@
       "priority": "critical",
       "health": "partial",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "lastExecuted": "2026-12-09T04:36:14.326Z",
       "tests": {
         "referenced": 2,
         "passed": 1,
@@ -262,7 +337,7 @@
               "name": "reference: 604 pages and 114 surahs load",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         }
@@ -276,15 +351,15 @@
         "student"
       ],
       "priority": "critical",
-      "health": "partial",
+      "health": "passing",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "lastExecuted": "2026-12-09T04:37:02.413Z",
       "tests": {
         "referenced": 2,
-        "passed": 1,
+        "passed": 2,
         "failed": 0,
         "blocked": 0,
-        "notRun": 1
+        "notRun": 0
       },
       "openBugs": [],
       "details": [
@@ -296,14 +371,21 @@
               "name": "reference: 604 pages and 114 surahs load",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         },
         {
           "file": "tests/firebase-emulator.test.js",
           "match": "Quran display endpoint preserves Uthmani marks",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "Quran display endpoint preserves Uthmani marks and is the recitation reference",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         }
       ]
     },
@@ -317,7 +399,7 @@
       "priority": "critical",
       "health": "passing",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "lastExecuted": "2026-12-09T04:36:14.326Z",
       "tests": {
         "referenced": 1,
         "passed": 18,
@@ -335,109 +417,109 @@
               "name": "reference: 604 pages and 114 surahs load",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "perfect recitation of al-Fatiha scores 100",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "same words without diacritics (speech-to-text style) still pass",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "empty / unrelated recitation scores low",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "missing half of the text lowers the score",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "full-page comparison works on page 1",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "repeating the same ayah twice is not rewarded as extra correct words",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "streak: same day keeps, next day +1, gap resets (Amman time)",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "Al-Fatiha: skipping ayah 1 (the Basmalah) must NOT give 100%",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "empty recitation gives 0, not a crash or NaN",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "words in shuffled order are penalised",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "full page: reading only first ayah of page 2 is not near-perfect",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "At-Tawbah (no Basmalah) perfect recitation = 100",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "Muqattaat spelled out (ألف لام ميم) are accepted",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "every one of the 604 pages self-compares to >=99",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "every page passes when read as plain (no tashkeel) text, as speech-to-text returns",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "missing ffmpeg is reported as an error instead of crashing the server",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "MFT-101: correct text in Unicode NFC mark order scores ≥99 on every page",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         }
@@ -453,7 +535,7 @@
       "priority": "critical",
       "health": "passing",
       "risk": "critical",
-      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "lastExecuted": "2026-12-09T04:36:14.326Z",
       "tests": {
         "referenced": 2,
         "passed": 2,
@@ -477,7 +559,7 @@
               "name": "audio recitation checks require sign-in (QA MFT-007)",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         },
@@ -489,7 +571,7 @@
               "name": "missing ffmpeg is reported as an error instead of crashing the server",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         }
@@ -503,27 +585,47 @@
         "student"
       ],
       "priority": "high",
-      "health": "partial",
-      "risk": "none",
-      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "health": "passing",
+      "risk": "medium",
+      "lastExecuted": "2026-12-09T04:37:02.413Z",
       "tests": {
         "referenced": 3,
-        "passed": 1,
+        "passed": 3,
         "failed": 0,
         "blocked": 0,
-        "notRun": 2
+        "notRun": 0
       },
-      "openBugs": [],
+      "openBugs": [
+        {
+          "id": "BUG-011",
+          "severity": "medium",
+          "title": "Browser emulator suite is out of date with the UI (10 failing tests)"
+        }
+      ],
       "details": [
         {
           "file": "tests/firebase-emulator.test.js",
           "match": "practice results commit atomically",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "practice results commit atomically once without XP or memorization, including concurrent retries",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         },
         {
           "file": "tests/firebase-emulator.test.js",
           "match": "practice ID conflicts",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "practice ID conflicts, forged saves, and failed storage cannot create or reward attempts",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         },
         {
           "file": "tests/security.test.js",
@@ -533,7 +635,7 @@
               "name": "recitation page statistics are isolated per user",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         }
@@ -548,28 +650,29 @@
         "teacher"
       ],
       "priority": "high",
-      "health": "not-run",
-      "risk": "medium",
-      "lastExecuted": null,
+      "health": "passing",
+      "risk": "none",
+      "lastExecuted": "2026-12-09T04:37:02.413Z",
       "tests": {
         "referenced": 1,
-        "passed": 0,
+        "passed": 1,
         "failed": 0,
         "blocked": 0,
-        "notRun": 1
+        "notRun": 0
       },
-      "openBugs": [
-        {
-          "id": "BUG-006",
-          "severity": "medium",
-          "title": "Teacher is not notified when a session is submitted for review"
-        }
-      ],
+      "openBugs": [],
       "details": [
         {
           "file": "tests/firebase-emulator.test.js",
           "match": "trusted Quran references, assigned review",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "trusted Quran references, assigned review, teacher notes, and reports enforce identity",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         }
       ]
     },
@@ -583,7 +686,7 @@
       "priority": "high",
       "health": "passing",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "lastExecuted": "2026-12-09T04:36:14.326Z",
       "tests": {
         "referenced": 1,
         "passed": 4,
@@ -601,25 +704,25 @@
               "name": "practice accuracy maps to excellent / review / critical",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "a recited page that was never declared shows its recitation result",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "the newer of declaration and recitation wins",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "ayah-only attempts and teacher reviews do not change the colour",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         }
@@ -633,22 +736,29 @@
         "student"
       ],
       "priority": "medium",
-      "health": "not-run",
+      "health": "passing",
       "risk": "none",
-      "lastExecuted": null,
+      "lastExecuted": "2026-12-09T04:37:02.413Z",
       "tests": {
         "referenced": 1,
-        "passed": 0,
+        "passed": 1,
         "failed": 0,
         "blocked": 0,
-        "notRun": 1
+        "notRun": 0
       },
       "openBugs": [],
       "details": [
         {
           "file": "tests/firebase-emulator.test.js",
           "match": "fortress drafts do not write",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "fortress drafts do not write; plan save and completion atomically persist without rewards and reload after sign-in",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         }
       ]
     },
@@ -660,22 +770,35 @@
         "student"
       ],
       "priority": "medium",
-      "health": "not-run",
-      "risk": "none",
-      "lastExecuted": null,
+      "health": "failing",
+      "risk": "medium",
+      "lastExecuted": "2026-12-09T04:41:22.567Z",
       "tests": {
         "referenced": 1,
         "passed": 0,
-        "failed": 0,
+        "failed": 1,
         "blocked": 0,
-        "notRun": 1
+        "notRun": 0
       },
-      "openBugs": [],
+      "openBugs": [
+        {
+          "id": "BUG-011",
+          "severity": "medium",
+          "title": "Browser emulator suite is out of date with the UI (10 failing tests)"
+        }
+      ],
       "details": [
         {
           "file": "tests/firebase-browser.test.js",
           "match": "student plan and recorded ayah progress persist",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "student plan and recorded ayah progress persist and reach teacher and admin without XP",
+              "status": "failed",
+              "reason": "-",
+              "executedAt": "2026-12-09T04:41:22.567Z"
+            }
+          ]
         }
       ]
     },
@@ -729,22 +852,35 @@
         "student"
       ],
       "priority": "low",
-      "health": "not-run",
-      "risk": "none",
-      "lastExecuted": null,
+      "health": "failing",
+      "risk": "medium",
+      "lastExecuted": "2026-12-09T04:41:22.567Z",
       "tests": {
         "referenced": 1,
         "passed": 0,
-        "failed": 0,
+        "failed": 1,
         "blocked": 0,
-        "notRun": 1
+        "notRun": 0
       },
-      "openBugs": [],
+      "openBugs": [
+        {
+          "id": "BUG-011",
+          "severity": "medium",
+          "title": "Browser emulator suite is out of date with the UI (10 failing tests)"
+        }
+      ],
       "details": [
         {
           "file": "tests/firebase-browser.test.js",
           "match": "Chrome quiz saves",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "Chrome quiz saves, profile refresh failures and dismiss-only reminders report persistence truthfully",
+              "status": "failed",
+              "reason": "-",
+              "executedAt": "2026-12-09T04:41:22.567Z"
+            }
+          ]
         }
       ]
     },
@@ -756,15 +892,15 @@
         "student"
       ],
       "priority": "medium",
-      "health": "partial",
+      "health": "passing",
       "risk": "critical",
-      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "lastExecuted": "2026-12-09T04:41:37.293Z",
       "tests": {
         "referenced": 3,
-        "passed": 1,
+        "passed": 4,
         "failed": 0,
         "blocked": 0,
-        "notRun": 2
+        "notRun": 0
       },
       "openBugs": [
         {
@@ -782,19 +918,39 @@
               "name": "rate limit blocks a user after max requests and keeps users separate",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         },
         {
           "file": "e2e/tests/public/routes.spec.ts",
           "match": "AI chat refuses requests without a sign-in token",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "API guard rails › AI chat refuses requests without a sign-in token [public]",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:37.293Z"
+            },
+            {
+              "name": "API guard rails › AI chat refuses requests without a sign-in token [public-mobile]",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:37.293Z"
+            }
+          ]
         },
         {
           "file": "tests/firebase-emulator.test.js",
           "match": "P0 private chat and fortress plans",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "P0 private chat and fortress plans use verified Firebase ownership, never JSON identities",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         }
       ]
     },
@@ -806,15 +962,15 @@
         "student"
       ],
       "priority": "medium",
-      "health": "partial",
+      "health": "passing",
       "risk": "none",
-      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "lastExecuted": "2026-12-09T04:37:02.413Z",
       "tests": {
         "referenced": 3,
-        "passed": 2,
+        "passed": 3,
         "failed": 0,
         "blocked": 0,
-        "notRun": 1
+        "notRun": 0
       },
       "openBugs": [],
       "details": [
@@ -826,7 +982,7 @@
               "name": "streak: same day keeps, next day +1, gap resets (Amman time)",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         },
@@ -838,14 +994,21 @@
               "name": "Quran activity streak uses the Amman calendar boundary",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         },
         {
           "file": "tests/firebase-emulator.test.js",
           "match": "Quran companion streak",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "Quran companion streak counts committed activity once per Amman day, not sign-in",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         }
       ]
     },
@@ -857,22 +1020,35 @@
         "student"
       ],
       "priority": "medium",
-      "health": "not-run",
-      "risk": "none",
-      "lastExecuted": null,
+      "health": "passing",
+      "risk": "medium",
+      "lastExecuted": "2026-12-09T04:37:02.413Z",
       "tests": {
         "referenced": 1,
-        "passed": 0,
+        "passed": 1,
         "failed": 0,
         "blocked": 0,
-        "notRun": 1
+        "notRun": 0
       },
-      "openBugs": [],
+      "openBugs": [
+        {
+          "id": "BUG-011",
+          "severity": "medium",
+          "title": "Browser emulator suite is out of date with the UI (10 failing tests)"
+        }
+      ],
       "details": [
         {
           "file": "tests/firebase-emulator.test.js",
           "match": "student analytics and teacher dashboard use scoped",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "student analytics and teacher dashboard use scoped Firestore records and active memberships",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         }
       ]
     },
@@ -885,22 +1061,29 @@
         "admin"
       ],
       "priority": "medium",
-      "health": "not-run",
+      "health": "passing",
       "risk": "none",
-      "lastExecuted": null,
+      "lastExecuted": "2026-12-09T04:37:02.413Z",
       "tests": {
         "referenced": 1,
-        "passed": 0,
+        "passed": 1,
         "failed": 0,
         "blocked": 0,
-        "notRun": 1
+        "notRun": 0
       },
       "openBugs": [],
       "details": [
         {
           "file": "tests/firebase-emulator.test.js",
           "match": "community leaderboard ranks students",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "community leaderboard ranks students by XP from Firestore and exposes no identifiers",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         }
       ]
     },
@@ -913,15 +1096,15 @@
         "teacher"
       ],
       "priority": "medium",
-      "health": "not-run",
-      "risk": "medium",
-      "lastExecuted": null,
+      "health": "failing",
+      "risk": "critical",
+      "lastExecuted": "2026-12-09T04:41:22.567Z",
       "tests": {
         "referenced": 1,
         "passed": 0,
-        "failed": 0,
+        "failed": 1,
         "blocked": 0,
-        "notRun": 1
+        "notRun": 0
       },
       "openBugs": [
         {
@@ -930,16 +1113,28 @@
           "title": "Web push does not work inside the Capacitor apps"
         },
         {
-          "id": "BUG-006",
+          "id": "BUG-010",
+          "severity": "critical",
+          "title": "Capacitor app calls the API on its own localhost"
+        },
+        {
+          "id": "BUG-011",
           "severity": "medium",
-          "title": "Teacher is not notified when a session is submitted for review"
+          "title": "Browser emulator suite is out of date with the UI (10 failing tests)"
         }
       ],
       "details": [
         {
           "file": "tests/firebase-browser.test.js",
           "match": "Firestore community notifications",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "browser roles, Firestore community notifications, and Storage profile photo journeys",
+              "status": "failed",
+              "reason": "-",
+              "executedAt": "2026-12-09T04:41:22.567Z"
+            }
+          ]
         }
       ]
     },
@@ -982,32 +1177,59 @@
         "admin"
       ],
       "priority": "high",
-      "health": "not-run",
-      "risk": "none",
-      "lastExecuted": null,
+      "health": "passing",
+      "risk": "medium",
+      "lastExecuted": "2026-12-09T04:41:22.567Z",
       "tests": {
         "referenced": 3,
-        "passed": 0,
+        "passed": 3,
         "failed": 0,
         "blocked": 0,
-        "notRun": 3
+        "notRun": 0
       },
-      "openBugs": [],
+      "openBugs": [
+        {
+          "id": "BUG-011",
+          "severity": "medium",
+          "title": "Browser emulator suite is out of date with the UI (10 failing tests)"
+        }
+      ],
       "details": [
         {
           "file": "tests/firebase-emulator.test.js",
           "match": "Firestore group lifecycle",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "Firestore group lifecycle persists join, transfer, leave, and approval across new tokens",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         },
         {
           "file": "tests/firebase-emulator.test.js",
           "match": "rules keep group invite codes away",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "rules keep group invite codes away from students and other teachers",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         },
         {
           "file": "tests/firebase-browser.test.js",
           "match": "actual browser group journey",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "actual browser group journey: roles, groups, join, reload, transfer, logout, leave, approval",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:22.567Z"
+            }
+          ]
         }
       ]
     },
@@ -1020,16 +1242,22 @@
       ],
       "priority": "high",
       "health": "partial",
-      "risk": "none",
-      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "risk": "medium",
+      "lastExecuted": "2026-12-09T04:41:22.567Z",
       "tests": {
         "referenced": 3,
-        "passed": 1,
+        "passed": 2,
         "failed": 0,
         "blocked": 0,
-        "notRun": 2
+        "notRun": 1
       },
-      "openBugs": [],
+      "openBugs": [
+        {
+          "id": "BUG-011",
+          "severity": "medium",
+          "title": "Browser emulator suite is out of date with the UI (10 failing tests)"
+        }
+      ],
       "details": [
         {
           "file": "tests/security.test.js",
@@ -1039,14 +1267,21 @@
               "name": "teacher can act only as their own teacher identity",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         },
         {
           "file": "tests/firebase-browser.test.js",
           "match": "P1 Chrome revokes teacher data",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "P1 Chrome revokes teacher data after transfer, leave and failed requests; group roster is scoped",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:22.567Z"
+            }
+          ]
         },
         {
           "file": "e2e/tests/app/a11y-dashboard.spec.ts",
@@ -1063,38 +1298,59 @@
         "admin"
       ],
       "priority": "high",
-      "health": "not-run",
+      "health": "passing",
       "risk": "medium",
-      "lastExecuted": null,
+      "lastExecuted": "2026-12-09T04:41:22.567Z",
       "tests": {
-        "referenced": 2,
-        "passed": 0,
+        "referenced": 3,
+        "passed": 3,
         "failed": 0,
         "blocked": 0,
-        "notRun": 2
+        "notRun": 0
       },
       "openBugs": [
         {
-          "id": "BUG-007",
+          "id": "BUG-011",
           "severity": "medium",
-          "title": "Last-admin guard is enforced in the UI only"
-        },
-        {
-          "id": "BUG-008",
-          "severity": "low",
-          "title": "Admin analytics & growth tab has no data"
+          "title": "Browser emulator suite is out of date with the UI (10 failing tests)"
         }
       ],
       "details": [
         {
           "file": "tests/firebase-emulator.test.js",
           "match": "admin overview uses Firestore activity windows",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "admin overview uses Firestore activity windows and returns zero for empty activity",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         },
         {
           "file": "tests/firebase-browser.test.js",
           "match": "admin dashboard renders membership counts",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "admin dashboard renders membership counts and real activity metrics including empty data",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:22.567Z"
+            }
+          ]
+        },
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "BUG-007",
+          "outcomes": [
+            {
+              "name": "BUG-007: admin roles change only through the server, which keeps at least one admin",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         }
       ]
     },
@@ -1106,22 +1362,29 @@
         "admin"
       ],
       "priority": "high",
-      "health": "not-run",
+      "health": "passing",
       "risk": "none",
-      "lastExecuted": null,
+      "lastExecuted": "2026-12-09T04:37:02.413Z",
       "tests": {
         "referenced": 1,
-        "passed": 0,
+        "passed": 1,
         "failed": 0,
         "blocked": 0,
-        "notRun": 1
+        "notRun": 0
       },
       "openBugs": [],
       "details": [
         {
           "file": "tests/firebase-emulator.test.js",
           "match": "membership and request writes cannot bypass",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "membership and request writes cannot bypass the server transaction",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         }
       ]
     },
@@ -1133,22 +1396,29 @@
         "admin"
       ],
       "priority": "medium",
-      "health": "not-run",
+      "health": "passing",
       "risk": "none",
-      "lastExecuted": null,
+      "lastExecuted": "2026-12-09T04:37:02.413Z",
       "tests": {
         "referenced": 1,
-        "passed": 0,
+        "passed": 1,
         "failed": 0,
         "blocked": 0,
-        "notRun": 1
+        "notRun": 0
       },
       "openBugs": [],
       "details": [
         {
           "file": "tests/firebase-emulator.test.js",
           "match": "practice history, teacher profiles, and admin reports",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "practice history, teacher profiles, and admin reports retain zero and respect current membership after fresh login",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         }
       ]
     },
@@ -1160,27 +1430,47 @@
         "admin"
       ],
       "priority": "low",
-      "health": "not-run",
-      "risk": "none",
-      "lastExecuted": null,
+      "health": "failing",
+      "risk": "medium",
+      "lastExecuted": "2026-12-09T04:41:22.567Z",
       "tests": {
         "referenced": 2,
-        "passed": 0,
-        "failed": 0,
+        "passed": 1,
+        "failed": 1,
         "blocked": 0,
-        "notRun": 2
+        "notRun": 0
       },
-      "openBugs": [],
+      "openBugs": [
+        {
+          "id": "BUG-011",
+          "severity": "medium",
+          "title": "Browser emulator suite is out of date with the UI (10 failing tests)"
+        }
+      ],
       "details": [
         {
           "file": "tests/firebase-emulator.test.js",
           "match": "UI configuration is readable",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "UI configuration is readable by signed-in users and writable only by admins",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:37:02.413Z"
+            }
+          ]
         },
         {
           "file": "tests/firebase-browser.test.js",
           "match": "admin controls Community and achievements",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "admin controls Community and achievements visibility, order, and badge display data",
+              "status": "failed",
+              "reason": "-",
+              "executedAt": "2026-12-09T04:41:22.567Z"
+            }
+          ]
         }
       ]
     },
@@ -1213,27 +1503,89 @@
         "guest"
       ],
       "priority": "medium",
-      "health": "not-run",
+      "health": "passing",
       "risk": "none",
-      "lastExecuted": null,
+      "lastExecuted": "2026-12-09T04:41:37.293Z",
       "tests": {
         "referenced": 2,
-        "passed": 0,
+        "passed": 10,
         "failed": 0,
         "blocked": 0,
-        "notRun": 2
+        "notRun": 0
       },
       "openBugs": [],
       "details": [
         {
           "file": "e2e/tests/public/routes.spec.ts",
           "match": "",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "Public routes › landing page loads in Arabic, right-to-left @smoke [public]",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:37.293Z"
+            },
+            {
+              "name": "Public routes › landing page loads in Arabic, right-to-left @smoke [public-mobile]",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:37.293Z"
+            },
+            {
+              "name": "Public routes › unknown URL shows a not-found message with a way home [public]",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:37.293Z"
+            },
+            {
+              "name": "Public routes › unknown URL shows a not-found message with a way home [public-mobile]",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:37.293Z"
+            },
+            {
+              "name": "API guard rails › health endpoint answers [public]",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:37.293Z"
+            },
+            {
+              "name": "API guard rails › health endpoint answers [public-mobile]",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:37.293Z"
+            },
+            {
+              "name": "API guard rails › AI chat refuses requests without a sign-in token [public]",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:37.293Z"
+            },
+            {
+              "name": "API guard rails › AI chat refuses requests without a sign-in token [public-mobile]",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:37.293Z"
+            }
+          ]
         },
         {
           "file": "e2e/tests/public/a11y-landing.spec.ts",
           "match": "landing page has no WCAG",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "Accessibility: public pages › landing page has no WCAG 2.2 AA violations [public]",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:37.293Z"
+            },
+            {
+              "name": "Accessibility: public pages › landing page has no WCAG 2.2 AA violations [public-mobile]",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:37.293Z"
+            }
+          ]
         }
       ]
     },
@@ -1271,22 +1623,35 @@
         "admin"
       ],
       "priority": "high",
-      "health": "not-run",
-      "risk": "none",
-      "lastExecuted": null,
+      "health": "passing",
+      "risk": "medium",
+      "lastExecuted": "2026-12-09T04:41:22.567Z",
       "tests": {
         "referenced": 1,
-        "passed": 0,
+        "passed": 1,
         "failed": 0,
         "blocked": 0,
-        "notRun": 1
+        "notRun": 0
       },
-      "openBugs": [],
+      "openBugs": [
+        {
+          "id": "BUG-011",
+          "severity": "medium",
+          "title": "Browser emulator suite is out of date with the UI (10 failing tests)"
+        }
+      ],
       "details": [
         {
           "file": "tests/firebase-browser.test.js",
           "match": "Chrome mobile navigation, theme persistence",
-          "outcomes": []
+          "outcomes": [
+            {
+              "name": "Chrome mobile navigation, theme persistence, and viewport fit",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:22.567Z"
+            }
+          ]
         }
       ]
     },
@@ -1323,7 +1688,7 @@
       ],
       "priority": "medium",
       "health": "untested",
-      "risk": "high",
+      "risk": "critical",
       "lastExecuted": null,
       "tests": {
         "referenced": 0,
@@ -1342,6 +1707,11 @@
           "id": "BUG-005",
           "severity": "medium",
           "title": "Web push does not work inside the Capacitor apps"
+        },
+        {
+          "id": "BUG-010",
+          "severity": "critical",
+          "title": "Capacitor app calls the API on its own localhost"
         }
       ],
       "details": []
@@ -1356,13 +1726,13 @@
         "admin"
       ],
       "priority": "critical",
-      "health": "passing",
+      "health": "failing",
       "risk": "critical",
-      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "lastExecuted": "2026-12-09T04:41:22.567Z",
       "tests": {
-        "referenced": 3,
-        "passed": 17,
-        "failed": 0,
+        "referenced": 5,
+        "passed": 25,
+        "failed": 1,
         "blocked": 0,
         "notRun": 0
       },
@@ -1373,14 +1743,14 @@
           "title": "Gemini API key is shipped in the public JS bundle"
         },
         {
-          "id": "BUG-002",
-          "severity": "high",
-          "title": "package-lock.json is out of sync with package.json"
-        },
-        {
           "id": "BUG-003",
           "severity": "high",
           "title": "Old private data remains in git history"
+        },
+        {
+          "id": "BUG-009",
+          "severity": "high",
+          "title": "Production dependencies have critical and high npm advisories"
         }
       ],
       "details": [
@@ -1392,55 +1762,55 @@
               "name": "student has no teacher or admin authority",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "teacher can act only as their own teacher identity",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "admin can administer any teacher scope",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "multi-role account receives every role from roles map",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "teacher group and student relationship is enforced",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "recitation page statistics are isolated per user",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "Firestore rules keep roles and system counters outside self-editable fields",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "Quran activity streak uses the Amman calendar boundary",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "teacher relationship requires canonical active membership and current group ownership",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         },
@@ -1452,31 +1822,31 @@
               "name": "protected teacher, admin, and recitation reads reject anonymous callers",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "public recitation analysis cannot auto-save without authentication",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "audio recitation checks require sign-in (QA MFT-007)",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "public recitation analysis remains available when no save is requested",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "legacy JSON authentication is retired in normal runtime, regardless of asserted identity",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         },
@@ -1488,19 +1858,85 @@
               "name": "emulator configuration fails closed outside isolated tests",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "production server initialization rejects emulator hosts",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
             },
             {
               "name": "frontend emulator switch requires local emulator mode and excludes production config",
               "status": "passed",
               "reason": null,
-              "executedAt": "2026-12-08T18:52:32.080Z"
+              "executedAt": "2026-12-09T04:36:14.326Z"
+            },
+            {
+              "name": "emulator configuration fails closed outside isolated tests",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:22.567Z"
+            },
+            {
+              "name": "production server initialization rejects emulator hosts",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:22.567Z"
+            },
+            {
+              "name": "frontend emulator switch requires local emulator mode and excludes production config",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:41:22.567Z"
+            }
+          ]
+        },
+        {
+          "file": "qa/scripts/run-checks.mjs",
+          "match": "",
+          "outcomes": [
+            {
+              "name": "vite build succeeds",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:36:19.814Z"
+            },
+            {
+              "name": "bundle contains no secret-looking VITE_ variables",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:36:19.814Z"
+            },
+            {
+              "name": "bundle contains no API key other than the public Firebase web key",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:36:19.814Z"
+            },
+            {
+              "name": "no high or critical advisories in production dependencies",
+              "status": "failed",
+              "reason": "critical 0, high 5, moderate 0, low 0: @firebase/firestore (high, fix available), @firebase/firestore-compat (high, fix available), @grpc/grpc-js (high, fix available), firebase (high, fix available), tar (high, fix available)",
+              "executedAt": "2026-12-09T04:36:19.814Z"
+            }
+          ]
+        },
+        {
+          "file": "tests/env-exposure.test.js",
+          "match": "",
+          "outcomes": [
+            {
+              "name": "frontend never uses import.meta.env as a whole object",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:36:14.326Z"
+            },
+            {
+              "name": "frontend reads no secret-looking VITE_ variables",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-09T04:36:14.326Z"
             }
           ]
         }

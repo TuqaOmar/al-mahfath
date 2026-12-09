@@ -88,7 +88,8 @@
       ],
       "tests": [],
       "openBugs": [
-        "BUG-004"
+        "BUG-004",
+        "BUG-010"
       ]
     },
     {
@@ -459,7 +460,7 @@
         "Submit without a group fails with a clear message",
         "Teacher sees the pending session and approves it",
         "Approval shows ✓ on the student's map",
-        "No notification reaches the teacher (known gap)"
+        "Teacher gets one in-app notification and a push per submitted session (BUG-006)"
       ],
       "tests": [
         {
@@ -467,9 +468,7 @@
           "match": "trusted Quran references, assigned review"
         }
       ],
-      "openBugs": [
-        "BUG-006"
-      ]
+      "openBugs": []
     },
     {
       "id": "MAP-01",
@@ -891,7 +890,7 @@
       ],
       "openBugs": [
         "BUG-005",
-        "BUG-006"
+        "BUG-010"
       ]
     },
     {
@@ -1075,7 +1074,9 @@
       "scenarios": [
         "Overview shows real counts or an error card (MFT-003)",
         "Cannot remove the last admin",
-        "Analytics tab has data"
+        "Analytics tab has data",
+        "Admin roles change only through the server; self-removal and removing the last admin are refused (BUG-007)",
+        "Analytics tab shows 12 weeks of growth (BUG-008)"
       ],
       "tests": [
         {
@@ -1085,12 +1086,13 @@
         {
           "file": "tests/firebase-browser.test.js",
           "match": "admin dashboard renders membership counts"
+        },
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "BUG-007"
         }
       ],
-      "openBugs": [
-        "BUG-007",
-        "BUG-008"
-      ]
+      "openBugs": []
     },
     {
       "id": "ADM-02",
@@ -1404,7 +1406,8 @@
       "tests": [],
       "openBugs": [
         "BUG-004",
-        "BUG-005"
+        "BUG-005",
+        "BUG-010"
       ]
     },
     {
@@ -1453,11 +1456,14 @@
         {
           "file": "qa/scripts/run-checks.mjs",
           "match": ""
+        },
+        {
+          "file": "tests/env-exposure.test.js",
+          "match": ""
         }
       ],
       "openBugs": [
         "BUG-001",
-        "BUG-002",
         "BUG-003"
       ]
     }

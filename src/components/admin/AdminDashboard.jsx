@@ -28,11 +28,10 @@ import {
 import { useLanguage, tx } from '../../context/LanguageContext';
 import { AdminPerformanceDashboard } from './AdminPerformanceDashboard';
 import { AdminDistributionView } from './AdminDistributionView';
-import { db, auth } from '../../lib/firebase';
+import { auth } from '../../lib/firebase';
 import { fetchWithAuth } from '../../lib/api';
 import { AdminExperienceSettings } from './AdminExperienceSettings';
 import { AdminCommunityView } from './AdminCommunityView';
-import { doc, updateDoc } from 'firebase/firestore';
 import { defaultAvatar } from '../../lib/avatar';
 import { arCount } from '../../lib/arabicCount';
 export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) => {
@@ -127,7 +126,7 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
       }
       const allGroups = groupsPayload.groups || [];
       setGroups(allGroups);
-      setOverview({ stats: overviewPayload.stats, realTimeActivity: overviewPayload.realTimeActivity });
+      setOverview({ stats: overviewPayload.stats, realTimeActivity: overviewPayload.realTimeActivity, growth: overviewPayload.growth || [] });
 
     } catch (e) {
       console.error('Error loading admin data:', e);
@@ -158,37 +157,16 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
     }
 
     try {
-      const userRef = doc(db, 'users', user.uid);
-      // Multi-role support: update roles map without overwriting existing roles
-      const currentRoles = user.roles || {};
-      let updatedRoles = { ...currentRoles };
-      let newPrimaryRole = user.role;
-      let msg = '';
+      let msg;
+      if (action === 'assign' || action === 'assign_teacher') msg = `\u062a\u0645 \u062a\u0639\u064a\u064a\u0646 ${user.name} \u0643\u0645\u0639\u0644\u0645\u0629 \u0628\u0646\u062c\u0627\u062d \u0633\u062a\u062d\u062a\u0641\u0638 \u0628\u0635\u0644\u0627\u062d\u064a\u0627\u062a\u0647\u0627 \u0627\u0644\u0633\u0627\u0628\u0642\u0629 \u0627\u064a\u0636\u0627\u064b \uD83C\uDF3F`;
+      else if (action === 'assign_admin') msg = `\u062a\u0645\u062a \u062a\u0631\u0642\u064a\u0629 ${user.name} \u0644\u0645\u062f\u064a\u0631 \u0648\u064a\u062d\u062a\u0641\u0638 \u0628\u062c\u0645\u064a\u0639 \u0623\u062f\u0648\u0627\u0631\u0647 \u0627\u0644\u0633\u0627\u0628\u0642\u0629 \u0627\u064a\u0636\u0627\u064b \uD83D\uDC51`;
+      else if (action === 'remove_admin') msg = `\u062a\u0645 \u0625\u0644\u063a\u0627\u0621 \u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0627\u0644\u0625\u062f\u0627\u0631\u0629 \u0639\u0646 ${user.name} (\u0623\u062f\u0648\u0627\u0631\u0647 \u0627\u0644\u0623\u062e\u0631\u0649 \u0645\u062d\u0641\u0648\u0638\u0629)`;
+      else msg = `\u062a\u0645 \u0625\u0644\u063a\u0627\u0621 \u0635\u0641\u0629 \u0645\u0639\u0644\u0645\u0629 \u0639\u0646 ${user.name} (\u0623\u062f\u0648\u0627\u0631\u0647 \u0627\u0644\u0623\u062e\u0631\u0649 \u0645\u062d\u0641\u0648\u0638\u0629)`;
 
-      if (action === 'assign' || action === 'assign_teacher') {
-        updatedRoles.teacher = true;
-        newPrimaryRole = 'teacher'; // primary role updated
-        msg = `\u062a\u0645 \u062a\u0639\u064a\u064a\u0646 ${user.name} \u0643\u0645\u0639\u0644\u0645\u0629 \u0628\u0646\u062c\u0627\u062d \u0633\u062a\u062d\u062a\u0641\u0638 \u0628\u0635\u0644\u0627\u062d\u064a\u0627\u062a\u0647\u0627 \u0627\u0644\u0633\u0627\u0628\u0642\u0629 \u0627\u064a\u0636\u0627\u064b \uD83C\uDF3F`;
-      } else if (action === 'assign_admin') {
-        updatedRoles.admin = true;
-        newPrimaryRole = 'admin'; // primary role updated, but keeps teacher/user roles
-        msg = `\u062a\u0645\u062a \u062a\u0631\u0642\u064a\u0629 ${user.name} \u0644\u0645\u062f\u064a\u0631 \u0648\u064a\u062d\u062a\u0641\u0638 \u0628\u062c\u0645\u064a\u0639 \u0623\u062f\u0648\u0627\u0631\u0647 \u0627\u0644\u0633\u0627\u0628\u0642\u0629 \u0627\u064a\u0636\u0627\u064b \uD83D\uDC51`;
-      } else if (action === 'remove_admin') {
-        delete updatedRoles.admin;
-        // Fallback primary role
-        newPrimaryRole = updatedRoles.teacher ? 'teacher' : 'user';
-        msg = `\u062a\u0645 \u0625\u0644\u063a\u0627\u0621 \u0635\u0644\u0627\u062d\u064a\u0627\u062a \u0627\u0644\u0625\u062f\u0627\u0631\u0629 \u0639\u0646 ${user.name} (\u0623\u062f\u0648\u0627\u0631\u0647 \u0627\u0644\u0623\u062e\u0631\u0649 \u0645\u062d\u0641\u0648\u0638\u0629)`;
-      } else { // remove teacher
-        delete updatedRoles.teacher;
-        // Fallback primary role
-        newPrimaryRole = updatedRoles.admin ? 'admin' : 'user';
-        msg = `\u062a\u0645 \u0625\u0644\u063a\u0627\u0621 \u0635\u0641\u0629 \u0645\u0639\u0644\u0645\u0629 \u0639\u0646 ${user.name} (\u0623\u062f\u0648\u0627\u0631\u0647 \u0627\u0644\u0623\u062e\u0631\u0649 \u0645\u062d\u0641\u0648\u0638\u0629)`;
-      }
-
-      if (action === 'assign_admin' || action === 'remove_admin') {
-        await updateDoc(userRef, { role: newPrimaryRole, roles: updatedRoles });
-      } else {
-        const endpoint = action === 'assign' || action === 'assign_teacher' ? 'assign-teacher' : 'remove-teacher';
+      {
+        // Every role change goes through the server (it also refuses removing the last admin, BUG-007).
+        const endpoint = action === 'assign_admin' ? 'assign-admin' : action === 'remove_admin' ? 'remove-admin'
+          : action === 'assign' || action === 'assign_teacher' ? 'assign-teacher' : 'remove-teacher';
         const response = await fetchWithAuth(`/api/admin/${endpoint}`, {
           method: 'POST', headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ uid: user.uid })
@@ -203,7 +181,8 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
       fetchUsersPage();
     } catch (e) {
       console.error(e);
-      setActionFeedback({ type: 'error', text: '\u062d\u062f\u062b \u062e\u0637\u0623 \u0623\u062b\u0646\u0627\u0621 \u062a\u0646\u0641\u064a\u0630 \u0627\u0644\u0625\u062c\u0631\u0627\u0621\u060c \u0642\u062f \u0644\u0627 \u062a\u0645\u0644\u0643 \u0627\u0644\u0635\u0644\u0627\u062d\u064a\u0627\u062a' });
+      // The server explains refusals (e.g. last admin); fall back to the generic message.
+      setActionFeedback({ type: 'error', text: e?.message || '\u062d\u062f\u062b \u062e\u0637\u0623 \u0623\u062b\u0646\u0627\u0621 \u062a\u0646\u0641\u064a\u0630 \u0627\u0644\u0625\u062c\u0631\u0627\u0621\u060c \u0642\u062f \u0644\u0627 \u062a\u0645\u0644\u0643 \u0627\u0644\u0635\u0644\u0627\u062d\u064a\u0627\u062a' });
     } finally {
       setTimeout(() => setActionFeedback(null), 3500);
     }
@@ -934,6 +913,55 @@ export const AdminDashboard = ({ activeAdminTab = 'dashboard', onNavigateTab }) 
                 <span style={{ fontSize: '11px', color: 'var(--text-secondary)' }}>{tx("محاولة تسميع محفوظة خلال آخر 30 يومًا", "Saved recitation attempts in the last 30 days")}</span>
               </div>
             </div>
+          </div>
+
+          {/* BUG-008: weekly growth from /api/admin/overview (12 weeks, Amman time). */}
+          <div style={{ padding: '24px', borderRadius: '22px', background: 'var(--bg-surface)', border: '1px solid var(--glass-border)' }}>
+            <h3 style={{ margin: '0 0 4px 0', fontSize: '18px', fontWeight: 800, color: 'var(--text-primary)' }}>
+              {tx("النمو الأسبوعي — آخر 12 أسبوعًا", "Weekly growth — last 12 weeks")}
+            </h3>
+            <p style={{ fontSize: '13.5px', color: 'var(--text-secondary)', margin: '0 0 16px 0' }}>
+              {tx("محاولات التسميع المحفوظة، والطالبات اللواتي سمّعن، والحسابات الجديدة، والجلسات المرسلة للمراجعة وما رُوجع منها.", "Saved recitation attempts, students who recited, new accounts, and sessions sent for review and how many were reviewed.")}
+            </p>
+            {(overview?.growth || []).length === 0 ? (
+              <p style={{ color: 'var(--text-secondary)', fontSize: '14px', margin: 0 }}>{tx("لا توجد بيانات نمو بعد.", "No growth data yet.")}</p>
+            ) : (() => {
+              const growth = overview.growth;
+              const maxSessions = Math.max(1, ...growth.map(w => w.sessions));
+              return (
+                <div style={{ overflowX: 'auto' }}>
+                  <table data-testid="admin-growth-table" style={{ width: '100%', borderCollapse: 'collapse', fontSize: '14px', minWidth: '560px' }}>
+                    <thead>
+                      <tr style={{ color: 'var(--text-secondary)', fontSize: '13px' }}>
+                        <th style={{ textAlign: 'start', padding: '8px 6px', fontWeight: 600 }}>{tx("الأسبوع من", "Week of")}</th>
+                        <th style={{ textAlign: 'start', padding: '8px 6px', fontWeight: 600, width: '40%' }}>{tx("محاولات التسميع", "Recitation attempts")}</th>
+                        <th style={{ textAlign: 'end', padding: '8px 6px', fontWeight: 600 }}>{tx("سمّعن", "Reciters")}</th>
+                        <th style={{ textAlign: 'end', padding: '8px 6px', fontWeight: 600 }}>{tx("حسابات جديدة", "New accounts")}</th>
+                        <th style={{ textAlign: 'end', padding: '8px 6px', fontWeight: 600 }}>{tx("رُوجع / أُرسل", "Reviewed / sent")}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {growth.map(week => (
+                        <tr key={week.weekStart} style={{ borderTop: '1px solid var(--glass-border)' }}>
+                          <td style={{ padding: '8px 6px', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{week.weekStart}</td>
+                          <td style={{ padding: '8px 6px' }}>
+                            <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                              <div style={{ flex: 1, height: '10px', borderRadius: '5px', background: 'var(--bg-color)', overflow: 'hidden' }}>
+                                <div style={{ width: `${(week.sessions / maxSessions) * 100}%`, height: '100%', background: '#047857' }} />
+                              </div>
+                              <span style={{ minWidth: '2.5em', textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>{week.sessions}</span>
+                            </div>
+                          </td>
+                          <td style={{ padding: '8px 6px', textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>{week.reciters}</td>
+                          <td style={{ padding: '8px 6px', textAlign: 'end', fontVariantNumeric: 'tabular-nums' }}>{week.newUsers}</td>
+                          <td style={{ padding: '8px 6px', textAlign: 'end', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>{week.reviewed} / {week.submitted}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              );
+            })()}
           </div>
         </div>
       )}
