@@ -1,8 +1,10 @@
 name: QA
 
-# Runs the registry check and the node:test suites on a clean machine with npm,
-# and uploads the real results. Informational only for now: it does not block merging
-# (blocking checks come in the CI phase).
+# Runs every wired test layer on a clean machine and records real results:
+# data checks → node:test → build + bundle secrets + npm audit → Firebase Emulator
+# (API + rules) → Firebase Emulator in a real browser → Playwright against a local server.
+# Informational for now: test steps continue on error and nothing blocks merging
+# (blocking checks come in the CI phase). Nothing here touches production.
 on:
   pull_request:
   workflow_dispatch:
@@ -13,30 +15,77 @@ permissions:
 jobs:
   qa:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 75
+    env:
+      QA_ENV: github-actions
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      # package-lock.json is missing @axe-core/playwright and axe-core, so `npm ci` fails.
-      # Use `npm install` until the lock file is regenerated (tracked as SEC-01/CI bug).
-      - run: npm install --no-audit --no-fund
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      # package-lock.json was out of sync (BUG-002), so `npm ci` failed. `npm install` repairs it;
+      # if it changed, the regenerated file is printed so it can be committed.
+      - name: Install dependencies
+        run: |
+          npm install --no-audit --no-fund
+          if ! git diff --quiet -- package-lock.json; then
+            echo "::warning::package-lock.json was out of sync; regenerated copy printed below"
+            echo "::group::regenerated package-lock.json"; echo "QA_LOCK_BEGIN"; cat package-lock.json; echo "QA_LOCK_END"; echo "::endgroup::"
+          fi
+
       - name: QA data files are valid
         run: node qa/scripts/validate.mjs
       - name: Registry matches the code
         run: node qa/scripts/check-registry.mjs
-      - name: Run node:test suites
-        run: node qa/scripts/run-node-tests.mjs --env github-actions
-      - name: Feature health
+
+      - name: node:test suites
+        continue-on-error: true
+        run: node qa/scripts/run-node-tests.mjs
+
+      - name: Build, bundle secrets and npm audit
+        continue-on-error: true
+        run: node qa/scripts/run-checks.mjs
+
+      - name: Firebase Emulator (API + rules)
+        continue-on-error: true
+        run: |
+          npm install --no-save --no-audit --no-fund firebase-tools@14
+          node qa/scripts/run-node-tests.mjs --runner firebase-emulator \
+            --files tests/emulator-safety.test.js,tests/firebase-emulator.test.js \
+            --command "node scripts/runFirebaseEmulatorTests.mjs"
+
+      - name: Install Playwright Chromium
+        continue-on-error: true
+        run: npx playwright install --with-deps chromium
+
+      - name: Firebase Emulator in a real browser
+        continue-on-error: true
+        run: |
+          node qa/scripts/run-node-tests.mjs --runner firebase-emulator \
+            --files tests/emulator-safety.test.js,tests/firebase-browser.test.js \
+            --command "node scripts/runFirebaseEmulatorTests.mjs --browser"
+
+      - name: Playwright E2E (local server, public pages)
+        continue-on-error: true
+        env:
+          BASE_URL: http://localhost:3000
+        run: node qa/scripts/run-playwright.mjs
+
+      - name: Feature health and dashboard
         if: always()
         run: |
           node qa/scripts/health.mjs
           node qa/scripts/build-dashboard.mjs
           cat qa/reports/health.md >> "$GITHUB_STEP_SUMMARY"
           # Print this run's raw results so they can be copied into qa/results/ without the artifact.
-          for f in qa/results/*-github-actions.json; do echo "::group::$f"; echo "QA_RESULT_BEGIN"; cat "$f"; echo "QA_RESULT_END"; echo "::endgroup::"; done
+          for f in qa/results/*-github-actions*.json; do echo "::group::$f"; echo "QA_RESULT_BEGIN"; cat "$f"; echo "QA_RESULT_END"; echo "::endgroup::"; done
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -45,3 +94,5 @@ jobs:
             qa/results/
             qa/reports/
             qa/dashboard/index.html
+            test-results/
+          if-no-files-found: ignore

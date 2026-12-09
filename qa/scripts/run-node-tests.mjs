@@ -1,65 +1,70 @@
 #!/usr/bin/env node
-// Runs the node:test suites one file at a time and stores every test's real outcome
-// in qa/results/<timestamp>-<env>.json. A file that cannot start because a package
-// is missing is recorded as "blocked", never as passed or failed.
-// Usage: node qa/scripts/run-node-tests.mjs [--env local] [files...]
+// Runs node:test suites and stores every test's real outcome in
+// qa/results/<timestamp>-<env>.json. A suite that cannot start because a package is
+// missing is recorded as "blocked", never as passed or failed.
+//
+// Usage:
+//   node qa/scripts/run-node-tests.mjs [--env local] [files...]
+//     runs each file on its own with `node --test`.
+//   node qa/scripts/run-node-tests.mjs --env ci --runner firebase-emulator \
+//        --files tests/emulator-safety.test.js,tests/firebase-emulator.test.js --command "npm run test:emulator"
+//     runs one command that prints TAP for several files (e.g. inside the Firebase
+//     emulators) and gives each test to the file whose source contains its title.
 import { spawnSync } from 'node:child_process';
-import { writeFileSync, mkdirSync } from 'node:fs';
+import { writeFileSync, mkdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { parseTap } from '../lib/tap.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const args = process.argv.slice(2);
-const envIdx = args.indexOf('--env');
-const env = envIdx >= 0 ? args.splice(envIdx, 2)[1] : (process.env.QA_ENV || 'local');
+const take = (flag) => { const i = args.indexOf(flag); return i >= 0 ? args.splice(i, 2)[1] : null; };
+const env = take('--env') || process.env.QA_ENV || 'local';
+const command = take('--command');
+const runner = take('--runner') || 'node:test';
+const filesArg = take('--files');
 const DEFAULT_FILES = [
   'tests/recitation-engine.test.js', 'tests/page-map.test.js', 'tests/rate-limit.test.js',
   'tests/account-deletion.test.js', 'tests/security.test.js', 'tests/api-security.test.js',
-  'tests/emulator-safety.test.js', 'qa/tests/schema.test.js'
-];
-const files = args.length ? args : DEFAULT_FILES;
+  'tests/emulator-safety.test.js', 'tests/env-exposure.test.js', 'qa/tests/schema.test.js'
+].filter((f) => existsSync(join(root, f)));
+const count = (tests, s) => tests.filter((t) => t.status === s).length;
+const log = (file, tests) => console.log(`${file}: ${count(tests, 'passed')} passed, ${count(tests, 'failed')} failed, ${count(tests, 'blocked')} blocked, ${count(tests, 'skipped')} skipped`);
 
 const results = [];
-for (const file of files) {
+if (command) {
+  const files = (filesArg || '').split(',').map((f) => f.trim()).filter(Boolean);
+  if (!files.length) throw new Error('--command needs --files');
   const started = Date.now();
-  const run = spawnSync(process.execPath, ['--test', '--test-reporter=tap', file], { cwd: root, encoding: 'utf8', timeout: 15 * 60 * 1000 });
+  // NODE_TEST_REPORTER isn't read by node, so the command must print TAP (node --test does when not on a TTY).
+  const run = spawnSync(command, { cwd: root, encoding: 'utf8', shell: true, timeout: 45 * 60 * 1000, maxBuffer: 256 * 1024 * 1024 });
   const out = `${run.stdout || ''}\n${run.stderr || ''}`;
-  const missing = out.match(/Cannot find (?:package|module) '([^']+)'/);
-  const tests = [];
-  // Top-level TAP lines only ("ok 1 - name" / "not ok 2 - name"); subtests are indented.
-  const lines = out.split('\n');
-  lines.forEach((line, i) => {
-    const m = line.match(/^(not ok|ok) \d+ - (.+?)(?:\s+#\s*(SKIP|TODO).*)?$/);
-    if (!m) return;
-    const name = m[2].trim();
-    let status = m[3] ? 'skipped' : m[1] === 'ok' ? 'passed' : 'failed';
-    let reason = null;
-    if (status === 'failed') {
-      // The failure's diagnostics are the indented lines up to the next top-level line.
-      let j = i + 1;
-      const diag = [];
-      while (j < lines.length && /^\s/.test(lines[j])) diag.push(lines[j++]);
-      const text = diag.join('\n');
-      const pkg = text.match(/Cannot find (?:package|module) '([^']+)'/);
-      if (pkg) { status = 'blocked'; reason = `missing package ${pkg[1]}`; }
-      // The whole file failed to load (its own name is the test name): blame the import.
-      else if (missing && name === file) { status = 'blocked'; reason = `missing package ${missing[1]}`; }
-      else reason = (text.match(/error: ['|]?\s*(.+)/) || [])[1]?.slice(0, 300) || null;
-    }
-    tests.push({ name, status, ...(reason ? { reason } : {}) });
-  });
-  if (!tests.length) tests.push({ name: file, status: missing ? 'blocked' : 'failed' });
-  results.push({
-    file, runner: 'node:test', durationMs: Date.now() - started, exitCode: run.status,
-    blockedBy: missing ? `missing package ${missing[1]}` : null, tests
-  });
-  const count = (s) => tests.filter((t) => t.status === s).length;
-  console.log(`${file}: ${count('passed')} passed, ${count('failed')} failed, ${count('blocked')} blocked, ${count('skipped')} skipped`);
+  process.stdout.write(out.split('\n').filter((l) => /^(not )?ok \d+ - /.test(l)).join('\n') + '\n');
+  const { tests, missing } = parseTap(out);
+  const sources = Object.fromEntries(files.map((f) => [f, existsSync(join(root, f)) ? readFileSync(join(root, f), 'utf8') : '']));
+  for (const file of files) {
+    const own = tests.filter((t) => (files.find((f) => sources[f].includes(t.name)) || files[files.length - 1]) === file);
+    // Nothing parsed at all: the command itself failed (emulator didn't start, etc.).
+    const list = tests.length ? own : [{ name: file, status: missing ? 'blocked' : 'failed', reason: missing ? `missing package ${missing}` : `command exited ${run.status}: ${out.trim().split('\n').slice(-3).join(' | ').slice(0, 300)}` }];
+    results.push({ file, runner, durationMs: Date.now() - started, exitCode: run.status, blockedBy: missing ? `missing package ${missing}` : null, tests: list });
+    log(file, list);
+  }
+} else {
+  const files = args.length ? args : DEFAULT_FILES;
+  for (const file of files) {
+    const started = Date.now();
+    const run = spawnSync(process.execPath, ['--test', '--test-reporter=tap', file], { cwd: root, encoding: 'utf8', timeout: 15 * 60 * 1000 });
+    const out = `${run.stdout || ''}\n${run.stderr || ''}`;
+    const { tests, missing } = parseTap(out, { fileName: file });
+    const list = tests.length ? tests : [{ name: file, status: missing ? 'blocked' : 'failed', ...(missing ? { reason: `missing package ${missing}` } : {}) }];
+    results.push({ file, runner, durationMs: Date.now() - started, exitCode: run.status, blockedBy: missing ? `missing package ${missing}` : null, tests: list });
+    log(file, list);
+  }
 }
 
 const stamp = new Date().toISOString();
 const record = { executedAt: stamp, environment: env, node: process.version, commit: spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: root, encoding: 'utf8' }).stdout.trim() || null, results };
 mkdirSync(join(root, 'qa/results'), { recursive: true });
-const name = `${stamp.replace(/[:.]/g, '-')}-${env}.json`;
+const name = `${stamp.replace(/[:.]/g, '-')}-${env}${runner === 'node:test' ? '' : '-' + runner.replace(/[^a-z0-9]+/gi, '-')}.json`;
 writeFileSync(join(root, 'qa/results', name), JSON.stringify(record, null, 2) + '\n');
 console.log(`Saved qa/results/${name}`);

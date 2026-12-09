@@ -19,7 +19,8 @@ const runs = existsSync(dir)
 // every earlier outcome of that file (so a file that was blocked and later ran fully
 // keeps no stale "blocked" entry).
 const latestByFile = new Map();
-for (const run of runs) for (const r of run.results) latestByFile.set(r.file, { run, r });
+// Keyed by file + runner: one file can carry several checks (run-checks.mjs: build and npm-audit).
+for (const run of runs) for (const r of run.results) latestByFile.set(`${r.file}\u0000${r.runner}`, { run, r });
 const outcomes = [...latestByFile.values()].flatMap(({ run, r }) => r.tests.map((t) => ({
   file: r.file, name: t.name, status: t.status, reason: t.reason || r.blockedBy || null,
   executedAt: run.executedAt, environment: run.environment, commit: run.commit

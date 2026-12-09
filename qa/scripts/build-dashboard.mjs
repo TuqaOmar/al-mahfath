@@ -20,6 +20,7 @@ const runs = (existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.json
 
 // Test type from the test file (the runner that owns it).
 const typeOf = (file) => {
+  if (file === 'qa/scripts/run-checks.mjs') return 'build + npm-audit';
   if (file.startsWith('e2e/')) return 'playwright';
   if (file.includes('firebase-browser')) return 'firebase-emulator-browser';
   if (file.includes('firebase-emulator')) return 'firebase-emulator';

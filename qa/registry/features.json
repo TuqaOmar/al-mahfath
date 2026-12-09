@@ -1433,7 +1433,9 @@
       "scenarios": [
         "Anonymous callers rejected",
         "Rules isolate other students' progress",
-        "Emulator config fails closed in production"
+        "Emulator config fails closed in production",
+        "Production build succeeds and the public bundle has no secret VITE_ variables or extra API keys",
+        "No high or critical npm advisories in production dependencies"
       ],
       "tests": [
         {
@@ -1446,6 +1448,10 @@
         },
         {
           "file": "tests/emulator-safety.test.js",
+          "match": ""
+        },
+        {
+          "file": "qa/scripts/run-checks.mjs",
           "match": ""
         }
       ],
