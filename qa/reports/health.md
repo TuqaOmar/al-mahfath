@@ -1,9 +1,9 @@
 # Ma7fath QA — feature health
 
-Generated 2026-12-09T19:44:07.113Z from 19 run(s). Only executed tests count; nothing is estimated.
+Generated 2026-12-09T20:11:33.031Z from 24 run(s). Only executed tests count; nothing is estimated.
 
 Features: 36 · 🟢 passing 26 · ⚫ untested 7 · 🟡 partial 2 · ⚪ not-run 1
-Executed tests: 111 passed, 0 failed, 0 blocked · Open bugs: critical 2, high 2, medium 1
+Executed tests: 115 passed, 0 failed, 0 blocked · Open bugs: critical 2, high 2, medium 1
 
 | ID | Feature | Priority | Health | Risk (worst open bug) | Passed | Failed | Blocked | Not run | Last executed | Open bugs |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -41,5 +41,5 @@ Executed tests: 111 passed, 0 failed, 0 blocked · Open bugs: critical 2, high 2
 | X-01 | اللغتان والاتجاه / Arabic/English localization and RTL/LTR | medium | ⚫ untested | none | 0 | 0 | 0 | 0 | — | — |
 | X-02 | تصميم الجوال والتنقل / Responsive mobile layout and navigation | high | 🟢 passing | none | 1 | 0 | 0 | 0 | 2026-12-09 | — |
 | X-03 | تثبيت التطبيق والعمل دون اتصال / PWA install, offline and updates | medium | ⚫ untested | none | 0 | 0 | 0 | 0 | — | — |
-| X-04 | تطبيقات الجوال الأصلية / Native apps (Capacitor Android/iOS) | medium | 🟢 passing | critical | 1 | 0 | 0 | 0 | 2026-12-09 | BUG-004, BUG-005, BUG-010 |
+| X-04 | تطبيقات الجوال الأصلية / Native apps (Capacitor Android/iOS) | medium | 🟢 passing | critical | 5 | 0 | 0 | 0 | 2026-12-09 | BUG-004, BUG-005, BUG-010 |
 | SEC-01 | قواعد Firestore وصلاحيات الخادم / Firestore security rules and API authorization | critical | 🟢 passing | critical | 27 | 0 | 0 | 0 | 2026-12-09 | BUG-001, BUG-003 |

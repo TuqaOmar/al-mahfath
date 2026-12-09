@@ -1,0 +1,150 @@
+{
+  "executedAt": "2026-12-09T20:06:43.125Z",
+  "environment": "github-actions",
+  "node": "v22.23.5",
+  "commit": "a1928a7",
+  "results": [
+    {
+      "file": "tests/emulator-safety.test.js",
+      "runner": "firebase-emulator",
+      "durationMs": 25716,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "emulator configuration fails closed outside isolated tests",
+          "status": "passed"
+        },
+        {
+          "name": "production server initialization rejects emulator hosts",
+          "status": "passed"
+        },
+        {
+          "name": "frontend emulator switch requires local emulator mode and excludes production config",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/firebase-emulator.test.js",
+      "runner": "firebase-emulator",
+      "durationMs": 25717,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "rules deny self promotion, system counters, and membership edits",
+          "status": "passed"
+        },
+        {
+          "name": "rules permit profile edits and isolate another student progress",
+          "status": "passed"
+        },
+        {
+          "name": "rules keep group invite codes away from students and other teachers",
+          "status": "passed"
+        },
+        {
+          "name": "admin overview uses Firestore activity windows and returns zero for empty activity",
+          "status": "passed"
+        },
+        {
+          "name": "recorded ayah progress is owner-written, scoped, and visible in teacher/admin reports",
+          "status": "passed"
+        },
+        {
+          "name": "actual Auth emulator tokens enforce server role and teacher scope",
+          "status": "passed"
+        },
+        {
+          "name": "Firestore group lifecycle persists join, transfer, leave, and approval across new tokens",
+          "status": "passed"
+        },
+        {
+          "name": "membership and request writes cannot bypass the server transaction",
+          "status": "passed"
+        },
+        {
+          "name": "concurrent membership requests count once and a storage failure reports 503",
+          "status": "passed"
+        },
+        {
+          "name": "Quran companion streak counts committed activity once per Amman day, not sign-in",
+          "status": "passed"
+        },
+        {
+          "name": "UI configuration is readable by signed-in users and writable only by admins",
+          "status": "passed"
+        },
+        {
+          "name": "community leaderboard ranks students by XP from Firestore and exposes no identifiers",
+          "status": "passed"
+        },
+        {
+          "name": "Quran display endpoint preserves Uthmani marks and is the recitation reference",
+          "status": "passed"
+        },
+        {
+          "name": "practice results commit atomically once without XP or memorization, including concurrent retries",
+          "status": "passed"
+        },
+        {
+          "name": "practice ID conflicts, forged saves, and failed storage cannot create or reward attempts",
+          "status": "passed"
+        },
+        {
+          "name": "practice history, teacher profiles, and admin reports retain zero and respect current membership after fresh login",
+          "status": "passed"
+        },
+        {
+          "name": "practice sessions and atomic stats are read-scoped and cannot be forged by Firestore clients",
+          "status": "passed"
+        },
+        {
+          "name": "trusted Quran references, assigned review, teacher notes, and reports enforce identity",
+          "status": "passed"
+        },
+        {
+          "name": "student analytics and teacher dashboard use scoped Firestore records and active memberships",
+          "status": "passed"
+        },
+        {
+          "name": "student card fields: null returned for absent denormalized cache fields, currentSurah from profile",
+          "status": "passed"
+        },
+        {
+          "name": "group studentsCount uses live memberships not stale stored counter, empty group shows zero",
+          "status": "passed"
+        },
+        {
+          "name": "P0 private chat and fortress plans use verified Firebase ownership, never JSON identities",
+          "status": "passed"
+        },
+        {
+          "name": "P0 persistence failure never returns success or deletes another private record",
+          "status": "passed"
+        },
+        {
+          "name": "P1 protected memorization fields, self declarations and persisted teacher practice review remain distinct",
+          "status": "passed"
+        },
+        {
+          "name": "P1 teacher scope follows canonical active membership through transfer, leave and malformed records",
+          "status": "passed"
+        },
+        {
+          "name": "fortress drafts do not write; plan save and completion atomically persist without rewards and reload after sign-in",
+          "status": "passed"
+        },
+        {
+          "name": "failed fortress and quiz writes preserve confirmed values; retry persists once and fresh Auth tokens reload them",
+          "status": "passed"
+        },
+        {
+          "name": "BUG-007: admin roles change only through the server, which keeps at least one admin",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}
