@@ -49,8 +49,9 @@ if (args.includes('--android')) {
   if (build.status !== 0) buildTests.push({ name: 'android debug build compiles', status: 'blocked', reason: 'web build failed' });
   else {
     const sync = sh('npx', ['cap', 'sync', 'android']);
-    const gradle = sync.status === 0 ? spawnSync('./gradlew', ['assembleDebug', '--no-daemon', '-q'], { cwd: join(root, 'android'), encoding: 'utf8', timeout: 30 * 60 * 1000, maxBuffer: 256 * 1024 * 1024 }) : sync;
+    const gradle = sync.status === 0 ? spawnSync('bash', ['gradlew', 'assembleDebug', '--no-daemon', '-q'], { cwd: join(root, 'android'), encoding: 'utf8', timeout: 30 * 60 * 1000, maxBuffer: 256 * 1024 * 1024 }) : sync;
     if (gradle.status !== 0) {
+      if (gradle.error) console.log(`android build could not start: ${gradle.error.message}`);
       console.log('::group::android build output (last 60 lines)');
       console.log(`${gradle.stdout || ''}\n${gradle.stderr || ''}`.trim().split('\n').slice(-60).join('\n'));
       console.log('::endgroup::');
