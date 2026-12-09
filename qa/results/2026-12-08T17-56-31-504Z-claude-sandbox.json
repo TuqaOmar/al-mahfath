@@ -1,0 +1,124 @@
+{
+  "executedAt": "2026-12-08T17:56:31.504Z",
+  "environment": "claude-sandbox",
+  "node": "v22.23.5",
+  "commit": "41046b9",
+  "results": [
+    {
+      "file": "tests/recitation-engine.test.js",
+      "runner": "node:test",
+      "durationMs": 105,
+      "exitCode": 1,
+      "blockedBy": "missing package @google/genai",
+      "tests": [
+        {
+          "name": "tests/recitation-engine.test.js",
+          "status": "blocked",
+          "reason": "missing package @google/genai"
+        }
+      ]
+    },
+    {
+      "file": "tests/page-map.test.js",
+      "runner": "node:test",
+      "durationMs": 133,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "practice accuracy maps to excellent / review / critical",
+          "status": "passed"
+        },
+        {
+          "name": "a recited page that was never declared shows its recitation result",
+          "status": "passed"
+        },
+        {
+          "name": "the newer of declaration and recitation wins",
+          "status": "passed"
+        },
+        {
+          "name": "ayah-only attempts and teacher reviews do not change the colour",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/rate-limit.test.js",
+      "runner": "node:test",
+      "durationMs": 123,
+      "exitCode": 0,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "rate limit blocks a user after max requests and keeps users separate",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/account-deletion.test.js",
+      "runner": "node:test",
+      "durationMs": 124,
+      "exitCode": 1,
+      "blockedBy": "missing package firebase-admin",
+      "tests": [
+        {
+          "name": "tests/account-deletion.test.js",
+          "status": "blocked",
+          "reason": "missing package firebase-admin"
+        }
+      ]
+    },
+    {
+      "file": "tests/security.test.js",
+      "runner": "node:test",
+      "durationMs": 108,
+      "exitCode": 1,
+      "blockedBy": "missing package firebase-admin",
+      "tests": [
+        {
+          "name": "tests/security.test.js",
+          "status": "blocked",
+          "reason": "missing package firebase-admin"
+        }
+      ]
+    },
+    {
+      "file": "tests/api-security.test.js",
+      "runner": "node:test",
+      "durationMs": 155,
+      "exitCode": 1,
+      "blockedBy": "missing package express",
+      "tests": [
+        {
+          "name": "tests/api-security.test.js",
+          "status": "blocked",
+          "reason": "missing package express"
+        }
+      ]
+    },
+    {
+      "file": "tests/emulator-safety.test.js",
+      "runner": "node:test",
+      "durationMs": 185,
+      "exitCode": 1,
+      "blockedBy": "missing package firebase-admin",
+      "tests": [
+        {
+          "name": "emulator configuration fails closed outside isolated tests",
+          "status": "passed"
+        },
+        {
+          "name": "production server initialization rejects emulator hosts",
+          "status": "blocked",
+          "reason": "missing package firebase-admin"
+        },
+        {
+          "name": "frontend emulator switch requires local emulator mode and excludes production config",
+          "status": "passed"
+        }
+      ]
+    }
+  ]
+}

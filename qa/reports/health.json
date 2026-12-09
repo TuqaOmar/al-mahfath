@@ -1,0 +1,1510 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-08T18:55:20.291Z",
+    "runs": [
+      {
+        "executedAt": "2026-12-08T17:56:31.504Z",
+        "environment": "claude-sandbox",
+        "commit": "41046b9"
+      },
+      {
+        "executedAt": "2026-12-08T18:07:22.881Z",
+        "environment": "github-actions",
+        "commit": "4460849"
+      },
+      {
+        "executedAt": "2026-12-08T18:20:17.427Z",
+        "environment": "github-actions",
+        "commit": "80e0ae5"
+      },
+      {
+        "executedAt": "2026-12-08T18:52:32.080Z",
+        "environment": "github-actions",
+        "commit": "41e8a26"
+      }
+    ],
+    "features": 36,
+    "byHealth": {
+      "partial": 8,
+      "untested": 8,
+      "passing": 5,
+      "not-run": 15
+    },
+    "executedTests": {
+      "passed": 47,
+      "failed": 0,
+      "blocked": 0
+    },
+    "openBugs": {
+      "critical": 1,
+      "high": 3,
+      "medium": 3,
+      "low": 1
+    }
+  },
+  "features": [
+    {
+      "id": "AUTH-01",
+      "name": "Email sign-up and sign-in",
+      "nameAr": "إنشاء حساب والدخول بالبريد",
+      "roles": [
+        "guest",
+        "student"
+      ],
+      "priority": "critical",
+      "health": "partial",
+      "risk": "none",
+      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "tests": {
+        "referenced": 2,
+        "passed": 1,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/api-security.test.js",
+          "match": "legacy JSON authentication is retired",
+          "outcomes": [
+            {
+              "name": "legacy JSON authentication is retired in normal runtime, regardless of asserted identity",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        },
+        {
+          "file": "e2e/tests/public/a11y-landing.spec.ts",
+          "match": "sign-in dialog is accessible",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "AUTH-02",
+      "name": "Google sign-in (desktop, mobile browser, installed PWA)",
+      "nameAr": "الدخول بحساب جوجل",
+      "roles": [
+        "guest",
+        "student",
+        "teacher",
+        "admin"
+      ],
+      "priority": "critical",
+      "health": "untested",
+      "risk": "high",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 0,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "openBugs": [
+        {
+          "id": "BUG-004",
+          "severity": "high",
+          "title": "Google sign-in is not supported in the Capacitor apps"
+        }
+      ],
+      "details": []
+    },
+    {
+      "id": "AUTH-03",
+      "name": "Onboarding wizard",
+      "nameAr": "معالج البداية",
+      "roles": [
+        "student"
+      ],
+      "priority": "high",
+      "health": "untested",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 0,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "openBugs": [],
+      "details": []
+    },
+    {
+      "id": "AUTH-04",
+      "name": "Roles and role switching",
+      "nameAr": "الأدوار والتبديل بينها",
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
+      "priority": "critical",
+      "health": "partial",
+      "risk": "none",
+      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "tests": {
+        "referenced": 3,
+        "passed": 2,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/security.test.js",
+          "match": "student has no teacher or admin authority",
+          "outcomes": [
+            {
+              "name": "student has no teacher or admin authority",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        },
+        {
+          "file": "tests/security.test.js",
+          "match": "multi-role account receives every role",
+          "outcomes": [
+            {
+              "name": "multi-role account receives every role from roles map",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        },
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "rules deny self promotion",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "AUTH-05",
+      "name": "Account deletion",
+      "nameAr": "حذف الحساب",
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
+      "priority": "high",
+      "health": "passing",
+      "risk": "none",
+      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "tests": {
+        "referenced": 1,
+        "passed": 2,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/account-deletion.test.js",
+          "match": "",
+          "outcomes": [
+            {
+              "name": "account deletion removes all of the user data, keeps other users, then deletes Auth",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "account deletion rejects an invalid uid before touching data",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "QURAN-01",
+      "name": "Interactive Mushaf (604 pages)",
+      "nameAr": "المصحف التفاعلي",
+      "roles": [
+        "student"
+      ],
+      "priority": "critical",
+      "health": "partial",
+      "risk": "none",
+      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "tests": {
+        "referenced": 2,
+        "passed": 1,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "e2e/tests/app/quran-page-input.spec.ts",
+          "match": "",
+          "outcomes": []
+        },
+        {
+          "file": "tests/recitation-engine.test.js",
+          "match": "reference: 604 pages and 114 surahs load",
+          "outcomes": [
+            {
+              "name": "reference: 604 pages and 114 surahs load",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "QURAN-02",
+      "name": "Quran text integrity",
+      "nameAr": "سلامة نص المصحف",
+      "roles": [
+        "student"
+      ],
+      "priority": "critical",
+      "health": "partial",
+      "risk": "none",
+      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "tests": {
+        "referenced": 2,
+        "passed": 1,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/recitation-engine.test.js",
+          "match": "reference: 604 pages",
+          "outcomes": [
+            {
+              "name": "reference: 604 pages and 114 surahs load",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        },
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "Quran display endpoint preserves Uthmani marks",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "REC-01",
+      "name": "Recitation grading engine",
+      "nameAr": "محرك تصحيح التسميع",
+      "roles": [
+        "student"
+      ],
+      "priority": "critical",
+      "health": "passing",
+      "risk": "none",
+      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "tests": {
+        "referenced": 1,
+        "passed": 18,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/recitation-engine.test.js",
+          "match": "",
+          "outcomes": [
+            {
+              "name": "reference: 604 pages and 114 surahs load",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "perfect recitation of al-Fatiha scores 100",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "same words without diacritics (speech-to-text style) still pass",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "empty / unrelated recitation scores low",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "missing half of the text lowers the score",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "full-page comparison works on page 1",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "repeating the same ayah twice is not rewarded as extra correct words",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "streak: same day keeps, next day +1, gap resets (Amman time)",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "Al-Fatiha: skipping ayah 1 (the Basmalah) must NOT give 100%",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "empty recitation gives 0, not a crash or NaN",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "words in shuffled order are penalised",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "full page: reading only first ayah of page 2 is not near-perfect",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "At-Tawbah (no Basmalah) perfect recitation = 100",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "Muqattaat spelled out (ألف لام ميم) are accepted",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "every one of the 604 pages self-compares to >=99",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "every page passes when read as plain (no tashkeel) text, as speech-to-text returns",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "missing ffmpeg is reported as an error instead of crashing the server",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "MFT-101: correct text in Unicode NFC mark order scores ≥99 on every page",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REC-02",
+      "name": "Voice recitation with Gemini / Whisper and fallback",
+      "nameAr": "التسميع الصوتي",
+      "roles": [
+        "student"
+      ],
+      "priority": "critical",
+      "health": "passing",
+      "risk": "critical",
+      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "tests": {
+        "referenced": 2,
+        "passed": 2,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "openBugs": [
+        {
+          "id": "BUG-001",
+          "severity": "critical",
+          "title": "Gemini API key is shipped in the public JS bundle"
+        }
+      ],
+      "details": [
+        {
+          "file": "tests/api-security.test.js",
+          "match": "audio recitation checks require sign-in",
+          "outcomes": [
+            {
+              "name": "audio recitation checks require sign-in (QA MFT-007)",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        },
+        {
+          "file": "tests/recitation-engine.test.js",
+          "match": "missing ffmpeg",
+          "outcomes": [
+            {
+              "name": "missing ffmpeg is reported as an error instead of crashing the server",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REC-03",
+      "name": "Practice sessions, history and stats",
+      "nameAr": "حفظ جلسات التسميع وسجلها",
+      "roles": [
+        "student"
+      ],
+      "priority": "high",
+      "health": "partial",
+      "risk": "none",
+      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "tests": {
+        "referenced": 3,
+        "passed": 1,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 2
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "practice results commit atomically",
+          "outcomes": []
+        },
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "practice ID conflicts",
+          "outcomes": []
+        },
+        {
+          "file": "tests/security.test.js",
+          "match": "recitation page statistics are isolated per user",
+          "outcomes": [
+            {
+              "name": "recitation page statistics are isolated per user",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "REC-04",
+      "name": "Send session to teacher and teacher review",
+      "nameAr": "إرسال الجلسة للمعلمة ومراجعتها",
+      "roles": [
+        "student",
+        "teacher"
+      ],
+      "priority": "high",
+      "health": "not-run",
+      "risk": "medium",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 1,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "openBugs": [
+        {
+          "id": "BUG-006",
+          "severity": "medium",
+          "title": "Teacher is not notified when a session is submitted for review"
+        }
+      ],
+      "details": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "trusted Quran references, assigned review",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "MAP-01",
+      "name": "Quran memorization map",
+      "nameAr": "خريطة القرآن",
+      "roles": [
+        "student"
+      ],
+      "priority": "high",
+      "health": "passing",
+      "risk": "none",
+      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "tests": {
+        "referenced": 1,
+        "passed": 4,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/page-map.test.js",
+          "match": "",
+          "outcomes": [
+            {
+              "name": "practice accuracy maps to excellent / review / critical",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "a recited page that was never declared shows its recitation result",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "the newer of declaration and recitation wins",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "ayah-only attempts and teacher reviews do not change the colour",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PLAN-01",
+      "name": "Five Fortresses plan",
+      "nameAr": "الحصون الخمسة",
+      "roles": [
+        "student"
+      ],
+      "priority": "medium",
+      "health": "not-run",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 1,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "fortress drafts do not write",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "PLAN-02",
+      "name": "My plan and daily goal",
+      "nameAr": "خطتي",
+      "roles": [
+        "student"
+      ],
+      "priority": "medium",
+      "health": "not-run",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 1,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/firebase-browser.test.js",
+          "match": "student plan and recorded ayah progress persist",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "STUDY-01",
+      "name": "Mind maps",
+      "nameAr": "الخرائط الذهنية",
+      "roles": [
+        "student"
+      ],
+      "priority": "low",
+      "health": "untested",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 0,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "openBugs": [],
+      "details": []
+    },
+    {
+      "id": "STUDY-02",
+      "name": "Similar verses (mutashabihat)",
+      "nameAr": "المتشابهات",
+      "roles": [
+        "student"
+      ],
+      "priority": "low",
+      "health": "untested",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 0,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "openBugs": [],
+      "details": []
+    },
+    {
+      "id": "STUDY-03",
+      "name": "Learning style profiler and quiz",
+      "nameAr": "تحديد نمط التعلم",
+      "roles": [
+        "student"
+      ],
+      "priority": "low",
+      "health": "not-run",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 1,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/firebase-browser.test.js",
+          "match": "Chrome quiz saves",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "AI-01",
+      "name": "AI assistant chat",
+      "nameAr": "المساعد الذكي",
+      "roles": [
+        "student"
+      ],
+      "priority": "medium",
+      "health": "partial",
+      "risk": "critical",
+      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "tests": {
+        "referenced": 3,
+        "passed": 1,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 2
+      },
+      "openBugs": [
+        {
+          "id": "BUG-001",
+          "severity": "critical",
+          "title": "Gemini API key is shipped in the public JS bundle"
+        }
+      ],
+      "details": [
+        {
+          "file": "tests/rate-limit.test.js",
+          "match": "",
+          "outcomes": [
+            {
+              "name": "rate limit blocks a user after max requests and keeps users separate",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        },
+        {
+          "file": "e2e/tests/public/routes.spec.ts",
+          "match": "AI chat refuses requests without a sign-in token",
+          "outcomes": []
+        },
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "P0 private chat and fortress plans",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "PROG-01",
+      "name": "Achievements, badges and streak",
+      "nameAr": "الإنجازات والأوسمة والأيام المتتالية",
+      "roles": [
+        "student"
+      ],
+      "priority": "medium",
+      "health": "partial",
+      "risk": "none",
+      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "tests": {
+        "referenced": 3,
+        "passed": 2,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/recitation-engine.test.js",
+          "match": "streak: same day keeps",
+          "outcomes": [
+            {
+              "name": "streak: same day keeps, next day +1, gap resets (Amman time)",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        },
+        {
+          "file": "tests/security.test.js",
+          "match": "Quran activity streak uses the Amman calendar",
+          "outcomes": [
+            {
+              "name": "Quran activity streak uses the Amman calendar boundary",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        },
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "Quran companion streak",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "PROG-02",
+      "name": "Student analytics",
+      "nameAr": "إحصاءات الطالبة",
+      "roles": [
+        "student"
+      ],
+      "priority": "medium",
+      "health": "not-run",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 1,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "student analytics and teacher dashboard use scoped",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "COMM-01",
+      "name": "Community posts, comments, likes and leaderboard",
+      "nameAr": "المجتمع",
+      "roles": [
+        "student",
+        "admin"
+      ],
+      "priority": "medium",
+      "health": "not-run",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 1,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "community leaderboard ranks students",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "NOTIF-01",
+      "name": "Notifications (in-app and push)",
+      "nameAr": "الإشعارات",
+      "roles": [
+        "student",
+        "teacher"
+      ],
+      "priority": "medium",
+      "health": "not-run",
+      "risk": "medium",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 1,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "openBugs": [
+        {
+          "id": "BUG-005",
+          "severity": "medium",
+          "title": "Web push does not work inside the Capacitor apps"
+        },
+        {
+          "id": "BUG-006",
+          "severity": "medium",
+          "title": "Teacher is not notified when a session is submitted for review"
+        }
+      ],
+      "details": [
+        {
+          "file": "tests/firebase-browser.test.js",
+          "match": "Firestore community notifications",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "PROF-01",
+      "name": "Profile and photo",
+      "nameAr": "الملف الشخصي والصورة",
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
+      "priority": "medium",
+      "health": "not-run",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 1,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "e2e/tests/app/a11y-dashboard.spec.ts",
+          "match": "profile window behaves as a dialog",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "GRP-01",
+      "name": "Groups and invitation codes",
+      "nameAr": "الحلقات ورموز الدعوة",
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
+      "priority": "high",
+      "health": "not-run",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 3,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 3
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "Firestore group lifecycle",
+          "outcomes": []
+        },
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "rules keep group invite codes away",
+          "outcomes": []
+        },
+        {
+          "file": "tests/firebase-browser.test.js",
+          "match": "actual browser group journey",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "TCH-01",
+      "name": "Teacher dashboard and students list",
+      "nameAr": "لوحة المعلمة وطالباتها",
+      "roles": [
+        "teacher"
+      ],
+      "priority": "high",
+      "health": "partial",
+      "risk": "none",
+      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "tests": {
+        "referenced": 3,
+        "passed": 1,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 2
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/security.test.js",
+          "match": "teacher can act only as their own teacher identity",
+          "outcomes": [
+            {
+              "name": "teacher can act only as their own teacher identity",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        },
+        {
+          "file": "tests/firebase-browser.test.js",
+          "match": "P1 Chrome revokes teacher data",
+          "outcomes": []
+        },
+        {
+          "file": "e2e/tests/app/a11y-dashboard.spec.ts",
+          "match": "tab has no WCAG 2.2 AA violations",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "ADM-01",
+      "name": "Admin dashboard, users and roles",
+      "nameAr": "لوحة المشرفة والمستخدمون",
+      "roles": [
+        "admin"
+      ],
+      "priority": "high",
+      "health": "not-run",
+      "risk": "medium",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 2,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 2
+      },
+      "openBugs": [
+        {
+          "id": "BUG-007",
+          "severity": "medium",
+          "title": "Last-admin guard is enforced in the UI only"
+        },
+        {
+          "id": "BUG-008",
+          "severity": "low",
+          "title": "Admin analytics & growth tab has no data"
+        }
+      ],
+      "details": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "admin overview uses Firestore activity windows",
+          "outcomes": []
+        },
+        {
+          "file": "tests/firebase-browser.test.js",
+          "match": "admin dashboard renders membership counts",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "ADM-02",
+      "name": "Group creation and student distribution",
+      "nameAr": "إنشاء الحلقات وتوزيع الطالبات",
+      "roles": [
+        "admin"
+      ],
+      "priority": "high",
+      "health": "not-run",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 1,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "membership and request writes cannot bypass",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "ADM-03",
+      "name": "Memorization performance report",
+      "nameAr": "تقرير أداء الحفظ",
+      "roles": [
+        "admin"
+      ],
+      "priority": "medium",
+      "health": "not-run",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 1,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "practice history, teacher profiles, and admin reports",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "ADM-04",
+      "name": "Experience settings and badges",
+      "nameAr": "إعدادات التجربة والأوسمة",
+      "roles": [
+        "admin"
+      ],
+      "priority": "low",
+      "health": "not-run",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 2,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 2
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "UI configuration is readable",
+          "outcomes": []
+        },
+        {
+          "file": "tests/firebase-browser.test.js",
+          "match": "admin controls Community and achievements",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "ADM-05",
+      "name": "Tajweed lab (makharij & sifat)",
+      "nameAr": "مختبر المخارج والصفات",
+      "roles": [
+        "admin"
+      ],
+      "priority": "low",
+      "health": "untested",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 0,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "openBugs": [],
+      "details": []
+    },
+    {
+      "id": "PUB-01",
+      "name": "Landing page and routing",
+      "nameAr": "الصفحة العامة والتنقل",
+      "roles": [
+        "guest"
+      ],
+      "priority": "medium",
+      "health": "not-run",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 2,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 2
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "e2e/tests/public/routes.spec.ts",
+          "match": "",
+          "outcomes": []
+        },
+        {
+          "file": "e2e/tests/public/a11y-landing.spec.ts",
+          "match": "landing page has no WCAG",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "X-01",
+      "name": "Arabic/English localization and RTL/LTR",
+      "nameAr": "اللغتان والاتجاه",
+      "roles": [
+        "guest",
+        "student",
+        "teacher",
+        "admin"
+      ],
+      "priority": "medium",
+      "health": "untested",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 0,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "openBugs": [],
+      "details": []
+    },
+    {
+      "id": "X-02",
+      "name": "Responsive mobile layout and navigation",
+      "nameAr": "تصميم الجوال والتنقل",
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
+      "priority": "high",
+      "health": "not-run",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 1,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 1
+      },
+      "openBugs": [],
+      "details": [
+        {
+          "file": "tests/firebase-browser.test.js",
+          "match": "Chrome mobile navigation, theme persistence",
+          "outcomes": []
+        }
+      ]
+    },
+    {
+      "id": "X-03",
+      "name": "PWA install, offline and updates",
+      "nameAr": "تثبيت التطبيق والعمل دون اتصال",
+      "roles": [
+        "guest",
+        "student"
+      ],
+      "priority": "medium",
+      "health": "untested",
+      "risk": "none",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 0,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "openBugs": [],
+      "details": []
+    },
+    {
+      "id": "X-04",
+      "name": "Native apps (Capacitor Android/iOS)",
+      "nameAr": "تطبيقات الجوال الأصلية",
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
+      "priority": "medium",
+      "health": "untested",
+      "risk": "high",
+      "lastExecuted": null,
+      "tests": {
+        "referenced": 0,
+        "passed": 0,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "openBugs": [
+        {
+          "id": "BUG-004",
+          "severity": "high",
+          "title": "Google sign-in is not supported in the Capacitor apps"
+        },
+        {
+          "id": "BUG-005",
+          "severity": "medium",
+          "title": "Web push does not work inside the Capacitor apps"
+        }
+      ],
+      "details": []
+    },
+    {
+      "id": "SEC-01",
+      "name": "Firestore security rules and API authorization",
+      "nameAr": "قواعد Firestore وصلاحيات الخادم",
+      "roles": [
+        "student",
+        "teacher",
+        "admin"
+      ],
+      "priority": "critical",
+      "health": "passing",
+      "risk": "critical",
+      "lastExecuted": "2026-12-08T18:52:32.080Z",
+      "tests": {
+        "referenced": 3,
+        "passed": 17,
+        "failed": 0,
+        "blocked": 0,
+        "notRun": 0
+      },
+      "openBugs": [
+        {
+          "id": "BUG-001",
+          "severity": "critical",
+          "title": "Gemini API key is shipped in the public JS bundle"
+        },
+        {
+          "id": "BUG-002",
+          "severity": "high",
+          "title": "package-lock.json is out of sync with package.json"
+        },
+        {
+          "id": "BUG-003",
+          "severity": "high",
+          "title": "Old private data remains in git history"
+        }
+      ],
+      "details": [
+        {
+          "file": "tests/security.test.js",
+          "match": "",
+          "outcomes": [
+            {
+              "name": "student has no teacher or admin authority",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "teacher can act only as their own teacher identity",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "admin can administer any teacher scope",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "multi-role account receives every role from roles map",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "teacher group and student relationship is enforced",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "recitation page statistics are isolated per user",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "Firestore rules keep roles and system counters outside self-editable fields",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "Quran activity streak uses the Amman calendar boundary",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "teacher relationship requires canonical active membership and current group ownership",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        },
+        {
+          "file": "tests/api-security.test.js",
+          "match": "",
+          "outcomes": [
+            {
+              "name": "protected teacher, admin, and recitation reads reject anonymous callers",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "public recitation analysis cannot auto-save without authentication",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "audio recitation checks require sign-in (QA MFT-007)",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "public recitation analysis remains available when no save is requested",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "legacy JSON authentication is retired in normal runtime, regardless of asserted identity",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        },
+        {
+          "file": "tests/emulator-safety.test.js",
+          "match": "",
+          "outcomes": [
+            {
+              "name": "emulator configuration fails closed outside isolated tests",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "production server initialization rejects emulator hosts",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            },
+            {
+              "name": "frontend emulator switch requires local emulator mode and excludes production config",
+              "status": "passed",
+              "reason": null,
+              "executedAt": "2026-12-08T18:52:32.080Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # CODE_MAP — خريطة كود محفظ AI
 
 > مولّدة آليًا (AST) + شرح يدوي. اقرأ هذا الملف **قبل** فتح الكود: يكفي غالبًا لمعرفة أين تعدّل.
-> الأسهم حقيقية من الكود (imports / re_exports / calls_api). آخر تحديث: 2026-12-06. إن تغيّر الكود كثيرًا أعد توليدها.
+> الأسهم حقيقية من الكود (imports / re_exports / calls_api). آخر تحديث: 2026-12-08. إن تغيّر الكود كثيرًا أعد توليدها.
 
 ## ملخص المعمارية
 - **العميل**: React 19 + Vite في `src/`. الدخول `src/main.jsx` → `App.jsx` → صفحات/تبويبات. الحالة عبر Contexts (`AuthContext`, `LanguageContext`, `ThemeContext`, `NotificationContext`).
@@ -1029,6 +1029,36 @@ _safarEcosystem، database، Firestore، محرك التسميع_
 - **إن تعطّل:** إحصاءات الصفحة.
 - **انتبه:** lastRecitedAt = أول عنصر؛ يفترض أن القائمة مرتبة تنازليًا مسبقًا.
 - **يستخدمه:** firestoreRecitation.js
+
+## طبقة: نظام الفحص (QA) — `qa/`
+منفصل عن كود التطبيق ولا يستورد منه شيئًا. التفاصيل في `qa/README.md` والتصميم في `qa/ARCHITECTURE.md` (البيانات ملفات JSON في المستودع، واللوحة صفحة منفصلة).
+
+### `qa/registry/features.json`
+- **يفعل:** سجل الميزات (36 ميزة): المعرف، الأدوار، الأولوية، المسارات وتبويبات Dashboard، الملفات، نقاط API، السيناريوهات، روابط الاختبارات (ملف + جزء من اسم الاختبار)، والمشاكل المفتوحة.
+- **انتبه:** openBugs = معرّفات من `qa/bugs/bugs.json` فقط. لا يخزّن الصحة ولا تاريخ آخر تشغيل — تُحسب من `qa/results/`. أي ميزة أو ملف أو نقطة API جديدة تُضاف هنا، و`check-registry` يفشل إن ذُكر شيء غير موجود في الكود.
+
+### `qa/bugs/bugs.json`
+- **يفعل:** سجل المشاكل المركزي (BUG-###): الخطورة والأولوية والحالة، الميزات المتأثرة، خطوات إعادة الإنتاج، المتوقع/الفعلي، الأدلة، السبب المحتمل، الحل المقترح، والتحقق.
+- **انتبه:** fingerprint يمنع التكرار؛ الحالة verified تحتاج تشغيلًا ناجحًا في verification.evidence. أي مشكلة open يجب أن تظهر في openBugs لكل ميزة تذكرها (validate يفحص الاتجاهين).
+
+### `qa/schema/` و`qa/lib/schema.mjs` و`qa/scripts/validate.mjs`
+- **يفعل:** مخططات features/bugs/run، ومدقق JSON Schema مصغّر بلا حزم، وسكربت يتحقق من كل ملفات البيانات والروابط بينها (ميزة↔مشكلة، تكرار المعرفات والبصمات). اختباراته في `qa/tests/schema.test.js`.
+
+### `qa/scripts/check-registry.mjs`
+- **يفعل:** يتحقق أن كل ملف وتبويب ومسار ونقطة API واسم اختبار في السجل موجود فعلًا (نقاط API المسجّلة في حلقة مثل `/admin/${endpoint}` تُقبل بتحذير). يكتب `qa/reports/registry-check.json`.
+
+### `qa/scripts/run-node-tests.mjs`
+- **يفعل:** يشغّل ملفات node:test واحدًا واحدًا بمخرجات TAP ويحفظ نتيجة كل اختبار في `qa/results/<وقت>-<بيئة>.json`. ما لا يبدأ لنقص حزمة = blocked، لا passed ولا failed.
+
+### `qa/scripts/health.mjs`
+- **يفعل:** يجمع السجل مع آخر تشغيل لكل ملف اختبار ويحسب صحة كل ميزة، والخطر (أسوأ مشكلة مفتوحة) بجانبها (passing/partial/failing/blocked/not-run/untested) → `qa/reports/health.json` و`health.md`.
+
+### `qa/dashboard/template.html` و`qa/scripts/build-dashboard.mjs`
+- **يفعل:** يبني `qa/dashboard/index.html` صفحة واحدة مستقلة (RTL، فاتح وداكن) تضمّ البيانات من registry وbugs وhealth.json وresults: العنوان من النتيجة، أرقام رئيسية، خريطة مربعات الميزات (اللون=الصحة، الإطار=الخطر)، جدول بفلاتر (دور، صحة، خطورة، نوع اختبار، بيئة، تاريخ)، تغطية الأدوار، آخر التشغيلات، طبقات الاختبار، الجوال، الوكلاء، المشاكل، وصفحة لكل ميزة عبر #f-ID.
+- **انتبه:** الصفحة لا تحسب أي رقم بنفسها؛ أي رقم جديد يُحسب في health.mjs أو build-dashboard.mjs. شغّل health.mjs قبل build-dashboard. القيم تُدرج عبر esc() دائمًا.
+
+### `.github/workflows/qa.yml`
+- **يفعل:** على كل PR: npm install (لأن package-lock غير متزامن، BUG-002) ثم validate وcheck-registry والاختبارات وhealth وbuild-dashboard ورفع `qa/results` و`qa/reports` كـ artifact وعرض جدول الصحة في ملخص التشغيل. لا يمنع الدمج حاليًا.
 
 ## طبقة: النشر و Service Workers
 _Vercel، PWA، إشعارات الخلفية_
