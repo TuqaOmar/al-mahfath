@@ -22,6 +22,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.10.2",
+    "@capacitor/cli": "^8.5.2",
     "@playwright/test": "^1.63.0",
     "jsdom": "^30.0.1",
     "pptxgenjs": "^4.0.1",
@@ -30,7 +31,6 @@
   },
   "dependencies": {
     "@capacitor/android": "^8.5.2",
-    "@capacitor/cli": "^8.5.2",
     "@capacitor/core": "^8.5.2",
     "@capacitor/ios": "^8.5.2",
     "@capawesome/capacitor-app-update": "^8.1.0",
@@ -49,6 +49,8 @@
     "recharts": "^3.10.1"
   },
   "overrides": {
-    "jwks-rsa": "^3.2.2"
+    "jwks-rsa": "^3.2.2",
+    "@grpc/grpc-js": "^1.14.7",
+    "tar": "^8.1.6"
   }
 }
