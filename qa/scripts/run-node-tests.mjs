@@ -40,6 +40,12 @@ if (command) {
   const run = spawnSync(command, { cwd: root, encoding: 'utf8', shell: true, timeout: 45 * 60 * 1000, maxBuffer: 256 * 1024 * 1024 });
   const out = `${run.stdout || ''}\n${run.stderr || ''}`;
   process.stdout.write(out.split('\n').filter((l) => /^(not )?ok \d+ - /.test(l)).join('\n') + '\n');
+  if (run.status) {
+    // Show the failure diagnostics (indented lines after each "not ok") and the tail of the output.
+    const lines = out.split('\n');
+    const diag = lines.flatMap((l, i) => /^not ok \d+ - /.test(l) ? lines.slice(i, i + 40) : []);
+    console.log('::group::failure details'); console.log([...diag, '--- tail ---', ...lines.slice(-30)].join('\n')); console.log('::endgroup::');
+  }
   const { tests, missing } = parseTap(out);
   const sources = Object.fromEntries(files.map((f) => [f, existsSync(join(root, f)) ? readFileSync(join(root, f), 'utf8') : '']));
   for (const file of files) {

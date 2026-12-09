@@ -44,6 +44,11 @@ const walk = (suite, titles = []) => {
 for (const suite of parsed?.suites || []) walk(suite);
 
 const results = [...byFile].map(([file, tests]) => ({ file, runner: 'playwright', durationMs: Date.now() - started, exitCode: run.status, blockedBy: null, tests }));
+if (!results.length || run.status) {
+  console.log('::group::playwright output (last 60 lines)');
+  console.log(`${run.stdout || ''}\n${run.stderr || ''}`.trim().split('\n').slice(-60).join('\n'));
+  console.log('::endgroup::');
+}
 if (!results.length) {
   const tail = `${run.stdout || ''}\n${run.stderr || ''}`.trim().split('\n').slice(-3).join(' | ').slice(0, 300);
   const missing = /Cannot find (?:package|module)|Executable doesn't exist/.test(tail);

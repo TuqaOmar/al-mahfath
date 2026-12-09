@@ -20,7 +20,14 @@ const tail = (r) => `${r.stdout || ''}\n${r.stderr || ''}`.trim().split('\n').sl
 const buildTests = [];
 let started = Date.now();
 const build = sh('npm', ['run', 'build']);
-buildTests.push({ name: 'vite build succeeds', status: build.status === 0 ? 'passed' : 'failed', ...(build.status ? { reason: tail(build) } : {}) });
+if (build.status !== 0) {
+  // Print the real error so the run log explains the failure.
+  console.log('::group::vite build output (last 60 lines)');
+  console.log(`${build.stdout || ''}\n${build.stderr || ''}`.trim().split('\n').slice(-60).join('\n'));
+  console.log('::endgroup::');
+}
+const firstError = (r) => (`${r.stdout || ''}\n${r.stderr || ''}`.split('\n').find((l) => /error/i.test(l)) || '').trim().slice(0, 300);
+buildTests.push({ name: 'vite build succeeds', status: build.status === 0 ? 'passed' : 'failed', ...(build.status ? { reason: firstError(build) || tail(build) } : {}) });
 const dist = join(root, 'dist');
 const files = (dir) => readdirSync(dir).flatMap((n) => statSync(join(dir, n)).isDirectory() ? files(join(dir, n)) : /\.(m?js|html|json|map)$/.test(n) ? [join(dir, n)] : []);
 if (build.status === 0 && existsSync(dist)) {
