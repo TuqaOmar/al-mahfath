@@ -273,12 +273,12 @@
         "npm audit --omit=dev"
       ],
       "expected": "No high or critical advisories",
-      "actual": "After regenerating the lock file: critical 0, high 5 (was critical 3, high 13 with the old lock)",
+      "actual": "After regenerating the lock file: critical 0, high 5 — @firebase/firestore, @firebase/firestore-compat, @grpc/grpc-js, firebase, tar (fix available for all). Was critical 3, high 13 with the old lock.",
       "evidence": [
-        "https://github.com/TuqaOmar/al-mahfath/actions/runs/48228437616"
+        "https://github.com/TuqaOmar/al-mahfath/actions/runs/48229548389"
       ],
       "suspectedRootCause": "Outdated transitive dependencies",
-      "suggestedFix": "Run npm audit fix, upgrade the packages it can't fix, and re-run the QA workflow",
+      "suggestedFix": "npm audit fix (or bump firebase to the patched release), then re-run the QA workflow",
       "verification": {
         "status": "not-verified",
         "date": null,
@@ -346,9 +346,9 @@
         "Run node scripts/runFirebaseEmulatorTests.mjs --browser"
       ],
       "expected": "All 14 tests in tests/firebase-browser.test.js pass",
-      "actual": "3 pass and 11 fail after two stale selectors were fixed; failures include quran-display-<ayah> not visible on a Mushaf page, analytics-declared-ayahs 0 instead of 1, the teacher 'more' sheet showing the student home item, and later tests failing because earlier ones left state behind",
+      "actual": "4 pass and 10 fail after the stale label and tab selectors were fixed; failures include quran-display-<ayah> not visible on a Mushaf page, analytics-declared-ayahs 0 instead of 1, the teacher 'more' sheet showing the student home item, and later tests failing because earlier ones left state behind",
       "evidence": [
-        "https://github.com/TuqaOmar/al-mahfath/actions/runs/48228437616"
+        "https://github.com/TuqaOmar/al-mahfath/actions/runs/48229548389"
       ],
       "suspectedRootCause": "The suite was written before the Mushaf page view, the role=dialog/tab profile and other UI changes; some failures may be real regressions and need checking one by one",
       "suggestedFix": "Phase 7: go through each failing test, decide test-out-of-date vs app regression, and make tests independent of each other",

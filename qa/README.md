@@ -115,3 +115,26 @@ Feature health after the GitHub run: 5 passing · 8 partial · 15 not-run · 8 u
 - Built from 3 runs, 36 features, and 8 bugs.
 - The page script passed a syntax check and ran in Node with a minimal stand-in for the page: it filled 36 table rows, the 36 tiles, and a feature page with no errors.
 - **Not checked visually in a browser:** the browser here isn't signed in to Claude. A published copy is in Claude for viewing.
+
+## Fixes and wiring (2026-12-09, PR #22)
+
+**Fixed bugs:** BUG-002 (lock file regenerated on Linux), BUG-006 (teacher notification), BUG-007 (last-admin protection on the server and in the rules), and BUG-008 (12-week growth table). The code part of BUG-001 is done; the key itself still has to be revoked and removed from Vercel.
+
+**Test layers now wired into the workflow:** build plus the bundle secret scan, npm audit, the Firebase Emulator (API and rules), the Emulator in a real browser, and Playwright against a local server.
+
+**Last run ([48229548389](https://github.com/TuqaOmar/al-mahfath/actions/runs/48229548389)): 99 passed, 12 failed.**
+
+| Layer | Result |
+| --- | --- |
+| node:test | 49/49 passed |
+| Build and bundle secrets | 3/3 passed |
+| Firebase Emulator | 28/28 passed, including the new tests for 006, 007 and 008 |
+| Playwright | 12/12 passed (desktop and mobile) |
+| npm audit | Failed: 5 high (BUG-009) |
+| Emulator in the browser | 4/14 passed; the suite is out of date with the UI (BUG-011) |
+
+**New bugs found:**
+
+- BUG-009: npm audit reports 5 high-severity advisories.
+- BUG-010: the Capacitor app sends its server requests to its own localhost instead of the site.
+- BUG-011: the browser test suite is out of date with the UI.

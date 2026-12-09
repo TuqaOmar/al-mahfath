@@ -1055,6 +1055,10 @@ _safarEcosystem، database، Firestore، محرك التسميع_
 ### `qa/scripts/run-node-tests.mjs`
 - **يفعل:** يشغّل ملفات node:test واحدًا واحدًا بمخرجات TAP ويحفظ نتيجة كل اختبار في `qa/results/<وقت>-<بيئة>.json`. ما لا يبدأ لنقص حزمة = blocked، لا passed ولا failed.
 
+### `qa/lib/tap.mjs` و`qa/scripts/run-checks.mjs` و`qa/scripts/run-playwright.mjs`
+- **يفعل:** tap.mjs يحلل مخرجات node:test (TAP). run-node-tests يقبل `--command --files --runner` لتشغيل أمر واحد يغطي عدة ملفات (Emulator) ويوزّع الاختبارات على الملفات حسب عنوانها. run-checks: `vite build` + فحص الحزمة من متغيرات VITE_ السرية ومفاتيح API غير مفتاح Firebase العام + `npm audit --omit=dev` (يسمّي الحزم). run-playwright: يشغّل Playwright بمخرجات JSON ويسجّل كل اختبار لكل مشروع (سطح مكتب/جوال) مع مرفقات الفشل.
+- **انتبه:** عند الفشل تطبع السكربتات التفاصيل في سجل GitHub. اختبارات Playwright في الـ workflow تعمل على خادم محلي (BASE_URL=http://localhost:3000) لا على الموقع المنشور.
+
 ### `qa/scripts/health.mjs`
 - **يفعل:** يجمع السجل مع آخر تشغيل لكل ملف اختبار ويحسب صحة كل ميزة، والخطر (أسوأ مشكلة مفتوحة) بجانبها (passing/partial/failing/blocked/not-run/untested) → `qa/reports/health.json` و`health.md`.
 
@@ -1063,7 +1067,7 @@ _safarEcosystem، database، Firestore، محرك التسميع_
 - **انتبه:** الصفحة لا تحسب أي رقم بنفسها؛ أي رقم جديد يُحسب في health.mjs أو build-dashboard.mjs. شغّل health.mjs قبل build-dashboard. القيم تُدرج عبر esc() دائمًا.
 
 ### `.github/workflows/qa.yml`
-- **يفعل:** على كل PR: npm install (لأن package-lock غير متزامن، BUG-002) ثم validate وcheck-registry والاختبارات وhealth وbuild-dashboard ورفع `qa/results` و`qa/reports` كـ artifact وعرض جدول الصحة في ملخص التشغيل. لا يمنع الدمج حاليًا.
+- **يفعل:** على كل PR: npm ci ثم validate وcheck-registry وnode:test وrun-checks (بناء + أسرار + audit) وFirebase Emulator (API والقواعد) وEmulator في متصفح حقيقي وPlaywright محليًا، ثم health وbuild-dashboard. كل خطوات الاختبار continue-on-error فلا يمنع الدمج بعد. ورفع `qa/results` و`qa/reports` كـ artifact وعرض جدول الصحة في ملخص التشغيل. لا يمنع الدمج حاليًا.
 
 ## طبقة: النشر و Service Workers
 _Vercel، PWA، إشعارات الخلفية_

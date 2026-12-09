@@ -1,0 +1,104 @@
+{
+  "executedAt": "2026-12-09T04:41:22.567Z",
+  "environment": "github-actions",
+  "node": "v22.23.5",
+  "commit": "a2cc31f",
+  "results": [
+    {
+      "file": "tests/emulator-safety.test.js",
+      "runner": "firebase-emulator",
+      "durationMs": 234717,
+      "exitCode": 1,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "emulator configuration fails closed outside isolated tests",
+          "status": "passed"
+        },
+        {
+          "name": "production server initialization rejects emulator hosts",
+          "status": "passed"
+        },
+        {
+          "name": "frontend emulator switch requires local emulator mode and excludes production config",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "file": "tests/firebase-browser.test.js",
+      "runner": "firebase-emulator",
+      "durationMs": 234717,
+      "exitCode": 1,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "actual browser group journey: roles, groups, join, reload, transfer, logout, leave, approval",
+          "status": "passed"
+        },
+        {
+          "name": "browser practice attempts persist once and show real teacher/admin counts, zero and failure states",
+          "status": "failed",
+          "reason": "-"
+        },
+        {
+          "name": "browser roles, Firestore community notifications, and Storage profile photo journeys",
+          "status": "failed",
+          "reason": "-"
+        },
+        {
+          "name": "student plan and recorded ayah progress persist and reach teacher and admin without XP",
+          "status": "failed",
+          "reason": "-"
+        },
+        {
+          "name": "admin controls Community and achievements visibility, order, and badge display data",
+          "status": "failed",
+          "reason": "-"
+        },
+        {
+          "name": "admin dashboard renders membership counts and real activity metrics including empty data",
+          "status": "passed"
+        },
+        {
+          "name": "student analytics and teacher dashboard render scoped real metrics after refresh",
+          "status": "failed",
+          "reason": "-"
+        },
+        {
+          "name": "P0 Chrome chat ownership, persisted reload/login, failed delete/send and fortress service roundtrip",
+          "status": "failed",
+          "reason": "-"
+        },
+        {
+          "name": "P1 Chrome self declarations persist without approved counts and failed saves keep prior state",
+          "status": "failed",
+          "reason": "-"
+        },
+        {
+          "name": "P1 Chrome revokes teacher data after transfer, leave and failed requests; group roster is scoped",
+          "status": "passed"
+        },
+        {
+          "name": "Chrome fortress drafts, plan generation and all completion views preserve confirmed saves on failure and retry",
+          "status": "failed",
+          "reason": "\"Cannot read properties of undefined (reading 'lastJuzReached')\""
+        },
+        {
+          "name": "Chrome quiz saves, profile refresh failures and dismiss-only reminders report persistence truthfully",
+          "status": "failed",
+          "reason": "-"
+        },
+        {
+          "name": "Chrome mobile navigation, theme persistence, and viewport fit",
+          "status": "passed"
+        },
+        {
+          "name": "multi-role account can open both home pages and Quran map uses a wide laptop layout",
+          "status": "failed",
+          "reason": "-"
+        }
+      ]
+    }
+  ]
+}
