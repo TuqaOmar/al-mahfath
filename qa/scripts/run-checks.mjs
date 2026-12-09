@@ -51,10 +51,14 @@ started = Date.now();
 const audit = sh('npm', ['audit', '--omit=dev', '--json']);
 let auditTest;
 try {
-  const v = JSON.parse(audit.stdout).metadata.vulnerabilities;
+  const report = JSON.parse(audit.stdout);
+  const v = report.metadata.vulnerabilities;
   const serious = (v.high || 0) + (v.critical || 0);
+  // Name the packages so the bug can say what to upgrade.
+  const worst = Object.values(report.vulnerabilities || {}).filter((x) => ['high', 'critical'].includes(x.severity))
+    .map((x) => `${x.name} (${x.severity}${x.fixAvailable ? ', fix available' : ''})`);
   auditTest = { name: 'no high or critical advisories in production dependencies', status: serious ? 'failed' : 'passed',
-    reason: `critical ${v.critical || 0}, high ${v.high || 0}, moderate ${v.moderate || 0}, low ${v.low || 0}` };
+    reason: `critical ${v.critical || 0}, high ${v.high || 0}, moderate ${v.moderate || 0}, low ${v.low || 0}${worst.length ? ': ' + worst.join(', ') : ''}`.slice(0, 600) };
 } catch {
   auditTest = { name: 'no high or critical advisories in production dependencies', status: 'blocked', reason: tail(audit) || 'npm audit gave no JSON' };
 }

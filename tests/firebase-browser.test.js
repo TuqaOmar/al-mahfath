@@ -280,7 +280,7 @@ test('browser practice attempts persist once and show real teacher/admin counts,
   const admin = pages.admin;
   assert.equal((await db.doc(`users/${uids.applicant}`).get()).data().streak, 0, 'sign-in and membership activity do not count');
   await teacher.getByText(names.applicant, { exact: true }).click();
-  await teacher.getByRole('button', { name: 'التسميع والأداء', exact: true }).click();
+  await teacher.getByRole('tab', { name: 'التسميع والأداء', exact: true }).click();
   await expect(teacher.getByTestId('student-practice-count')).toHaveText('0');
   await expect(teacher.getByTestId('student-practice-average')).toHaveText('—');
   await expect(teacher.getByTestId('student-practice-empty')).toBeVisible();
@@ -355,7 +355,7 @@ test('browser practice attempts persist once and show real teacher/admin counts,
   await refresh(teacher);
   await teacherRoster(teacher);
   await teacher.getByText(names.applicant, { exact: true }).click();
-  await teacher.getByRole('button', { name: 'التسميع والأداء', exact: true }).click();
+  await teacher.getByRole('tab', { name: 'التسميع والأداء', exact: true }).click();
   await expect(teacher.getByTestId('student-practice-count')).toHaveText('1');
   await expect(teacher.getByTestId('student-practice-average')).toHaveText('0%');
   await expect(teacher.getByTestId(`student-practice-${saved.id}`)).toBeVisible();
@@ -856,7 +856,7 @@ test('P1 Chrome self declarations persist without approved counts and failed sav
   await teacherRoster(teacher);
   await teacher.getByText(names.applicant, { exact: true }).click();
   await expect(teacher.getByTestId('teacher-approved-pages')).toHaveText('غير متاح');
-  await teacher.getByRole('button', { name: 'التسميع والأداء', exact: true }).click();
+  await teacher.getByRole('tab', { name: 'التسميع والأداء', exact: true }).click();
   const record = db.doc(`users/${uids.applicant}/recitation_sessions/dashboard-one`);
   await teacher.route('**/sessions/dashboard-one/review', route => route.fulfill({ status: 503, contentType: 'application/json', body: JSON.stringify({ success: false, message: 'Injected P1 review failure' }) }));
   await teacher.getByTestId('approve-session-dashboard-one').click();
@@ -865,7 +865,7 @@ test('P1 Chrome self declarations persist without approved counts and failed sav
   await expect(teacher.getByTestId('teacher-approved-pages')).toHaveCount(0);
   await teacher.unroute('**/sessions/dashboard-one/review');
   await teacher.getByTestId('teacher-profile-refresh').click();
-  await teacher.getByRole('button', { name: 'التسميع والأداء', exact: true }).click();
+  await teacher.getByRole('tab', { name: 'التسميع والأداء', exact: true }).click();
   await teacher.getByTestId('approve-session-dashboard-one').click();
   await expect.poll(async () => (await record.get()).data()?.reviewStatus).toBe('approved');
   assert.equal((await record.get()).data().reviewedBy, uids.teacher1);
@@ -873,7 +873,7 @@ test('P1 Chrome self declarations persist without approved counts and failed sav
   await teacherRoster(teacher);
   await teacher.getByText(names.applicant, { exact: true }).click();
   await expect(teacher.getByTestId('teacher-approved-pages')).toHaveText('غير متاح');
-  await teacher.getByRole('button', { name: 'التسميع والأداء', exact: true }).click();
+  await teacher.getByRole('tab', { name: 'التسميع والأداء', exact: true }).click();
   await expect(teacher.getByTestId('session-review-dashboard-one')).toHaveText('مراجعة تدريب مقبولة من المعلم');
   assert.equal((await db.doc(`users/${uids.applicant}`).get()).data().memorizedPagesCount, 77);
   assert.equal((await db.doc(`users/${uids.applicant}`).get()).data().xp, original.xp);
