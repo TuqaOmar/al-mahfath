@@ -88,7 +88,8 @@
       ],
       "tests": [],
       "openBugs": [
-        "BUG-004"
+        "BUG-004",
+        "BUG-010"
       ]
     },
     {
@@ -467,9 +468,7 @@
           "match": "trusted Quran references, assigned review"
         }
       ],
-      "openBugs": [
-        "BUG-006"
-      ]
+      "openBugs": []
     },
     {
       "id": "MAP-01",
@@ -891,7 +890,7 @@
       ],
       "openBugs": [
         "BUG-005",
-        "BUG-006"
+        "BUG-010"
       ]
     },
     {
@@ -1093,10 +1092,7 @@
           "match": "BUG-007"
         }
       ],
-      "openBugs": [
-        "BUG-007",
-        "BUG-008"
-      ]
+      "openBugs": []
     },
     {
       "id": "ADM-02",
@@ -1410,7 +1406,8 @@
       "tests": [],
       "openBugs": [
         "BUG-004",
-        "BUG-005"
+        "BUG-005",
+        "BUG-010"
       ]
     },
     {
@@ -1467,8 +1464,8 @@
       ],
       "openBugs": [
         "BUG-001",
-        "BUG-002",
-        "BUG-003"
+        "BUG-003",
+        "BUG-009"
       ]
     }
   ]

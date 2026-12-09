@@ -1,0 +1,46 @@
+{
+  "executedAt": "2026-12-09T04:01:31.426Z",
+  "environment": "github-actions",
+  "node": "v22.23.5",
+  "commit": "bffa76a",
+  "results": [
+    {
+      "file": "qa/scripts/run-checks.mjs",
+      "runner": "build",
+      "durationMs": 205,
+      "exitCode": 1,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "vite build succeeds",
+          "status": "failed",
+          "reason": "} |  | Node.js v22.23.5"
+        },
+        {
+          "name": "bundle contains no secret-looking VITE_ variables",
+          "status": "blocked",
+          "reason": "build failed"
+        },
+        {
+          "name": "bundle contains no API key other than the public Firebase web key",
+          "status": "blocked",
+          "reason": "build failed"
+        }
+      ]
+    },
+    {
+      "file": "qa/scripts/run-checks.mjs",
+      "runner": "npm-audit",
+      "durationMs": 9952,
+      "exitCode": 1,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "no high or critical advisories in production dependencies",
+          "status": "failed",
+          "reason": "critical 3, high 13, moderate 11, low 0"
+        }
+      ]
+    }
+  ]
+}

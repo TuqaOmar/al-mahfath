@@ -29,15 +29,9 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      # package-lock.json was out of sync (BUG-002), so `npm ci` failed. `npm install` repairs it;
-      # if it changed, the regenerated file is printed so it can be committed.
+      # package-lock.json is in sync again (BUG-002 fixed), so install exactly what it pins.
       - name: Install dependencies
-        run: |
-          npm install --no-audit --no-fund
-          if ! git diff --quiet -- package-lock.json; then
-            echo "::warning::package-lock.json was out of sync; regenerated copy printed below"
-            echo "::group::regenerated package-lock.json"; echo "QA_LOCK_BEGIN"; cat package-lock.json; echo "QA_LOCK_END"; echo "::endgroup::"
-          fi
+        run: npm ci --no-audit --no-fund
 
       - name: QA data files are valid
         run: node qa/scripts/validate.mjs

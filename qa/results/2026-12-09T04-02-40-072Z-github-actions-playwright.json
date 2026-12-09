@@ -1,0 +1,22 @@
+{
+  "executedAt": "2026-12-09T04:02:40.072Z",
+  "environment": "github-actions",
+  "node": "v22.23.5",
+  "commit": "bffa76a",
+  "results": [
+    {
+      "file": "e2e",
+      "runner": "playwright",
+      "durationMs": 1538,
+      "exitCode": 1,
+      "blockedBy": null,
+      "tests": [
+        {
+          "name": "e2e",
+          "status": "failed",
+          "reason": "[WebServer] } | [WebServer]  | [WebServer] Node.js v22.23.5"
+        }
+      ]
+    }
+  ]
+}
