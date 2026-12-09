@@ -1411,6 +1411,10 @@
         {
           "file": "qa/scripts/run-checks.mjs",
           "match": "android debug build compiles"
+        },
+        {
+          "file": "e2e/tests/public/native-api.spec.ts",
+          "match": ""
         }
       ],
       "openBugs": [
