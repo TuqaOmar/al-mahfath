@@ -284,7 +284,7 @@
       "verification": {
         "status": "verified-fixed",
         "date": "2026-12-09",
-        "evidence": "npm audit --omit=dev: 0 vulnerabilities (Claude sandbox, run-checks)"
+        "evidence": "https://github.com/TuqaOmar/al-mahfath/actions/runs/48387432341 (npm audit --omit=dev: 0)"
       },
       "fixedIn": "PR #22"
     },
@@ -319,7 +319,7 @@
       "verification": {
         "status": "not-verified",
         "date": null,
-        "evidence": null
+        "evidence": "https://github.com/TuqaOmar/al-mahfath/actions/runs/48387432341 (Android debug build compiles; not run on a device)"
       },
       "fixedIn": "PR #23 (code)"
     },
@@ -354,12 +354,12 @@
       "evidence": [
         "https://github.com/TuqaOmar/al-mahfath/actions/runs/48229548389"
       ],
-      "suspectedRootCause": "Test 5 assumed the daily session opens on page 2; it now opens on the next undeclared page. Every later test depended on test 5 and failed with it. Test 17 expected teachers not to see the student home in More, but navigation.js keeps it on purpose.",
+      "suspectedRootCause": "Test 5 assumed the daily session opens on page 2; it now opens on the next undeclared page. Every later test depended on test 5 and failed with it. Test 17 expected teachers not to see the student home in More, but navigation.js keeps it on purpose. Logout also returned before Firebase finished signing out, which made later logins flaky.",
       "suggestedFix": "Phase 7: go through each failing test, decide test-out-of-date vs app regression, and make tests independent of each other",
       "verification": {
-        "status": "not-verified",
-        "date": null,
-        "evidence": null
+        "status": "verified-fixed",
+        "date": "2026-12-09",
+        "evidence": "https://github.com/TuqaOmar/al-mahfath/actions/runs/48387432341 (firebase-browser 14/14)"
       },
       "fixedIn": "PR #22"
     }

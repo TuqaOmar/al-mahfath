@@ -138,3 +138,19 @@ Feature health after the GitHub run: 5 passing · 8 partial · 15 not-run · 8 u
 - BUG-009: npm audit reports 5 high-severity advisories.
 - BUG-010: the Capacitor app sends its server requests to its own localhost instead of the site.
 - BUG-011: the browser test suite is out of date with the UI.
+
+## The remaining bugs (2026-12-09, PRs #22 and #23)
+
+**Last run ([48387432341](https://github.com/TuqaOmar/al-mahfath/actions/runs/48387432341)): 111 passed, 0 failed.** Every layer is green, including the Android build and all 14 browser tests.
+
+| Bug | Status |
+| --- | --- |
+| BUG-009 vulnerabilities | Fixed: production audit is 0. Overrides for `@grpc/grpc-js` and `tar`, and `@capacitor/cli` is now a devDependency |
+| BUG-011 browser tests | Fixed: 14/14. Test 5 assumed page 2 and everything after it failed with it; logout didn't wait for sign-out |
+| BUG-010 the app's API | Code done (`nativeApi.js`); not tried on a device |
+| BUG-004 Google in the app | Code done; still needs `google-services.json` and the SHA-1 fingerprint |
+| BUG-005 notifications in the app | Code done for Android; still needs `google-services.json` |
+| BUG-001 Gemini key | Code done; the key itself still has to be revoked and removed from Vercel |
+| BUG-003 git history | Waiting for the owner's decision |
+
+`health.mjs`: a whole-suite failure (for example, a web server that never started) is now superseded by any later run of the same runner.

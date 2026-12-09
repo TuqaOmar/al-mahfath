@@ -20,7 +20,16 @@ const runs = existsSync(dir)
 // keeps no stale "blocked" entry).
 const latestByFile = new Map();
 // Keyed by file + runner: one file can carry several checks (run-checks.mjs: build and npm-audit).
-for (const run of runs) for (const r of run.results) latestByFile.set(`${r.file}\u0000${r.runner}`, { run, r });
+for (const run of runs) {
+  // A whole-suite failure (one entry named after the suite, e.g. Playwright's web server never
+  // started) is superseded by any later run of the same runner, even if that run reports per file.
+  for (const runner of new Set(run.results.map((r) => r.runner))) {
+    for (const [key, { r }] of latestByFile) {
+      if (r.runner === runner && r.tests.length === 1 && r.tests[0].name === r.file && !run.results.some((x) => x.file === r.file)) latestByFile.delete(key);
+    }
+  }
+  for (const r of run.results) latestByFile.set(`${r.file}\u0000${r.runner}`, { run, r });
+}
 const outcomes = [...latestByFile.values()].flatMap(({ run, r }) => r.tests.map((t) => ({
   file: r.file, name: t.name, status: t.status, reason: t.reason || r.blockedBy || null,
   executedAt: run.executedAt, environment: run.environment, commit: run.commit
