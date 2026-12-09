@@ -49,6 +49,9 @@ async function chooseRole(page, role) {
 async function logout(page) {
   await page.locator('#quick-settings-trigger-btn').click();
   await page.locator('#menu-logout-btn').click();
+  // Wait until Firebase has actually signed out (the landing page offers sign-up again);
+  // otherwise the next login() can reach the landing page while it still shows "dashboard".
+  await expect(page.getByRole('button', { name: 'ابدأ الآن', exact: true })).toBeVisible({ timeout: 15000 });
 }
 // Account refresh lives in the same settings menu.
 async function refreshAccount(page) {
