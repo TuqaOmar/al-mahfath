@@ -133,7 +133,8 @@ test.before(async () => {
 if (process.env.QA_DEBUG_DOM === '1') {
   test.afterEach(async () => {
     for (const [key, page] of Object.entries(pages)) {
-      const text = (await page.locator('body').innerText({ timeout: 2000 }).catch(() => '')).replace(/\s+/g, ' ').slice(0, 700);
+      const main = (await page.locator('#main-content').count()) ? page.locator('#main-content') : page.locator('body');
+      const text = (await main.innerText({ timeout: 2000 }).catch(() => '')).replace(/\s+/g, ' ').slice(0, 900);
       console.log(`DEBUG DOM ${key} ${page.url()} :: ${text}`);
     }
   });
@@ -298,6 +299,9 @@ test('browser practice attempts persist once and show real teacher/admin counts,
   await expect(admin.getByTestId('performance-totalRecitationSessions')).toHaveText('٠');
   await expect(admin.getByTestId('performance-averageAccuracy')).toHaveText('غير متاح');
   await student.getByRole('button', { name: 'ابدأ التسميع والقراءة الآن', exact: true }).click();
+  // The session now opens at the student's next undeclared page (page 1 here); this test checks page 2.
+  await student.locator('#mushaf-page-input').fill('2');
+  await student.locator('#mushaf-page-input').press('Enter');
   const referenceResponse = await api('applicant', '/quran/reference/page/2');
   assert.equal(referenceResponse.status, 200);
   const referencePage = await referenceResponse.json();
@@ -414,6 +418,8 @@ test('browser practice attempts persist once and show real teacher/admin counts,
   await expect(student.getByTestId(`notification-${teacherNoteNotification.id}`)).toContainText('واصل المراجعة اليومية');
   await student.getByRole('button', { name: 'فتح مركز الإشعارات', exact: true }).click();
   await student.getByRole('button', { name: 'ابدأ التسميع والقراءة الآن', exact: true }).click();
+  await student.locator('#mushaf-page-input').fill('2');
+  await student.locator('#mushaf-page-input').press('Enter');
   await expect.poll(async () => (await db.doc(`users/${uids.applicant}/page_progress/2`).get()).data()?.totalAttempts).toBe(2);
   await expect(student.getByText('(أعلى نتيجة: 100% • المحاولات: محاولتان)', { exact: true })).toBeVisible();
   await checkpoint(student, '12-practice-after-sign-in');
