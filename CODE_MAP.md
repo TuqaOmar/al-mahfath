@@ -111,8 +111,8 @@ _سياقات، Firebase، api، ترجمة، عناصر UI عامة — يست�
 - **لماذا:** مكان واحد لكل ما 'ينبّه' المستخدم، لأن التذكير والاحتفال والإشعار يتشاركون إعداد الصوت.
 - **متى:** يُحمَّل بعد AuthProvider؛ يجلب إشعارات الخادم عند تغير المستخدم؛ مؤقت التذكير يعمل طالما التطبيق مفتوح.
 - **إن تعطّل:** NotificationCenter وReviewReminderAlert وCelebrationOverlay وDashboard وكل من يستدعي notifyAndCelebrate.
-- **انتبه:** التذكير يعمل فقط والتطبيق مفتوح (setInterval في المتصفح) — لا يوجد جدولة من الخادم. | lastTriggeredDate تاريخ محلي (localDateKey) مثل وقت التذكير — لا تستخدم toISOString (UTC). | markAllAsRead وclearAll يستدعيان الخادم فقط إن وُجدت إشعارات خادم متأثرة، فالمحلية تُعلَّم/تُمسح حتى دون اتصال. | الإشعارات المحلية تضيع عند تحديث الصفحة.
-- **يستخدم:** AuthContext.jsx, api.js, firebase.js, community.js
+- **انتبه:** التنبيه داخل التطبيق يعمل والتطبيق مفتوح (setInterval)، والتذكير نفسه يُرسل أيضًا كإشعار دفع من الخادم: كل تغيير في enabled/time/focusArea يُحفظ بعد 800ms عبر PUT /api/notifications/reminder (enabled يُرسل true فقط إن كان الإذن ممنوحًا أو على تطبيق أصلي). حين ينجح الحفظ (serverReminderRef) لا يعرض الجهاز إشعار المتصفح المحلي حتى لا يتكرر (التجربة isTest تعرضه دائمًا). | lastTriggeredDate تاريخ محلي (localDateKey) مثل وقت التذكير — لا تستخدم toISOString (UTC). | markAllAsRead وclearAll يستدعيان الخادم فقط إن وُجدت إشعارات خادم متأثرة، فالمحلية تُعلَّم/تُمسح حتى دون اتصال. | الإشعارات المحلية تضيع عند تحديث الصفحة.
+- **يستخدم:** AuthContext.jsx, api.js, firebase.js, community.js, utils/platform.js
 - **يستخدمه:** CelebrationOverlay.jsx, FiveFortressesVisualMap.jsx, MindMapsView.jsx, NotificationCenter.jsx, QuranMapPage.jsx, ReviewReminderAlert.jsx, SimplifiedFortressPlan.jsx, main.jsx, Dashboard.jsx, OnboardingWizard.jsx
 
 ### `src/context/ThemeContext.jsx`
@@ -934,12 +934,12 @@ _Express index، routes، middleware، صلاحيات_
 - **يستخدمه:** fortressPlanPersistence.js, server/index.js
 
 ### `server/routes/community.js`
-- **يفعل:** ترتيب المجتمع (GET /community/leaderboard: أعلى 10 طلاب بالـ xp — يستبعد المعلمين والمشرفين ويعيد فقط name/photoURL/xp/streak/rank/isMe، مع صف المستخدم إن لم يكن ضمنهم). منشورات المجتمع في Firestore (community_posts): قائمة آخر 100، إنشاء (مع إخفاء الهوية)، تعديل/حذف للمالك أو المشرف (الحذف يمسح التعليقات والإعجابات وإشعارات صاحب المنشور المرتبطة)، إعجاب toggle، تعليق، حذف تعليق (لكاتبه أو المشرف، ينقص commentsCount ويحذف إشعاره). وإشعارات المستخدم: تسجيل توكن الدفع (POST /notifications/register-token)، قائمة، تعليم كمقروء، الكل كمقروء، حذف واحد/الكل. الإعجاب والتعليق ينشئان إشعارًا لصاحب المنشور داخل transaction، ثم يرسلان إشعار دفع عبر sendPush بعد نجاحها.
+- **يفعل:** ترتيب المجتمع (GET /community/leaderboard: أعلى 10 طلاب بالـ xp — يستبعد المعلمين والمشرفين ويعيد فقط name/photoURL/xp/streak/rank/isMe، مع صف المستخدم إن لم يكن ضمنهم). منشورات المجتمع في Firestore (community_posts): قائمة آخر 100، إنشاء (مع إخفاء الهوية)، تعديل/حذف للمالك أو المشرف (الحذف يمسح التعليقات والإعجابات وإشعارات صاحب المنشور المرتبطة)، إعجاب toggle، تعليق، حذف تعليق (لكاتبه أو المشرف، ينقص commentsCount ويحذف إشعاره). وإشعارات المستخدم: تسجيل توكن الدفع (POST /notifications/register-token)، حفظ وقت تذكير المراجعة (PUT /notifications/reminder → reviewReminders.js)، ومسار المجدول POST /cron/review-reminders (بلا requireAuth؛ يتطلب Authorization: Bearer CRON_SECRET، و503 إن لم يُضبط CRON_SECRET)، قائمة، تعليم كمقروء، الكل كمقروء، حذف واحد/الكل. الإعجاب والتعليق ينشئان إشعارًا لصاحب المنشور داخل transaction، ثم يرسلان إشعار دفع عبر sendPush بعد نجاحها.
 - **لماذا:** الكتابة تمر عبر الخادم (Admin SDK) لا من العميل مباشرة لضمان عدّاد الإعجابات والتعليقات وإنشاء الإشعار ذريًا.
 - **متى:** عند فتح تبويب المجتمع ومركز الإشعارات، وعند كل تفاعل.
 - **إن تعطّل:** Community.jsx وNotificationContext (وبالتالي NotificationCenter وجرس الإشعارات).
 - **انتبه:** لا تستخدم collectionGroup('notifications') — تحتاج فهرس collection-group غير موجود فيفشل الطلب بـ 503. | الترتيب يقرأ أعلى 50 مستخدمًا بالـ xp ثم يستبعد الطاقم — إن كان في الخمسين الأوائل أكثر من 40 معلمًا/مشرفًا تقصر القائمة. | serializePost يقرأ كل التعليقات + إعجاب المشاهد لكل منشور (حتى 100 منشور × 2 قراءة) في كل تحميل.
-- **يستخدم:** auth.js, accessControl.js, pushNotifications.js
+- **يستخدم:** auth.js, accessControl.js, pushNotifications.js, reviewReminders.js
 - **يستخدمه:** server/index.js, Community.jsx, NotificationContext.jsx, firebase.js, AdminCommunityView.jsx
 
 ### `server/routes/groups.js`
@@ -965,9 +965,18 @@ _Express index، routes، middleware، صلاحيات_
 - **لماذا:** التوكنات في مجموعة خاصة بالخادم لا في users/{uid} حتى لا تتسرب عبر publicUser، وحتى ينتقل الجهاز للحساب الجديد إن بدّل المستخدم حسابه.
 - **متى:** التسجيل عند الدخول/تفعيل الإشعارات؛ الإرسال بعد إعجاب، تعليق، أو ملاحظة معلم.
 - **إن تعطّل:** لا إشعارات دفع؛ الإشعارات داخل التطبيق تبقى تعمل.
-- **انتبه:** sendPush لا يرمي أبدًا (يسجل تحذيرًا فقط). | يحتاج اعتماد Firebase Admin حقيقي (FIREBASE_SERVICE_ACCOUNT_JSON) وتفعيل Cloud Messaging API في المشروع. | الحمولة notification + data {url, tag} يعرضها sw.js بنفسه. | تذكير المراجعة اليومي ما زال محليًا فقط ولا يُرسل من الخادم.
+- **انتبه:** sendPush لا يرمي أبدًا (يسجل تحذيرًا فقط). | يحتاج اعتماد Firebase Admin حقيقي (FIREBASE_SERVICE_ACCOUNT_JSON) وتفعيل Cloud Messaging API في المشروع. | الحمولة notification + data {url, tag} يعرضها sw.js بنفسه. | تذكير المراجعة اليومي يُرسل من reviewReminders.js.
 - **يستخدم:** auth.js
-- **يستخدمه:** community.js, groups.js
+- **يستخدمه:** community.js, groups.js, reviewReminders.js
+
+### `server/reviewReminders.js`
+- **يفعل:** تذكير المراجعة اليومي كإشعار دفع يصل والتطبيق مغلق. saveReminderSchedule يحفظ reminderSchedules/{uid} = {uid, enabled, time 'HH:MM' بتوقيت عمّان, focusArea}. sendDueReminders يقرأ الجداول المفعّلة ويرسل لكل من حان وقته اليوم (من وقته حتى 120 دقيقة بعده) مرة واحدة: يكتب lastSentDate داخل transaction قبل sendPush فلا يرسل تشغيلان متزامنان مرتين. ammanClock يحسب التاريخ والدقيقة بتوقيت Asia/Amman. cronAuthorized يقارن Bearer CRON_SECRET بـ timingSafeEqual.
+- **لماذا:** التذكير القديم كان setInterval داخل المتصفح فلا يعمل إلا والتطبيق مفتوح.
+- **متى:** كل 30 دقيقة من .github/workflows/review-reminders.yml؛ والحفظ عند تغيير إعدادات التذكير.
+- **إن تعطّل:** لا يصل تذكير الدفع؛ التنبيه داخل التطبيق يبقى.
+- **انتبه:** يحتاج CRON_SECRET على Vercel وسرًّا بنفس القيمة في GitHub (CRON_SECRET). | reminderSchedules للخادم فقط (القاعدة العامة تمنع القراءة والكتابة). | دقة الوقت حتى 30 دقيقة، وGitHub قد يؤخر الجدولة. | اختبارات: tests/review-reminders.test.js وtest المحاكي 'daily review reminder'.
+- **يستخدم:** pushNotifications.js
+- **يستخدمه:** community.js
 
 ## طبقة: الخادم: المنطق والتخزين
 _safarEcosystem، database، Firestore، محرك التسميع_
@@ -1015,7 +1024,7 @@ _safarEcosystem، database، Firestore، محرك التسميع_
 - **يستخدمه:** firestoreRecitation.js, server/index.js
 
 ### `server/accountDeletion.js`
-- **يفعل:** deleteAccountData(db, uid): يحذف منشورات المستخدم في المجتمع (recursiveDelete)، تعليقاته وإعجاباته على منشورات الآخرين (مع إنقاص العدادات)، يعطّل حلقاته كمعلمة (active=false)، يحذف memberships/{uid} وenrollmentRequests/{uid} وusers/{uid} بكل مجموعاته الفرعية، صور avatars/{uid}/ من Storage، ثم حساب Auth.
+- **يفعل:** deleteAccountData(db, uid): يحذف منشورات المستخدم في المجتمع (recursiveDelete)، تعليقاته وإعجاباته على منشورات الآخرين (مع إنقاص العدادات)، يعطّل حلقاته كمعلمة (active=false)، يحذف memberships/{uid} وenrollmentRequests/{uid} وreminderSchedules/{uid} وتوكنات pushTokens الخاصة به وusers/{uid} بكل مجموعاته الفرعية، صور avatars/{uid}/ من Storage، ثم حساب Auth.
 - **لماذا:** قواعد Firestore تمنع المستخدم من حذف مستنده، وحذف Auth وحده كان يترك البيانات الشخصية؛ متاجر التطبيقات تشترط حذف البيانات فعليًا.
 - **متى:** DELETE /api/user/me.
 - **إن تعطّل:** حذف الحساب يفشل برسالة ولا يُحذف حساب الدخول (البيانات أولًا ثم Auth، فيمكن إعادة المحاولة).
@@ -1069,6 +1078,9 @@ _safarEcosystem، database، Firestore، محرك التسميع_
 ### `qa/dashboard/template.html` و`qa/scripts/build-dashboard.mjs`
 - **يفعل:** يبني `qa/dashboard/index.html` صفحة واحدة مستقلة (RTL، فاتح وداكن) تضمّ البيانات من registry وbugs وhealth.json وresults: العنوان من النتيجة، أرقام رئيسية، خريطة مربعات الميزات (اللون=الصحة، الإطار=الخطر)، جدول بفلاتر (دور، صحة، خطورة، نوع اختبار، بيئة، تاريخ)، تغطية الأدوار، آخر التشغيلات، طبقات الاختبار، الجوال، الوكلاء، المشاكل، وصفحة لكل ميزة عبر #f-ID.
 - **انتبه:** الصفحة لا تحسب أي رقم بنفسها؛ أي رقم جديد يُحسب في health.mjs أو build-dashboard.mjs. شغّل health.mjs قبل build-dashboard. القيم تُدرج عبر esc() دائمًا.
+
+### `.github/workflows/review-reminders.yml`
+- **يفعل:** كل 30 دقيقة (ويدويًا) يستدعي POST $SITE_URL/api/cron/review-reminders بـ Authorization: Bearer CRON_SECRET. إن لم يُضبط السر يتخطى بلا فشل. SITE_URL متغير مستودع اختياري (الافتراضي al-mahfath.vercel.app).
 
 ### `.github/workflows/qa.yml`
 - **يفعل:** على كل PR: npm ci ثم validate وcheck-registry وnode:test وrun-checks (بناء + أسرار + audit) وFirebase Emulator (API والقواعد) وEmulator في متصفح حقيقي وPlaywright محليًا، ثم health وbuild-dashboard. كل خطوات الاختبار continue-on-error فلا يمنع الدمج بعد. ورفع `qa/results` و`qa/reports` كـ artifact وعرض جدول الصحة في ملخص التشغيل. لا يمنع الدمج حاليًا.

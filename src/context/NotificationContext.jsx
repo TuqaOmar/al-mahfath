@@ -3,6 +3,7 @@ import { useAuth } from './AuthContext';
 import { useLanguage } from './LanguageContext';
 import { fetchWithAuth } from '../lib/api';
 import { requestFcmToken } from '../lib/firebase';
+import { isNativeMobile } from '../utils/platform';
 
 const NotificationContext = createContext();
 
@@ -94,6 +95,29 @@ export const NotificationProvider = ({ children }) => {
       requestFcmToken(user.uid);
     }
   }, [user?.uid]);
+
+  // Mirror the reminder time to the server so the daily reminder also arrives as a real push
+  // with the app closed (server/reviewReminders.js, sent by the scheduled job).
+  const serverReminderRef = useRef(false);
+  const pushAllowed = reminderSettings.browserPushEnabled || isNativeMobile();
+  useEffect(() => {
+    if (!user?.uid) { serverReminderRef.current = false; return undefined; }
+    const enabled = !!(reminderSettings.enabled && pushAllowed);
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetchWithAuth('/api/notifications/reminder', {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ enabled, time: reminderSettings.time, focusArea: reminderSettings.focusArea })
+        });
+        serverReminderRef.current = response.ok && enabled;
+      } catch (error) {
+        serverReminderRef.current = false;
+        console.warn('Could not save the reminder schedule', error);
+      }
+    }, 800);
+    return () => clearTimeout(timer);
+  }, [user?.uid, reminderSettings.enabled, reminderSettings.time, reminderSettings.focusArea, pushAllowed]);
 
   // Save reminder settings to local storage on change
   useEffect(() => {
@@ -263,7 +287,8 @@ export const NotificationProvider = ({ children }) => {
     }
 
     // Fire browser native notification if permitted (Laptop / Android / PWA)
-    if (reminderSettings.browserPushEnabled) {
+    // Skipped when the server sends this reminder as push, so the device does not show it twice.
+    if (reminderSettings.browserPushEnabled && (isTest || !serverReminderRef.current)) {
       dispatchNativeNotification(
         L('الْمَحْفَظَة AI — تذكير المراجعة اليومية', 'Ma7fath AI — daily review reminder'),
         customMsg || (langRef.current === 'en' ? `${focusTitle}: time to strengthen your memorization and complete today\'s portion!` : `${focusTitle}: حان وقت تثبيت حفظك والوفاء بوردك اليومي المبارك!`)

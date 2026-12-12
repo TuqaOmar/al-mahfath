@@ -1127,3 +1127,46 @@ test('BUG-007: admin roles change only through the server, which keeps at least 
   await api('admin-1', '/api/admin/remove-admin', 409, post('admin-1'));
   await api('admin-1', '/api/admin/remove-admin', 404, post('no-such-user'));
 });
+
+test('daily review reminder: saved by its owner, sent by the scheduler once a day as push', async () => {
+  const put = body => ({ method: 'PUT', body: JSON.stringify(body) });
+  await api('nobody', '/api/notifications/reminder', 401, put({ enabled: true, time: '20:30' }));
+  await api('student-1', '/api/notifications/reminder', 400, put({ enabled: true, time: '8pm' }));
+  const saved = await api('student-1', '/api/notifications/reminder', 200, put({ enabled: true, time: '20:30', focusArea: 'near_review' }));
+  assert.deepEqual(saved.reminder, { enabled: true, time: '20:30', focusArea: 'near_review' });
+  await api('student-2', '/api/notifications/reminder', 200, put({ enabled: false, time: '20:30' }));
+  // The schedule is server-only: not even its owner reads it through Firestore.
+  assert.equal((await firestore('student-1', 'reminderSchedules/student-1')).status, 403);
+
+  // Without CRON_SECRET the endpoint is closed; with it, only the exact bearer passes.
+  const cron = (auth, expected) => fetch(`http://127.0.0.1:${appServer.address().port}/api/cron/review-reminders`, {
+    method: 'POST', headers: auth ? { Authorization: auth } : {}
+  }).then(response => { assert.equal(response.status, expected); return response.json(); });
+  delete process.env.CRON_SECRET;
+  await cron('Bearer anything', 503);
+  process.env.CRON_SECRET = 'emulator-only-secret-123';
+  await cron(undefined, 401);
+  await cron('Bearer wrong', 401);
+  await cron(`Bearer ${tokens['student-1']}`, 401);
+  await cron('Bearer emulator-only-secret-123', 200);
+  delete process.env.CRON_SECRET;
+
+  const { sendDueReminders } = await import('../server/reviewReminders.js');
+  const pushed = [];
+  const push = async (uid, message) => { pushed.push({ uid, ...message }); return 1; };
+  const before = await sendDueReminders(db, { now: new Date('2030-03-04T17:29:00Z'), push }); // 20:29 Amman
+  assert.equal(before.due, 0);
+  const runs = await Promise.all([1, 2].map(() => sendDueReminders(db, { now: new Date('2030-03-04T17:45:00Z'), push })));
+  assert.equal(runs.reduce((n, run) => n + run.sent, 0), 1, 'overlapping runs send once');
+  assert.equal(pushed.length, 1);
+  assert.equal(pushed[0].uid, 'student-1', 'a turned-off schedule gets nothing');
+  assert.match(pushed[0].body, /المراجعة القريبة/);
+  assert.equal(pushed[0].tag, 'review_reminder_2030-03-04');
+  await sendDueReminders(db, { now: new Date('2030-03-04T18:30:00Z'), push });
+  assert.equal(pushed.length, 1, 'same day: not again');
+  await sendDueReminders(db, { now: new Date('2030-03-05T17:31:00Z'), push });
+  assert.equal(pushed.length, 2, 'next day: again');
+  await api('student-1', '/api/notifications/reminder', 200, put({ enabled: false, time: '20:30' }));
+  await sendDueReminders(db, { now: new Date('2030-03-06T17:31:00Z'), push });
+  assert.equal(pushed.length, 2, 'turned off: nothing');
+});
