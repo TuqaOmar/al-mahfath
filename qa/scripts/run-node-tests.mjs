@@ -24,7 +24,7 @@ const command = take('--command');
 const runner = take('--runner') || 'node:test';
 const filesArg = take('--files');
 const DEFAULT_FILES = [
-  'tests/recitation-engine.test.js', 'tests/page-map.test.js', 'tests/rate-limit.test.js',
+  'tests/recitation-engine.test.js', 'tests/page-map.test.js', 'tests/rate-limit.test.js', 'tests/review-reminders.test.js',
   'tests/account-deletion.test.js', 'tests/security.test.js', 'tests/api-security.test.js',
   'tests/emulator-safety.test.js', 'tests/env-exposure.test.js', 'qa/tests/schema.test.js'
 ].filter((f) => existsSync(join(root, f)));

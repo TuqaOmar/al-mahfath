@@ -1,6 +1,6 @@
 {
-  "checkedAt": "2026-12-09T19:24:29.800Z",
-  "features": 36,
+  "checkedAt": "2026-12-12T09:36:12.907Z",
+  "features": 37,
   "errors": [],
   "warnings": [
     "AUTH-01: POST /api/auth/login is registered dynamically (matched \"login\")",

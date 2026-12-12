@@ -895,6 +895,51 @@
       ]
     },
     {
+      "id": "NOTIF-02",
+      "name": "Daily review reminder as push",
+      "nameAr": "تذكير المراجعة اليومي كإشعار منبثق",
+      "description": "The student's reminder time is stored server-side; a scheduled job every 30 minutes sends the reminder as push once per Amman day, even with the app closed.",
+      "roles": [
+        "student"
+      ],
+      "priority": "medium",
+      "routes": [
+        "/dashboard"
+      ],
+      "tabs": [],
+      "components": [
+        "server/reviewReminders.js",
+        "src/context/NotificationContext.jsx",
+        ".github/workflows/review-reminders.yml"
+      ],
+      "endpoints": [
+        "PUT /api/notifications/reminder",
+        "POST /api/cron/review-reminders"
+      ],
+      "dependencies": [
+        "FCM",
+        "CRON_SECRET",
+        "GitHub Actions schedule"
+      ],
+      "scenarios": [
+        "Reminder arrives with the app closed",
+        "Sent once per day even if runs overlap",
+        "Turned off: nothing is sent",
+        "Scheduler rejects a wrong secret"
+      ],
+      "tests": [
+        {
+          "file": "tests/review-reminders.test.js",
+          "match": ""
+        },
+        {
+          "file": "tests/firebase-emulator.test.js",
+          "match": "daily review reminder"
+        }
+      ],
+      "openBugs": []
+    },
+    {
       "id": "PROF-01",
       "name": "Profile and photo",
       "nameAr": "الملف الشخصي والصورة",

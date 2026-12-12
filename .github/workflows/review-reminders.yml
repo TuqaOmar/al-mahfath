@@ -1,0 +1,25 @@
+name: Daily review reminders
+
+# Sends the daily review reminder as push to every student whose chosen time has come
+# (server/reviewReminders.js). Needs the CRON_SECRET repository secret, equal to the
+# CRON_SECRET environment variable on Vercel.
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Call the reminder endpoint
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://al-mahfath.vercel.app' }}
+        run: |
+          if [ -z "$CRON_SECRET" ]; then echo "CRON_SECRET secret is not set; skipping."; exit 0; fi
+          curl -fsS --max-time 60 -X POST "$SITE_URL/api/cron/review-reminders" \
+            -H "Authorization: Bearer $CRON_SECRET"

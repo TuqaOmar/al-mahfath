@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { db, requireAuth } from '../middleware/auth.js';
 import { hasRole } from '../accessControl.js';
 import { registerPushToken, sendPush } from '../pushNotifications.js';
+import { saveReminderSchedule, sendDueReminders, cronAuthorized } from '../reviewReminders.js';
 
 const router = express.Router();
 const fail = (status, message) => Object.assign(new Error(message), { status });
@@ -194,6 +195,18 @@ router.get('/notifications', requireAuth, route(async (req, res) => {
 router.post('/notifications/register-token', requireAuth, route(async (req, res) => {
   await registerPushToken(req.user.uid, req.body?.token, req.get('user-agent'));
   res.json({ success: true });
+}));
+
+router.put('/notifications/reminder', requireAuth, route(async (req, res) => {
+  const settings = await saveReminderSchedule(db, req.user.uid, req.body);
+  res.json({ success: true, reminder: settings });
+}));
+
+// Called by the scheduler (.github/workflows/review-reminders.yml) with Authorization: Bearer CRON_SECRET.
+router.post('/cron/review-reminders', route(async (req, res) => {
+  if (!process.env.CRON_SECRET) throw fail(503, 'CRON_SECRET is not configured');
+  if (!cronAuthorized(req.get('authorization'))) throw fail(401, 'Unauthorized');
+  res.json({ success: true, ...(await sendDueReminders(db)) });
 }));
 
 router.patch('/notifications/:id/read', requireAuth, route(async (req, res) => {

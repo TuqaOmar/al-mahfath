@@ -44,6 +44,9 @@ export async function deleteAccountData(db, uid, { auth = getAuth(), storage = n
   //    (recitations, ayah progress, AI chat, notes, notifications, plans).
   await db.doc(`memberships/${uid}`).delete();
   await db.doc(`enrollmentRequests/${uid}`).delete();
+  await db.doc(`reminderSchedules/${uid}`).delete();
+  const pushTokens = await db.collection('pushTokens').where('uid', '==', uid).get();
+  await Promise.all(pushTokens.docs.map(token => token.ref.delete()));
   await db.recursiveDelete(db.doc(`users/${uid}`));
 
   // 4. Uploaded avatars. firebase-admin/storage is loaded lazily: its
